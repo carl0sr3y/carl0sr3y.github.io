@@ -16,6 +16,7 @@
   .num{font-variant-numeric:tabular-nums}
   @keyframes latido{0%,100%{box-shadow:0 0 0 0 #ef4444}50%{box-shadow:0 0 24px 4px #ef4444}}
   .latido{animation:latido 1.1s ease-in-out infinite}
+  #video{filter:grayscale(1) brightness(.6) contrast(1.3)}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -41,7 +42,7 @@
     <ol class="list-decimal space-y-2 pl-5 text-[15px] text-red-800">
       <li>Toca el botón y acepta los permisos de ubicación y de movimiento.</li>
       <li>Sostén el teléfono en vertical, con la pantalla hacia ti.</li>
-      <li>Apunta el <b class="text-red-500">borde superior</b> del teléfono al cielo, como si fuera una mira, y sigue la flecha.</li>
+      <li>Apunta el <b class="text-red-500">borde superior</b> del teléfono al cielo, como si fuera una mira, y sigue la flecha. O usa el <b class="text-red-500">Modo cámara</b> y apunta como para tomar una foto.</li>
     </ol>
 
     <p class="text-center text-[13px] text-red-800">
@@ -49,7 +50,7 @@
     </p>
   </section>
 
-  <!-- ===== Localizador ===== -->
+  <!-- ===== Localizador (modo brújula) ===== -->
   <section id="app" class="mt-4 hidden">
 
     <div id="cajaAlerta" class="flex min-h-[128px] flex-col items-center justify-center rounded-2xl border-2 border-red-800 px-3 py-2 text-center">
@@ -103,6 +104,13 @@
       <p id="txtSube" class="num text-2xl font-bold"></p>
     </div>
 
+    <button id="btnCamara" type="button"
+      class="mt-5 w-full rounded-2xl border-2 border-red-500 py-4 text-xl font-bold active:bg-red-800/30 disabled:opacity-60">
+      Modo cámara
+    </button>
+    <p class="mt-1 text-center text-[13px] text-red-800">Apunta con la cámara trasera, como para tomar una foto.</p>
+    <p id="errCamara" class="mt-2 hidden rounded-xl border border-red-500 p-3 text-center text-[15px]" role="alert"></p>
+
     <dl class="mt-5 grid grid-cols-2 gap-3">
       <div class="rounded-xl border border-red-800 p-3">
         <dt class="text-[13px] text-red-800">Azimut objetivo</dt>
@@ -141,6 +149,61 @@
   </section>
 </main>
 
+<!-- ===== Modo cámara (pantalla completa) ===== -->
+<section id="camara" class="fixed inset-0 z-50 hidden bg-black" aria-label="Modo cámara">
+ <div class="flex h-full flex-col">
+  <div id="camArriba" class="flex-none px-4 pb-2" style="padding-top:max(12px,env(safe-area-inset-top))">
+    <div id="cajaAlertaCam" class="mx-auto flex h-[92px] max-w-md flex-col items-center justify-center rounded-2xl border-2 border-red-800 px-3 text-center">
+      <p id="txtAlertaCam" class="text-lg text-red-800">Lleva el círculo rojo al centro</p>
+      <p id="subAlertaCam" class="hidden text-[13px] text-red-500"></p>
+    </div>
+  </div>
+
+  <div id="visor" class="relative min-h-0 flex-1 overflow-hidden">
+  <video id="video" class="absolute inset-0 h-full w-full object-cover" playsinline muted autoplay></video>
+  <!-- tiñe la imagen de rojo para no perder la visión nocturna -->
+  <div class="pointer-events-none absolute inset-0" style="background:#ef4444;mix-blend-mode:multiply"></div>
+  <svg id="capa" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+    <defs>
+      <filter id="resplandorCam" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="4" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <circle id="zona" r="0" fill="none" stroke="#991b1b" stroke-width="2" stroke-dasharray="6 6"/>
+    <g id="mira" stroke="#ef4444" stroke-width="2">
+      <line x1="-24" x2="-8"/><line x1="8" x2="24"/><line y1="-24" y2="-8"/><line y1="8" y2="24"/>
+    </g>
+    <g id="marcador" visibility="hidden">
+      <circle r="22" fill="none" stroke="#ef4444" stroke-width="3" filter="url(#resplandorCam)"/>
+      <circle r="4" fill="#ef4444"/>
+      <text y="44" text-anchor="middle" fill="#ef4444" font-size="17" font-weight="700" font-family="system-ui,sans-serif">Cástor</text>
+    </g>
+    <g id="flechaBorde" visibility="hidden">
+      <polygon points="0,-28 20,10 0,0 -20,10" fill="#ef4444" filter="url(#resplandorCam)"/>
+    </g>
+  </svg>
+  </div>
+
+  <div id="camAbajo" class="flex-none px-4 pt-2" style="padding-bottom:max(12px,env(safe-area-inset-bottom))">
+    <div class="mx-auto max-w-md">
+      <p id="cGiro" class="num text-center text-lg font-bold">Esperando la brújula…</p>
+      <p id="cSube" class="num text-center text-lg font-bold"></p>
+      <dl class="num mt-2 grid grid-cols-2 gap-2">
+        <div class="rounded-lg border border-red-800 px-2 py-1"><dt class="text-[13px] text-red-800">Azimut objetivo</dt><dd id="cAzObj" class="text-[17px] font-bold">—</dd></div>
+        <div class="rounded-lg border border-red-800 px-2 py-1"><dt class="text-[13px] text-red-800">Mi rumbo actual</dt><dd id="cRumbo" class="text-[17px] font-bold">—</dd></div>
+        <div class="rounded-lg border border-red-800 px-2 py-1"><dt class="text-[13px] text-red-800">Altitud objetivo</dt><dd id="cAltObj" class="text-[17px] font-bold">—</dd></div>
+        <div class="rounded-lg border border-red-800 px-2 py-1"><dt class="text-[13px] text-red-800">Mi inclinación actual</dt><dd id="cIncl" class="text-[17px] font-bold">—</dd></div>
+      </dl>
+      <p class="mt-2 text-center text-[13px]"><span class="text-red-800">¿Sobre el horizonte? </span><span id="cHorizonte" class="font-bold">—</span></p>
+      <button id="btnSalirCam" type="button" class="mt-2 w-full rounded-xl border-2 border-red-500 bg-black py-3 text-lg font-bold active:bg-red-800/30">
+        Volver a la brújula
+      </button>
+    </div>
+  </div>
+ </div>
+</section>
+
 <script>
 {
 const RAD = Math.PI / 180, DEG = 180 / Math.PI;
@@ -148,6 +211,7 @@ const RAD = Math.PI / 180, DEG = 180 / Math.PI;
 const CASTOR = { ra: (7 + 34 / 60 + 36 / 3600) * 15, dec: 31 + 53 / 60 + 18 / 3600 };
 const TOL = 10;               // grados de tolerancia para "estás mirando"
 const SUAVE = 0.18;           // suavizado de los sensores (0–1)
+const FOV_CAMARA = 67;        // campo de visión aprox. del lado largo de la cámara (grados)
 const $ = id => document.getElementById(id);
 
 // ===ASTRO-INICIO===
@@ -190,11 +254,12 @@ const PUNTOS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','
 const punto = az => PUNTOS[Math.round(norm360(az) / 22.5) % 16];
 const fmt = v => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1) + '°';
 const dos = n => String(n).padStart(2, '0');
+const prod = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
 function hms(horas) {
   const s = Math.floor(norm360(horas * 15) / 15 * 3600);
   return `${dos(Math.floor(s / 3600))}:${dos(Math.floor(s / 60) % 60)}:${dos(s % 60)}`;
 }
-// Escribe texto solo si cambió (evita trabajo en cada cuadro)
+// Escribe texto o atributos solo si cambiaron (evita trabajo en cada cuadro)
 const cache = {};
 function put(id, txt) { if (cache[id] !== txt) { cache[id] = txt; $(id).textContent = txt; } }
 function attr(el, nombre, valor) { if (el.getAttribute(nombre) !== valor) el.setAttribute(nombre, valor); }
@@ -261,19 +326,32 @@ const Y = e => 100 - Math.max(-90, Math.min(90, e)) * 95 / 90;
 /* ---------- Estado ---------- */
 let pos = null;            // {lat, lon, prec}
 let obj = null;            // {alt, az, lst}
-let rumbo = null, incl = null, tipoBrujula = '', ultimoEvento = 0, inicioSensores = 0;
+// Ejes del teléfono en el marco Este-Norte-Arriba, suavizados:
+// X = derecha de la pantalla, Y = borde superior, B = parte trasera (cámara)
+let ejes = null;
+let tipoBrujula = '', ultimoEvento = 0, inicioSensores = 0;
+let modo = 'brujula', flujo = null;
 let alineadoAntes = null, candado = null;
 
-function errInicio(msg) {
-  const el = $('errInicio');
+function mostrar(id, msg) {
+  const el = $(id);
   el.textContent = msg;
   el.classList.toggle('hidden', !msg);
 }
 if (!window.isSecureContext) {
-  errInicio('Abre esta página con https:// (por ejemplo, desde GitHub Pages). Sin https el navegador bloquea el GPS y la brújula.');
+  mostrar('errInicio', 'Abre esta página con https:// (por ejemplo, desde GitHub Pages). Sin https el navegador bloquea el GPS y la brújula.');
 }
 
 /* ---------- Sensores ---------- */
+function unir(v, w, k) {
+  const r = v.map((x, i) => x + k * (w[i] - x));
+  const n = Math.hypot(r[0], r[1], r[2]) || 1;
+  return r.map(x => x / n);
+}
+function direccion(v) {
+  return { az: norm360(Math.atan2(v[0], v[1]) * DEG), el: Math.asin(Math.max(-1, Math.min(1, v[2]))) * DEG };
+}
+
 function alOrientar(e) {
   if (e.beta == null) return;
   let alpha;
@@ -285,14 +363,16 @@ function alOrientar(e) {
     alpha = e.alpha; tipoBrujula = 'relativa';                          // sin norte real
   } else return;
 
-  // Dirección del borde superior del teléfono en el marco Este-Norte-Arriba
-  const a = alpha * RAD, b = e.beta * RAD;
-  const vx = -Math.sin(a) * Math.cos(b), vy = Math.cos(a) * Math.cos(b), vz = Math.sin(b);
-  const h = norm360(Math.atan2(vx, vy) * DEG);
-  const el = Math.asin(Math.max(-1, Math.min(1, vz))) * DEG;           // = beta entre −90° y 90°
-
-  rumbo = rumbo == null ? h : norm360(rumbo + SUAVE * difAng(h, rumbo));
-  incl = incl == null ? el : incl + SUAVE * (el - incl);
+  // Matriz de rotación Z(alpha)·X(beta)·Y(gamma): columnas = ejes del teléfono
+  const a = alpha * RAD, b = e.beta * RAD, g = (e.gamma || 0) * RAD;
+  const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cg = Math.cos(g), sg = Math.sin(g);
+  const nuevo = {
+    X: [ca * cg - sa * sb * sg, sa * cg + ca * sb * sg, -cb * sg],
+    Y: [-sa * cb, ca * cb, sb],
+    B: [-ca * sg - sa * sb * cg, -sa * sg + ca * sb * cg, -cb * cg]
+  };
+  if (!ejes) ejes = nuevo;
+  else for (const k of ['X', 'Y', 'B']) ejes[k] = unir(ejes[k], nuevo[k], SUAVE);
   ultimoEvento = performance.now();
 }
 
@@ -327,8 +407,56 @@ function mensajeError(err) {
 async function pedirPantallaEncendida() {
   try { if ('wakeLock' in navigator) candado = await navigator.wakeLock.request('screen'); } catch (e) { candado = null; }
 }
+
+/* ---------- Cámara ---------- */
+function mensajeCamara(err) {
+  const n = err && err.name;
+  if (n === 'NotAllowedError' || n === 'SecurityError') return 'Permiso de cámara denegado. Cierra las burbujas flotantes de otras apps, permite la cámara en los ajustes del sitio y vuelve a intentarlo.';
+  if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'No se encontró una cámara trasera.';
+  if (n === 'NotReadableError') return 'La cámara está ocupada por otra app. Ciérrala y vuelve a intentarlo.';
+  return (err && err.message) || 'No se pudo abrir la cámara.';
+}
+
+async function abrirCamara() {
+  const btn = $('btnCamara');
+  btn.disabled = true;
+  mostrar('errCamara', '');
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Este navegador no permite usar la cámara.');
+    flujo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+  } catch (err) {
+    mostrar('errCamara', mensajeCamara(err));
+    btn.disabled = false;
+    return;
+  }
+  btn.disabled = false;
+  const v = $('video');
+  v.srcObject = flujo;
+  try { await v.play(); } catch (e) {}
+  modo = 'camara';
+  alineadoAntes = null;
+  $('camara').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function cerrarCamara() {
+  if (flujo) flujo.getTracks().forEach(t => t.stop());
+  flujo = null;
+  $('video').srcObject = null;
+  modo = 'brujula';
+  alineadoAntes = null;
+  $('camara').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+$('btnCamara').addEventListener('click', abrirCamara);
+$('btnSalirCam').addEventListener('click', cerrarCamara);
+
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && !$('app').classList.contains('hidden')) pedirPantallaEncendida();
+  if (document.visibilityState !== 'visible' || $('app').classList.contains('hidden')) return;
+  pedirPantallaEncendida();
+  const pista = flujo && flujo.getVideoTracks()[0];
+  if (modo === 'camara' && (!pista || pista.readyState === 'ended')) abrirCamara();
 });
 
 /* ---------- Cálculo del objetivo (cada segundo) ---------- */
@@ -342,63 +470,130 @@ function calcularObjetivo() {
 }
 
 /* ---------- Dibujo en tiempo real ---------- */
+function estiloAlerta(cajaId, txtId, alineado, tamano) {
+  const caja = $(cajaId);
+  caja.classList.toggle('latido', alineado);
+  caja.classList.toggle('border-red-500', alineado);
+  caja.classList.toggle('border-red-800', !alineado);
+  $(txtId).className = alineado ? `${tamano} font-extrabold leading-tight text-red-500` : 'text-lg text-red-800';
+}
+
+// Distancia focal en píxeles de pantalla (video con object-fit: cover)
+function focal(W, H) {
+  const v = $('video'), vw = v.videoWidth, vh = v.videoHeight, t = Math.tan(FOV_CAMARA / 2 * RAD);
+  if (!vw || !vh) return (Math.max(W, H) / 2) / t;
+  return Math.max(W / vw, H / vh) * (Math.max(vw, vh) / 2) / t;
+}
+
+function pintarCamara(dAz, dAlt) {
+  const capa = $('capa'), W = capa.clientWidth, H = capa.clientHeight;
+  if (!W || !H) return;
+  attr(capa, 'viewBox', `0 0 ${W} ${H}`);
+  const f = focal(W, H), cx = W / 2, cy = H / 2;
+  attr($('zona'), 'cx', cx.toFixed(1));
+  attr($('zona'), 'cy', cy.toFixed(1));
+  attr($('zona'), 'r', (f * Math.tan(TOL * RAD)).toFixed(1));
+  attr($('mira'), 'transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)})`);
+
+  // Dirección de Cástor en el marco Este-Norte-Arriba, proyectada en la cámara
+  const ch = Math.cos(obj.alt * RAD);
+  const t = [ch * Math.sin(obj.az * RAD), ch * Math.cos(obj.az * RAD), Math.sin(obj.alt * RAD)];
+  const tx = prod(t, ejes.X), ty = prod(t, ejes.Y), tz = prod(t, ejes.B);
+
+  const m = 30, x0 = m, x1 = W - m, y0 = m, y1 = H - m;
+  let visible = false, xs = 0, ys = 0;
+  if (tz > 0.05) {
+    xs = cx + f * tx / tz;
+    ys = cy - f * ty / tz;
+    visible = xs >= x0 && xs <= x1 && ys >= y0 && ys <= y1;
+  }
+  attr($('marcador'), 'visibility', visible ? 'visible' : 'hidden');
+  attr($('flechaBorde'), 'visibility', visible ? 'hidden' : 'visible');
+  if (visible) {
+    attr($('marcador'), 'transform', `translate(${xs.toFixed(1)} ${ys.toFixed(1)})`);
+    return;
+  }
+  // Fuera de la imagen: flecha en el borde hacia donde está Cástor.
+  // Si está delante, se usa la proyección; si queda detrás, gira y sube/baja.
+  let dx = tz > 0.05 ? tx : dAz, dy = tz > 0.05 ? -ty : -dAlt;
+  if (Math.hypot(dx, dy) < 1e-3) { dx = dAz >= 0 ? 1 : -1; dy = 0; }
+  const n = Math.hypot(dx, dy); dx /= n; dy /= n;
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  const sx = dx ? (dx > 0 ? x1 - mx : mx - x0) / Math.abs(dx) : Infinity;
+  const sy = dy ? (dy > 0 ? y1 - my : my - y0) / Math.abs(dy) : Infinity;
+  const s = Math.max(0, Math.min(sx, sy));
+  attr($('flechaBorde'), 'transform',
+    `translate(${(mx + dx * s).toFixed(1)} ${(my + dy * s).toFixed(1)}) rotate(${(Math.atan2(dx, -dy) * DEG).toFixed(1)})`);
+}
+
 function pintar() {
   requestAnimationFrame(pintar);
   if (!obj) return;
+  const cam = modo === 'camara';
 
   // Objetivo
-  put('vAzObj', `${fmt(obj.az)} ${punto(obj.az)}`);
-  put('vAltObj', fmt(obj.alt));
-  put('vHorizonte', obj.alt > 0 ? `Sí, está a ${fmt(obj.alt)} sobre el horizonte` : `No, está ${fmt(-obj.alt)} bajo el horizonte`);
+  const azTxt = `${fmt(obj.az)} ${punto(obj.az)}`, altTxt = fmt(obj.alt);
+  const horTxt = obj.alt > 0 ? `Sí, está a ${fmt(obj.alt)} sobre el horizonte` : `No, está ${fmt(-obj.alt)} bajo el horizonte`;
+  put('vAzObj', azTxt); put('cAzObj', azTxt);
+  put('vAltObj', altTxt); put('cAltObj', altTxt);
+  put('vHorizonte', horTxt); put('cHorizonte', horTxt);
   attr($('marcaObj'), 'transform', `rotate(${obj.az.toFixed(1)})`);
   const yA = Y(obj.alt + TOL), yB = Y(obj.alt - TOL), yO = Y(obj.alt);
   attr($('bandaObj'), 'y', yA.toFixed(1));
   attr($('bandaObj'), 'height', (yB - yA).toFixed(1));
   attr($('trianguloObj'), 'points', `0,${(yO - 6).toFixed(1)} 11,${yO.toFixed(1)} 0,${(yO + 6).toFixed(1)}`);
 
+  // Hacia dónde apunta el teléfono: borde superior (brújula) o cámara trasera
+  const dir = ejes ? direccion(cam ? ejes.B : ejes.Y) : null;
+
   // Mensajes de estado
   const t = performance.now();
   const angulo = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
-  let aviso = '';
-  if (rumbo == null && t - inicioSensores > 3000) aviso = 'No llegan datos de la brújula. Este dispositivo podría no tener magnetómetro o el navegador lo bloquea.';
+  let aviso;
+  if (!ejes && t - inicioSensores > 3000) aviso = 'No llegan datos de la brújula. Este dispositivo podría no tener magnetómetro o el navegador lo bloquea.';
   else if (tipoBrujula === 'relativa') aviso = 'Tu navegador no da el norte real. Usa Chrome en Android o Safari en iPhone.';
   else if (angulo !== 0) aviso = 'Pon el teléfono en vertical: en horizontal la brújula se desvía.';
-  else if (incl != null && Math.abs(incl) > 80) aviso = 'Muy cerca de la vertical: el rumbo se vuelve inestable.';
-  else if (rumbo != null && t - ultimoEvento > 2000) aviso = 'La brújula dejó de responder.';
+  else if (dir && Math.abs(dir.el) > 80) aviso = 'Muy cerca de la vertical: el rumbo se vuelve inestable.';
+  else if (ejes && t - ultimoEvento > 2000) aviso = 'La brújula dejó de responder.';
   else aviso = 'Si la flecha tiembla o se desvía, calibra la brújula moviendo el teléfono en forma de 8.';
   put('estado', aviso);
 
-  if (rumbo == null || incl == null) return;
-
-  // Brújula
+  if (!dir) return;
+  const rumbo = dir.az, incl = dir.el;
   const dAz = difAng(obj.az, rumbo), dAlt = obj.alt - incl;
-  attr($('rosa'), 'transform', `rotate(${(-rumbo).toFixed(1)})`);
-  for (const l of letras) attr(l, 'transform', `rotate(${rumbo.toFixed(1)} ${l.dataset.x} ${l.dataset.y})`);
-  attr($('flecha'), 'transform', `rotate(${dAz.toFixed(1)})`);
-  attr($('lineaYo'), 'y1', Y(incl).toFixed(1));
-  attr($('lineaYo'), 'y2', Y(incl).toFixed(1));
+
+  if (!cam) {
+    attr($('rosa'), 'transform', `rotate(${(-rumbo).toFixed(1)})`);
+    for (const l of letras) attr(l, 'transform', `rotate(${rumbo.toFixed(1)} ${l.dataset.x} ${l.dataset.y})`);
+    attr($('flecha'), 'transform', `rotate(${dAz.toFixed(1)})`);
+    attr($('lineaYo'), 'y1', Y(incl).toFixed(1));
+    attr($('lineaYo'), 'y2', Y(incl).toFixed(1));
+  } else {
+    pintarCamara(dAz, dAlt);
+  }
 
   const gAz = Math.round(Math.abs(dAz)), gAlt = Math.round(Math.abs(dAlt));
-  put('txtGiro', gAz < 2 ? 'Rumbo exacto' : dAz > 0 ? `Gira ${gAz}° a la derecha →` : `← Gira ${gAz}° a la izquierda`);
-  put('txtSube', gAlt < 2 ? 'Inclinación exacta' : dAlt > 0 ? `↑ Sube el teléfono ${gAlt}°` : `↓ Baja el teléfono ${gAlt}°`);
-  put('vRumbo', `${fmt(rumbo)} ${punto(rumbo)}`);
-  put('vIncl', fmt(incl));
+  const giro = gAz < 2 ? 'Rumbo exacto' : dAz > 0 ? `Gira ${gAz}° a la derecha →` : `← Gira ${gAz}° a la izquierda`;
+  const sube = gAlt < 2 ? 'Inclinación exacta' : dAlt > 0 ? `↑ Sube el teléfono ${gAlt}°` : `↓ Baja el teléfono ${gAlt}°`;
+  put('txtGiro', giro); put('cGiro', giro);
+  put('txtSube', sube); put('cSube', sube);
+  put('vRumbo', `${fmt(rumbo)} ${punto(rumbo)}`); put('cRumbo', `${fmt(rumbo)} ${punto(rumbo)}`);
+  put('vIncl', fmt(incl)); put('cIncl', fmt(incl));
 
   // ¿Alineado? (menos de 10° en azimut y en altitud)
   const alineado = Math.abs(dAz) < TOL && Math.abs(dAlt) < TOL;
   if (alineado !== alineadoAntes) {
+    if (alineado && alineadoAntes === false) { try { navigator.vibrate && navigator.vibrate(150); } catch (e) {} }
     alineadoAntes = alineado;
-    const caja = $('cajaAlerta'), txt = $('txtAlerta');
-    caja.classList.toggle('latido', alineado);
-    caja.classList.toggle('border-red-500', alineado);
-    caja.classList.toggle('border-red-800', !alineado);
-    txt.className = alineado ? 'text-3xl font-extrabold leading-tight text-red-500' : 'text-lg text-red-800';
-    if (alineado) { try { navigator.vibrate && navigator.vibrate(150); } catch (e) {} }
+    estiloAlerta('cajaAlerta', 'txtAlerta', alineado, 'text-3xl');
+    estiloAlerta('cajaAlertaCam', 'txtAlertaCam', alineado, 'text-[22px]');
   }
   put('txtAlerta', alineado ? '¡ESTÁS MIRANDO A GÉMINIS!' : 'Sigue la flecha');
+  put('txtAlertaCam', alineado ? '¡ESTÁS MIRANDO A GÉMINIS!' : 'Lleva el círculo rojo al centro');
   const sub = alineado ? (obj.alt > 0 ? 'Cástor y Pólux deberían estar frente a ti' : 'Pero ahora está bajo el horizonte') : '';
-  put('subAlerta', sub);
+  put('subAlerta', sub); put('subAlertaCam', sub);
   $('subAlerta').classList.toggle('hidden', !sub);
+  $('subAlertaCam').classList.toggle('hidden', !sub);
 }
 
 /* ---------- Botón inicial ---------- */
@@ -406,9 +601,9 @@ $('btnActivar').addEventListener('click', async () => {
   const btn = $('btnActivar');
   btn.disabled = true;
   btn.textContent = 'Activando…';
-  errInicio('');
+  mostrar('errInicio', '');
   try {
-    // iPhone: el permiso de orientación debe pedirse dentro del toque
+    // iPhone y Chrome reciente: el permiso de orientación debe pedirse dentro del toque
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
       const r = await DeviceOrientationEvent.requestPermission();
       if (r !== 'granted') throw new Error('Sin el permiso de sensores de movimiento no puedo usar la brújula. Permítelo en los ajustes del sitio y vuelve a tocar el botón.');
@@ -416,7 +611,7 @@ $('btnActivar').addEventListener('click', async () => {
     iniciarOrientacion();
     await iniciarGPS();
   } catch (err) {
-    errInicio(mensajeError(err));
+    mostrar('errInicio', mensajeError(err));
     btn.disabled = false;
     btn.textContent = 'Activar Brújula y GPS';
     return;
