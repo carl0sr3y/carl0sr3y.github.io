@@ -42,7 +42,7 @@
     <ol class="list-decimal space-y-2 pl-5 text-[15px] text-red-800">
       <li>Toca el botón y acepta los permisos de ubicación y de movimiento.</li>
       <li>Sostén el teléfono en vertical, con la pantalla hacia ti.</li>
-      <li>Apunta el <b class="text-red-500">borde superior</b> del teléfono al cielo, como si fuera una mira, y sigue la flecha. O usa el <b class="text-red-500">Modo cámara</b> y apunta como para tomar una foto.</li>
+      <li>Apunta con la <b class="text-red-500">parte de atrás</b> del teléfono (donde está la cámara), como para tomar una foto, y sigue la flecha. El <b class="text-red-500">Modo cámara</b> además te muestra la imagen.</li>
     </ol>
 
     <p class="text-center text-[13px] text-red-800">
@@ -108,7 +108,7 @@
       class="mt-5 w-full rounded-2xl border-2 border-red-500 py-4 text-xl font-bold active:bg-red-800/30 disabled:opacity-60">
       Modo cámara
     </button>
-    <p class="mt-1 text-center text-[13px] text-red-800">Apunta con la cámara trasera, como para tomar una foto.</p>
+    <p class="mt-1 text-center text-[13px] text-red-800">Muestra la imagen de la cámara con un círculo sobre Cástor.</p>
     <p id="errCamara" class="mt-2 hidden rounded-xl border border-red-500 p-3 text-center text-[15px]" role="alert"></p>
 
     <dl class="mt-5 grid grid-cols-2 gap-3">
@@ -348,8 +348,16 @@ function unir(v, w, k) {
   const n = Math.hypot(r[0], r[1], r[2]) || 1;
   return r.map(x => x / n);
 }
-function direccion(v) {
-  return { az: norm360(Math.atan2(v[0], v[1]) * DEG), el: Math.asin(Math.max(-1, Math.min(1, v[2]))) * DEG };
+// Hacia dónde apunta la parte de atrás del teléfono (la cámara), en los dos modos.
+// El rumbo sale del eje derecho de la pantalla (su perpendicular en el plano horizontal),
+// así no se invierte aunque el teléfono esté vertical, inclinado hacia ti o casi acostado.
+function direccionTelefono() {
+  const X = ejes.X, B = ejes.B;
+  return {
+    az: norm360(Math.atan2(-X[1], X[0]) * DEG),
+    el: Math.asin(Math.max(-1, Math.min(1, B[2]))) * DEG,
+    deLado: Math.abs(X[2]) > 0.8
+  };
 }
 
 function alOrientar(e) {
@@ -543,8 +551,8 @@ function pintar() {
   attr($('bandaObj'), 'height', (yB - yA).toFixed(1));
   attr($('trianguloObj'), 'points', `0,${(yO - 6).toFixed(1)} 11,${yO.toFixed(1)} 0,${(yO + 6).toFixed(1)}`);
 
-  // Hacia dónde apunta el teléfono: borde superior (brújula) o cámara trasera
-  const dir = ejes ? direccion(cam ? ejes.B : ejes.Y) : null;
+  // Hacia dónde apunta la parte de atrás del teléfono
+  const dir = ejes ? direccionTelefono() : null;
 
   // Mensajes de estado
   const t = performance.now();
@@ -553,7 +561,7 @@ function pintar() {
   if (!ejes && t - inicioSensores > 3000) aviso = 'No llegan datos de la brújula. Este dispositivo podría no tener magnetómetro o el navegador lo bloquea.';
   else if (tipoBrujula === 'relativa') aviso = 'Tu navegador no da el norte real. Usa Chrome en Android o Safari en iPhone.';
   else if (angulo !== 0) aviso = 'Pon el teléfono en vertical: en horizontal la brújula se desvía.';
-  else if (dir && Math.abs(dir.el) > 80) aviso = 'Muy cerca de la vertical: el rumbo se vuelve inestable.';
+  else if (dir && dir.deLado) aviso = 'Sostén el teléfono en vertical, no de lado: así el rumbo es estable.';
   else if (ejes && t - ultimoEvento > 2000) aviso = 'La brújula dejó de responder.';
   else aviso = 'Si la flecha tiembla o se desvía, calibra la brújula moviendo el teléfono en forma de 8.';
   put('estado', aviso);
