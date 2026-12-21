@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cielo claro</title>
-<meta name="claude:search" content="Buscador de constelaciones para el teléfono: mapa del cielo a pantalla completa, guía con giroscopio y cámara en modo fantasma. También toma o combina fotos de estrellas para limpiar el grano, quitar el resplandor y realzar el color, y muestra las noches despejadas y la Luna. Estilo futurista de panel espacial. Otros nombres: planetario, realidad aumentada del cielo, apilador de astrofotografía, star stacker, pronóstico para astronomía.">
+<meta name="claude:search" content="Buscador de constelaciones para el teléfono: mapa del cielo a pantalla completa, guía con giroscopio y cámara en modo fantasma. También toma o combina fotos de estrellas para limpiar el grano, quitar el resplandor y realzar el color, y muestra las noches despejadas y la Luna. Fondo oscuro con acentos rojos y naranjas. Otros nombres: planetario, realidad aumentada del cielo, apilador de astrofotografía, star stacker, pronóstico para astronomía.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600&family=Saira:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600&family=Karla:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#05080e;--sup:rgba(140,205,240,.09);--linea:rgba(140,205,240,.2);--ink:#e9f5fc;--soft:#93a9b8;--ac:#7cd4ff;--sobre:#04131d;--dock:100px}
+:root{color-scheme:dark;--bg:#120808;--sup:rgba(255,150,115,.1);--linea:rgba(255,150,115,.22);--ink:#ffece4;--soft:#cda497;--ac:#ff7a50;--sobre:#2a0903;--dock:96px}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-img{max-width:100%}body{color:var(--ink);font:16px/1.5 Saira,'Segoe UI',Roboto,sans-serif;margin:0;min-height:100dvh;overflow-x:clip;background:var(--bg) linear-gradient(#05080e 55%,#0a1d2b) fixed}
+img{max-width:100%}body{color:var(--ink);font:16px/1.5 Karla,'Segoe UI',Roboto,sans-serif;margin:0;min-height:100dvh;overflow-x:clip;background:var(--bg) linear-gradient(#120808 50%,#33100c) fixed}
 .b{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
 .in{max-width:1040px;margin:0 auto}
-h1,h2,.ox{font-family:Oxanium,Saira,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1,h2,.ox{font-family:'Josefin Sans',Karla,sans-serif;font-weight:600;line-height:1.1;margin:0}
 h3{font-size:16px;margin:18px 0 4px;color:var(--ac);font-weight:600}
 p{margin:0}.s{color:var(--soft)}.p{font-size:14.5px}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -23,54 +23,55 @@ button,select,input,.arch{font:inherit;color:inherit}button{cursor:pointer}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
 .bt{border:1px solid var(--linea);background:var(--sup);border-radius:24px;min-height:46px;padding:6px 18px}
 .tx{border:0;background:none;min-height:44px;padding:4px 0;color:var(--ac)}
-.red{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid var(--linea);background:rgba(8,16,24,.72);display:grid;place-items:center;padding:0}
+.red{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid var(--linea);background:rgba(32,12,10,.8);display:grid;place-items:center;padding:0}
 .red[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--sobre)}.red:disabled{opacity:.35}
-select{background:var(--sup);border:1px solid var(--linea);border-radius:22px;min-height:46px;padding:4px 14px;font-size:16px;max-width:100%;cursor:pointer}option,optgroup{background:#0b1620;color:var(--ink);font:16px Saira,sans-serif}
+select{background:var(--sup);border:1px solid var(--linea);border-radius:22px;min-height:46px;padding:4px 14px;font-size:16px;max-width:100%;cursor:pointer}option,optgroup{background:#2a100d;color:var(--ink);font:16px Karla,sans-serif}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
 input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--ac),var(--linea))}
 input[type=range]::-moz-range-track{height:2px;background:var(--linea)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-11px;border-radius:50%;background:var(--bg);border:2px solid var(--ac);box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 12px var(--ac)}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ac);border:2px solid var(--bg)}
 .fila{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.val>select{flex:1 1 0}.val{display:flex;justify-content:space-between;gap:14px;align-items:center}
-/* barra inferior: el botón central siempre es buscar */
-.dock{position:fixed;z-index:9;left:0;right:0;bottom:0;height:calc(var(--dock) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:1fr 104px 1fr;align-items:center;max-width:460px;margin:0 auto;pointer-events:none}
-.dock button{pointer-events:auto;border:0;background:none;color:var(--soft);display:grid;justify-items:center;gap:3px;min-height:60px;align-content:center;font-size:14px;line-height:1.2}
-.dock button[aria-current=page]{color:var(--ink)}.dock button[aria-current=page] svg{color:var(--ac)}
-.dock .cen{width:78px;height:78px;margin:auto;border-radius:50%;color:var(--sobre);background:var(--ac);position:relative;font-weight:600;font-size:13px;gap:1px}
-.dock .cen::before{content:'';position:absolute;inset:-7px;border-radius:50%;border:1.5px solid var(--ac);opacity:.55;-webkit-mask:conic-gradient(#000 0 20%,#0000 20% 25%,#000 25% 45%,#0000 45% 50%,#000 50% 70%,#0000 70% 75%,#000 75% 95%,#0000 95%);mask:conic-gradient(#000 0 20%,#0000 20% 25%,#000 25% 45%,#0000 45% 50%,#000 50% 70%,#0000 70% 75%,#000 75% 95%,#0000 95%)}
+/* barra inferior: tres pestañas; la activa siempre va rellena */
+.dock{position:fixed;z-index:9;left:0;right:0;bottom:0;padding:0 14px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.dock>div{pointer-events:auto;max-width:430px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;border-radius:26px;background:#2a100d;border:1px solid var(--linea)}
+.dock button{border:0;background:none;border-radius:21px;color:var(--soft);display:grid;justify-items:center;gap:2px;min-height:58px;align-content:center;font-size:14.5px;line-height:1.2}
+.dock button[aria-current=page]{background:linear-gradient(120deg,#ff9156,#f4523c);color:var(--sobre);font-weight:700}
 .pag{padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(var(--dock) + 26px + env(safe-area-inset-bottom,0px))}
-body:not(.enmapa) .dock::before{content:'';position:fixed;z-index:-1;left:0;right:0;bottom:0;height:calc(var(--dock) + 22px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,#081621 34%)}
+body:not(.enmapa) .dock::before{content:'';position:fixed;z-index:-1;left:0;right:0;bottom:0;height:calc(var(--dock) + 26px + env(safe-area-inset-bottom,0px));background:linear-gradient(#33100c00,#30100c 45%)}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.cab h2{font-size:32px}
+.gra{border:0;border-radius:25px;min-height:50px;padding:8px 26px;font-weight:700;color:var(--sobre);background:linear-gradient(120deg,#ff9156,#f4523c);display:inline-flex;align-items:center;justify-content:center;gap:10px}
 /* Buscar */
 #cielo{position:fixed;inset:0;overflow:hidden}
 #mapa{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
-.sup{position:absolute;left:0;right:0;top:0;padding-top:calc(12px + env(safe-area-inset-top,0px));display:grid;justify-items:center;gap:10px;pointer-events:none}.sup>*{pointer-events:auto}
-#chora{background:rgba(8,16,24,.72);min-height:44px;font-size:15px}
-.panel{width:min(100%,420px);background:rgba(8,16,24,.94);border:1px solid var(--linea);border-radius:22px;padding:14px 18px}
-.inf{position:absolute;left:0;right:0;bottom:calc(var(--dock) + env(safe-area-inset-bottom,0px));padding-block:70px 16px;text-align:center;background:linear-gradient(#0000,rgba(5,8,14,.93) 38%,rgba(5,8,14,.97));pointer-events:none}.inf>*{pointer-events:auto}
-#cielo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--dock) + env(safe-area-inset-bottom,0px));background:rgba(5,8,14,.97);pointer-events:none}
+.sup{position:absolute;left:0;right:0;top:0;padding-top:calc(12px + env(safe-area-inset-top,0px));display:grid;justify-items:center;gap:10px;pointer-events:none}.sup>*{pointer-events:auto}.sup .ayuda{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(5vw,18px,env(safe-area-inset-right,0px))}
+#chora{background:rgba(32,12,10,.8);min-height:44px;font-size:15px}
+.panel{width:min(100%,420px);background:rgba(32,12,10,.96);border:1px solid var(--linea);border-radius:22px;padding:14px 18px}
+.inf{position:absolute;left:0;right:0;bottom:calc(var(--dock) + env(safe-area-inset-bottom,0px));padding-block:70px 16px;text-align:center;background:linear-gradient(#0000,rgba(18,8,8,.93) 38%,rgba(18,8,8,.97));pointer-events:none}.inf>*{pointer-events:auto}
+#cielo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--dock) + env(safe-area-inset-bottom,0px));background:rgba(18,8,8,.97);pointer-events:none}
 .nom{display:grid;grid-template-columns:48px minmax(0,auto) 48px;justify-content:center;align-items:center;gap:6px}
 .nom button{border:0;background:none;width:48px;height:48px;display:grid;place-items:center;color:var(--ac);padding:0}
-#todas{-webkit-appearance:none;appearance:none;border:0;background:none;padding:0 6px;font:600 clamp(32px,9vw,46px)/1.15 Oxanium,Saira,sans-serif;text-align:center;text-align-last:center;min-height:54px;text-overflow:ellipsis}
+#todas{-webkit-appearance:none;appearance:none;border:0;background:none;padding:0 6px;font:600 clamp(32px,9vw,46px)/1.15 'Josefin Sans',Karla,sans-serif;text-align:center;text-align-last:center;min-height:54px;text-overflow:ellipsis}
 #cd{font-size:17px}
 /* Fotos */
 .dos{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 @media(min-width:860px){.dos{grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:52px}}
 .col{display:grid;gap:18px;align-content:start}.caja{position:relative}
-.escena{background:#020306;border-radius:24px;overflow:auto;display:grid;place-items:center;min-height:240px;max-height:70vh;border:1px solid var(--linea)}
+.escena{background:#080303;border-radius:24px;overflow:auto;display:grid;place-items:center;min-height:240px;max-height:70vh;border:1px solid var(--linea)}
 .marco{position:relative;line-height:0;margin:auto;width:min(100%,46vh);aspect-ratio:3/4}.marco canvas{display:block;width:100%;height:100%}.marco #antes{position:absolute;inset:0}
 .marco #comp{position:absolute;inset:0;height:100%}
 #comp::-webkit-slider-runnable-track{height:100%;background:none}
-#comp::-webkit-slider-thumb{width:44px;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:radial-gradient(circle,#04131d 0 5px,var(--ac) 5.500px 15px,#0000 16px),linear-gradient(var(--ac),var(--ac)) center/1.500px 100% no-repeat}
+#comp::-webkit-slider-thumb{width:44px;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:radial-gradient(circle,#2a0903 0 5px,var(--ac) 5.500px 15px,#0000 16px),linear-gradient(var(--ac),var(--ac)) center/1.500px 100% no-repeat}
 #comp::-moz-range-track{background:none}#comp::-moz-range-thumb{width:44px;height:100%;border:0;border-radius:0;background:radial-gradient(circle,var(--ac) 0 15px,#0000 16px),linear-gradient(var(--ac),var(--ac)) center/1.500px 100% no-repeat}
-.et{position:absolute;bottom:12px;font-size:13.5px;line-height:1;padding:7px 11px;border-radius:14px;background:rgba(5,8,14,.72);pointer-events:none}.et.i{left:12px}.et.d{right:12px}
+.et{position:absolute;bottom:12px;font-size:13.5px;line-height:1;padding:7px 11px;border-radius:14px;background:rgba(18,8,8,.72);pointer-events:none}.et.i{left:12px}.et.d{right:12px}
 .caja>.red{position:absolute;top:10px;right:10px}
-.prog{position:absolute;inset:auto 12px 12px;background:rgba(5,8,14,.94);border:1px solid var(--linea);border-radius:18px;padding:12px 16px;line-height:1.35}
+.prog{position:absolute;inset:auto 12px 12px;background:rgba(18,8,8,.94);border:1px solid var(--linea);border-radius:18px;padding:12px 16px;line-height:1.35}
 .barra{height:2px;background:var(--linea);margin-top:10px}.barra i{display:block;height:100%;width:0;background:var(--ac)}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tres>*{border:0;background:none;padding:0;display:grid;justify-items:center;gap:7px;font-size:15px;line-height:1.2;cursor:pointer;position:relative;align-content:start}
-.tres span.c{width:62px;height:62px;border-radius:50%;border:1px solid var(--linea);background:var(--sup);display:grid;place-items:center}.tres .pr span.c{background:var(--ac);border-color:var(--ac);color:var(--sobre)}.tres :disabled{opacity:.4;cursor:default}
+.tres span.c{width:62px;height:62px;border-radius:50%;border:1px solid var(--linea);background:var(--sup);display:grid;place-items:center}.tres .pr span.c{background:linear-gradient(120deg,#ff9156,#f4523c);border-color:var(--ac);color:var(--sobre)}.tres :disabled{opacity:.4;cursor:default}
 .arch input{position:absolute;width:1px;height:1px;opacity:0}
-.seg{display:grid;grid-template-columns:repeat(3,auto);border:1px solid var(--linea);border-radius:25px;padding:3px}.seg button{border:0;background:none;border-radius:21px;min-height:44px;padding:4px 8px;color:var(--soft);line-height:1.1;font-size:15px}.seg button[aria-pressed=true]{background:rgba(124,212,255,.18);color:var(--ink);font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,auto);border:1px solid var(--linea);border-radius:25px;padding:3px}.seg button{border:0;background:none;border-radius:21px;min-height:44px;padding:4px 8px;color:var(--soft);line-height:1.1;font-size:15px}.seg button[aria-pressed=true]{background:rgba(255,122,80,.24);color:var(--ink);font-weight:600}
 .desl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}.desl::-webkit-scrollbar{display:none}
 .desl button{flex:none;border:0;background:none;min-height:44px;padding:4px 9px;color:var(--soft)}.desl button[aria-pressed=true]{color:var(--ac);font-weight:600}
 @media(min-width:860px){.desl{flex-wrap:wrap;margin:0;padding:0}}
@@ -80,26 +81,31 @@ details>div{padding-bottom:20px}ol{margin:0;padding-left:20px}li{margin-block:6p
 /* Noches */
 .dial{max-width:420px;margin:0 auto;position:relative}.dial svg{display:block;width:100%;height:auto;overflow:visible}
 .dial .cen2{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;width:62%;text-align:center}
-.dial .cen2 svg{width:44px;height:44px}.dial .cen2 b{font:600 clamp(25px,7vw,32px)/1.1 Oxanium,Saira,sans-serif}
-.dial text{fill:var(--soft);font:13px Saira,sans-serif}
-.res{text-align:center;max-width:46ch;margin:18px auto 24px}.res h2{font-size:clamp(24px,6vw,32px);margin-bottom:6px}
+.dial .cen2 svg{width:44px;height:44px}.dial .cen2 b{font:600 clamp(25px,7vw,32px)/1.1 'Josefin Sans',Karla,sans-serif}
+.dial text{fill:var(--soft);font:13px Karla,sans-serif}
+.res{text-align:center;max-width:46ch;margin:18px auto 24px}.res h3{font:600 26px/1.1 'Josefin Sans',Karla,sans-serif;color:var(--ink);font-size:clamp(24px,6vw,32px);margin:0 0 6px}
 .dias{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;max-width:620px;margin:0 auto 26px}
 .dias button{border:0;background:none;border-radius:16px;padding:9px 0 13px;display:grid;justify-items:center;gap:5px;font-size:13px;line-height:1.1;color:var(--soft)}
-.dias button b{font:600 18px/1 Oxanium,Saira,sans-serif;color:var(--ink)}.dias button i{width:22px;height:4px;border-radius:2px}
-.dias button[aria-pressed=true]{background:rgba(124,212,255,.16);color:var(--ink)}.dias button{position:relative}.dias .est{position:absolute;bottom:2px;width:5px;height:5px;border-radius:50%;background:var(--ac)}
+.dias button b{font:600 18px/1 'Josefin Sans',Karla,sans-serif;color:var(--ink)}.dias button i{width:22px;height:4px;border-radius:2px}
+.dias button[aria-pressed=true]{background:rgba(255,122,80,.2);color:var(--ink)}.dias button{position:relative}.dias .est{position:absolute;bottom:2px;width:5px;height:5px;border-radius:50%;background:var(--ac)}
 a{color:var(--ac)}
 /* Cámara en vivo */
-.vivo{position:fixed;inset:0;z-index:20;background:#030509;overflow:hidden}
+.vivo{position:fixed;inset:0;z-index:20;background:#0a0404;overflow:hidden}
 .vivo video,.vivo canvas{position:absolute;inset:0;width:100%;height:100%}.vivo video{object-fit:cover}.vivo canvas{touch-action:none}
 .va,.vb{position:absolute;left:0;right:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.va{top:0;padding-top:max(14px,env(safe-area-inset-top,0px));display:flex;gap:10px;justify-content:space-between;align-items:center}.va select{background:rgba(8,16,24,.72);font-weight:600}
-.vb{bottom:0;padding-top:60px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px));display:grid;gap:4px;justify-items:center;text-align:center;background:linear-gradient(#0000,rgba(3,5,9,.8) 60%);pointer-events:none}.vb>*{pointer-events:auto}
-#vguia{font:600 25px/1.15 Oxanium,Saira,sans-serif;text-wrap:balance}.vb.ya #vguia{color:var(--ac)}
+.va{top:0;padding-top:max(14px,env(safe-area-inset-top,0px));display:flex;gap:10px;justify-content:space-between;align-items:center}.va select{background:rgba(32,12,10,.8);font-weight:600}
+.vb{bottom:0;padding-top:60px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px));display:grid;gap:4px;justify-items:center;text-align:center;background:linear-gradient(#0000,rgba(14,5,5,.8) 60%);pointer-events:none}.vb>*{pointer-events:auto}
+#vguia{font:600 25px/1.15 'Josefin Sans',Karla,sans-serif;text-wrap:balance}.vb.ya #vguia{color:var(--ac)}
 .vf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:min(100%,420px);font-size:15px}
 .disp{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;width:min(100%,420px);gap:10px;margin-top:6px}.disp>:first-child{justify-self:start}
 #vtoma{width:78px;height:78px;border-radius:50%;border:2px solid var(--ink);background:none;padding:6px;margin:auto}#vtoma::before{content:'';display:block;width:100%;height:100%;border-radius:50%;background:var(--ink)}
 .tomando #vtoma::before{border-radius:14px;background:var(--ac);transform:scale(.55)}.tomando .vf,.tomando .va select,.tomando #vcam,.tomando #vnum,.tomando #vcorr{visibility:hidden}
+.hoja{position:fixed;inset:0;z-index:30;background:rgba(10,4,4,.88);display:grid;place-items:center;padding:18px;overflow:auto}
+.hoja>div{width:min(100%,420px);background:#2a100d;border:1px solid var(--linea);border-radius:28px;padding:22px 22px 18px;display:grid;gap:12px;justify-items:center;text-align:center}.hoja svg:not(.i){width:min(100%,300px);height:auto;display:block;margin:0 auto 6px}.hoja h2{font-size:27px;margin-bottom:8px;text-wrap:balance}
+.pasos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%}.pasos::-webkit-scrollbar{display:none}.pasos article{flex:0 0 100%;scroll-snap-align:center;padding:0 2px}
+.puntos{display:flex;gap:7px}.puntos i{width:8px;height:8px;border-radius:50%;background:#6b3024}.puntos i.si{background:var(--ac)}
 [hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.pasos{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
@@ -107,16 +113,16 @@ a{color:var(--ac)}
 <main id="todo">
 <section id="cielo" aria-label="Buscar constelaciones">
   <canvas id="mapa" tabindex="0" aria-label="Mapa del cielo. Arrastra para mirar alrededor."></canvas>
-  <div class="sup b"><button class="bt" id="chora" aria-expanded="false" aria-controls="pcuando"><span id="cuandot"></span></button>
+  <div class="sup b"><button class="red ayuda" aria-label="Ver el tutorial"><svg class="i" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.200 2.800c-.8.4-1.200 1-1.200 2M12 17.500v.01"/></svg></button><button class="bt" id="chora" aria-expanded="false" aria-controls="pcuando"><span id="cuandot"></span></button>
     <div class="panel" id="pcuando" hidden>
       <div class="val"><label for="cuando">Hora</label><button class="tx" id="ahora">Ahora</button></div><input type="range" id="cuando" min="0" max="1440" step="10" value="0">
       <div class="val" style="margin-top:8px"><select id="lugar1" class="lugar" aria-label="Lugar"></select><span class="fila" style="flex-wrap:nowrap;gap:8px"><button class="red" id="lejos" aria-label="Alejar"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="red" id="cerca" aria-label="Acercar"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></span></div>
     </div></div>
   <div class="inf b"><div class="nom"><button id="ant" aria-label="Constelación anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><select id="todas" aria-label="Constelación"></select><button id="sig" aria-label="Constelación siguiente"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
-    <p id="cd"></p><p class="s p" id="cm"></p><p id="avisob" class="p" role="status" style="color:var(--ac);margin:8px auto 0;max-width:44ch" hidden></p></div>
+    <p id="cd"></p><p class="s p" id="cm"></p><button class="gra" id="brujula" style="margin-top:12px"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>Abrir la cámara</button><p id="avisob" class="p" role="status" style="color:var(--ac);margin:8px auto 0;max-width:44ch" hidden></p></div>
 </section>
 
-<section id="fotos" aria-label="Fotos" class="b pag" hidden><div class="in dos">
+<section id="fotos" aria-label="Fotos" class="b pag" hidden><div class="in cab"><h2>Fotos</h2><button class="red ayuda" aria-label="Ver el tutorial"><svg class="i" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.200 2.800c-.8.4-1.200 1-1.200 2M12 17.500v.01"/></svg></button></div><div class="in dos">
   <div class="caja">
     <div class="escena" id="escena"><div class="marco" id="marco"><canvas id="despues" width="3" height="4" aria-label="Imagen mejorada"></canvas><canvas id="antes" width="3" height="4" aria-label="Foto sin procesar"></canvas><input type="range" id="comp" min="0" max="100" value="30" aria-label="Comparar antes y después"></div></div>
     <span class="et i" id="eti">Una foto</span><span class="et d" id="etd">Combinada</span>
@@ -132,21 +138,21 @@ a{color:var(--ac)}
         <div class="fila"><label for="res" class="s">Tamaño</label><select id="res"><option value="1600">Rápido, 1600 px</option><option value="2400" selected>Bueno, 2400 px</option><option value="4000">Máximo, 4000 px (lento)</option></select><button class="tx" id="otra" hidden>Procesar de nuevo</button></div></div></details>
       <details><summary>Ayuda</summary><div>
         <h3 style="margin-top:0">¿Una foto o varias?</h3><p>Varias distintas, siempre que puedas. El grano cambia en cada foto y las estrellas no: con 12, el grano baja unas 3.5 veces y salen estrellas que antes tapaba. Con una sola se separa la imagen en capas, se limpia el grano de cada una y se vuelven a sumar; no aparece nada que la foto no captó. Copiar la misma foto no suma, y si repites alguna la descarto.</p>
-        <h3>Cómo tomarlas con tu A34</h3><ol><li>Apoya bien el teléfono o usa trípode, y apunta solo al cielo.</li><li>Con «Tomar» lo haces desde aquí. La cámara de una página expone poco tiempo, así que sirve sobre todo para las estrellas más brillantes.</li><li>Para el mejor resultado usa la cámara del teléfono: Más, Pro, ISO 800 a 1600, la velocidad más larga que te deje (hasta 10 segundos), enfoque en infinito y temporizador de 2 segundos. Toma 12 o más y tráelas con «Elegir».</li><li>Si tu modo Pro no muestra la velocidad, prueba con la app DeepSkyCamera.</li></ol>
+        <h3>Cómo tomarlas con tu A34</h3><ol><li>Apóyalo en una ventana grande, un trípode o algo firme, y no lo muevas.</li><li>Con «Tomar» lo haces desde aquí. La página ajusta sola la exposición, el ISO, el enfoque y el color hasta donde tu teléfono lo permite, y al final te dice qué usó.</li><li>Para el mejor resultado usa la cámara del teléfono: Más, Pro, ISO 800 a 1600, la velocidad más larga que te deje (hasta 10 segundos), enfoque en infinito y temporizador de 2 segundos. Toma 12 o más y tráelas con «Elegir».</li><li>Si tu modo Pro no muestra la velocidad, prueba con la app DeepSkyCamera.</li></ol>
         <h3>Qué le hace a tus fotos</h3><p>Alinea las estrellas, promedia y descarta satélites y aviones. No usa IA. El único efecto añadido es «Destacar», y en cero desaparece. Con una foto de mucho grano puede quedar algún punto que no es estrella. Tus fotos no salen del teléfono.</p></div></details>
     </div>
   </div>
 </div></section>
 
-<section id="noches" aria-label="Noches despejadas" class="b pag" hidden><div class="in">
+<section id="noches" aria-label="Noches despejadas" class="b pag" hidden><div class="in cab"><h2>Noches</h2><button class="red ayuda" aria-label="Ver el tutorial"><svg class="i" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.200 2.800c-.8.4-1.200 1-1.200 2M12 17.500v.01"/></svg></button></div><div class="in">
   <div class="dial" id="dial"></div>
-  <div class="res"><h2 id="mejor">Calculando</h2><p id="mejord"></p></div>
+  <div class="res"><h3 id="mejor">Calculando</h3><p id="mejord"></p></div>
   <div class="dias" id="dias" role="group" aria-label="Elegir noche"></div>
   <div class="fila" style="justify-content:center"><select id="lugar2" class="lugar" aria-label="Lugar"></select><button class="tx" id="gps">Usar mi ubicación</button><button class="tx" id="recarga">Actualizar</button></div>
   <p class="s p" id="fuente" role="status" style="text-align:center;max-width:52ch;margin:10px auto 0"></p>
 </div></section>
 
-<nav class="dock" aria-label="Secciones"><button id="t-fotos"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg>Fotos</button><button id="t-mapa" class="cen" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>Buscar</button><button id="brujula" class="cen"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>Cámara</button><button id="t-noches"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>Noches</button></nav>
+<nav class="dock" aria-label="Secciones"><div><button id="t-fotos"><svg class="i" viewBox="0 0 24 24"><path d="M12 4 3 9l9 5 9-5zM4.500 13 12 17.200 19.500 13M4.500 16.800 12 21l7.500-4.200"/></svg>Fotos</button><button id="t-mapa"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.800 8.200-2.300 5.300-5.300 2.300 2.300-5.300z"/></svg>Buscar</button><button id="t-noches"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>Noches</button></div></nav>
 </main>
 
 <div class="vivo" id="vivo" role="dialog" aria-label="Cámara en vivo" hidden>
@@ -155,7 +161,16 @@ a{color:var(--ac)}
   <div class="vb" id="vb"><p id="vguia" role="status"></p><p class="p" id="vnota"></p><button class="tx" id="vcorr" hidden>Quitar corrección</button>
     <div class="vf" id="vf"><label for="fan">Cámara</label><input type="range" id="fan" min="0" max="100" aria-label="Intensidad del fantasma"><span>Fantasma</span></div>
     <div class="disp" id="disp"><button class="bt" id="vnum" aria-label="Cuántas fotos tomar"></button><button id="vtoma" aria-label="Tomar fotos"></button><span></span></div></div>
+  <div class="hoja" id="fijo" role="dialog" aria-label="Antes de tomar la foto" hidden><div><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="60" y="14" width="200" height="150" rx="6" fill="#200b0a" stroke="#c9735a" stroke-width="6"/><path d="M160 17v144M63 86h194" stroke="#c9735a" stroke-width="4"/><g fill="#ffe9dc"><circle cx="92" cy="40" r="2.400"/><circle cx="124" cy="62" r="1.800"/><circle cx="196" cy="36" r="2.800"/><circle cx="232" cy="62" r="1.800"/><circle cx="218" cy="112" r="2"/><circle cx="84" cy="122" r="1.800"/><circle cx="112" cy="106" r="2.200"/></g><path d="M40 164h240v12H40z" fill="#c9735a"/><path d="M40 176h240v5H40z" fill="#7d3527"/><path d="M126 163 150 74q2-7 9-5l34 9q7 2 5 9l-24 76z" fill="#ff8a58"/><path d="m134 163 22-82q1-4 5-3l27 7q4 1 3 5l-21 73z" fill="#3a130d"/><path d="M198 88q1-7-5-9l-6-2 0 0-24 86h11z" fill="#e2543a"/></svg><h2>Primero deja fijo el teléfono</h2><p>Apóyalo en una ventana grande, un trípode o algo firme, con la cámara hacia el cielo. <b>No lo toques ni lo muevas hasta que termine.</b></p><p class="s p">Si queda contra el vidrio, apaga la luz del cuarto para que no haya reflejos. Yo espero a que esté quieto, ajusto la cámara y tomo <span id="fn"></span>.</p><button class="gra" id="vempezar">Ya está fijo, empezar</button><button class="tx" id="vno">Todavía no</button></div></div>
 </div>
+<div class="hoja" id="tuto" role="dialog" aria-label="Cómo usar Cielo claro" hidden><div>
+  <div class="pasos" id="pasos">
+    <article><svg viewBox="0 0 320 186" aria-hidden="true"><g stroke="#ff7a50" stroke-width="3" fill="none" stroke-linejoin="round"><path d="m128 34 16 52-20 62M200 44l-34 48 28 56M144 86l11 3 11 3M128 34l72 10M124 148l70 0"/></g><g fill="#fff1e8"><circle cx="128" cy="34" r="6" fill="#ffb27a"/><circle cx="200" cy="44" r="4.500"/><circle cx="144" cy="86" r="4"/><circle cx="155" cy="89" r="4"/><circle cx="166" cy="92" r="4"/><circle cx="124" cy="148" r="4.500"/><circle cx="194" cy="148" r="6"/><circle cx="60" cy="40" r="2"/><circle cx="262" cy="120" r="2.200"/><circle cx="84" cy="122" r="1.800"/><circle cx="248" cy="38" r="1.800"/></g><path d="m44 78-14 14 14 14M276 78l14 14-14 14" stroke="#ffb196" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Elige qué buscar</h2><p>En Buscar, cambia de constelación con las flechas o toca su nombre para ver todas. Debajo dice hacia dónde mirar y a qué hora se ve mejor.</p></article>
+    <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="112" y="6" width="96" height="174" rx="16" fill="#ff8a58"/><rect x="119" y="14" width="82" height="158" rx="10" fill="#1a0908"/><g stroke="#ff7a50" stroke-width="2.500" fill="none"><path d="m142 52 10 26-12 32M180 58l-18 23 14 32M152 78l10 3M142 52l38 6M140 110l36 3" opacity=".75"/></g><g fill="#fff1e8"><circle cx="142" cy="52" r="3.500"/><circle cx="180" cy="58" r="3"/><circle cx="152" cy="78" r="2.500"/><circle cx="162" cy="81" r="2.500"/><circle cx="140" cy="110" r="3"/><circle cx="176" cy="113" r="3.500"/></g><circle cx="142" cy="52" r="8" fill="none" stroke="#ffe08a" stroke-width="1.800"/><circle cx="176" cy="113" r="8" fill="none" stroke="#ffe08a" stroke-width="1.800"/><circle cx="160" cy="150" r="10" fill="none" stroke="#fff1e8" stroke-width="2.500"/><circle cx="160" cy="150" r="6" fill="#fff1e8"/><path d="M228 94q34-4 44-40M272 54l-12 9M272 54l4 14" stroke="#ffb196" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Abre la cámara</h2><p>Levanta el teléfono y sigue la indicación hasta llegar. Encima verás, como un fantasma, el cielo que debería salir. Un círculo amarillo marca cada estrella que la cámara sí ve.</p></article>
+    <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="60" y="14" width="200" height="150" rx="6" fill="#200b0a" stroke="#c9735a" stroke-width="6"/><path d="M160 17v144M63 86h194" stroke="#c9735a" stroke-width="4"/><g fill="#ffe9dc"><circle cx="92" cy="40" r="2.400"/><circle cx="124" cy="62" r="1.800"/><circle cx="196" cy="36" r="2.800"/><circle cx="232" cy="62" r="1.800"/><circle cx="218" cy="112" r="2"/><circle cx="84" cy="122" r="1.800"/><circle cx="112" cy="106" r="2.200"/></g><path d="M40 164h240v12H40z" fill="#c9735a"/><path d="M40 176h240v5H40z" fill="#7d3527"/><path d="M126 163 150 74q2-7 9-5l34 9q7 2 5 9l-24 76z" fill="#ff8a58"/><path d="m134 163 22-82q1-4 5-3l27 7q4 1 3 5l-21 73z" fill="#3a130d"/><path d="M198 88q1-7-5-9l-6-2 0 0-24 86h11z" fill="#e2543a"/></svg><h2>Deja fijo el teléfono</h2><p>Para tomar fotos, apóyalo en una ventana grande, un trípode o algo firme y toca el botón blanco. No lo muevas: ajusto la cámara, tomo 12 fotos y las mejoro. También puedes traer fotos tuyas desde Fotos.</p></article>
+    <article><svg viewBox="0 0 320 186" aria-hidden="true"><g fill="none" stroke-width="17"><path d="M50 158A110 110 0 0 1 64 104" stroke="#4a1d16"/><path d="M67 99A110 110 0 0 1 150 48.500" stroke="#ffd2ba"/><path d="M156 48A110 110 0 0 1 253 99" stroke="#8a4031"/><path d="M256 104A110 110 0 0 1 270 158" stroke="#4a1d16"/></g><circle cx="160" cy="130" r="26" fill="#4a1d16"/><path d="M160 104a26 26 0 0 0 0 52 20 26 0 0 1 0-52z" fill="#fff1e8"/></svg><h2>Escoge una buena noche</h2><p>Noches te muestra nubes, Luna y horas oscuras. Entre más clara la franja, mejor. Toca un día para ver si conviene salir.</p></article>
+  </div>
+  <div class="val" style="width:100%"><button class="tx" id="tcerrar">Saltar</button><span class="puntos" id="puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button class="gra" id="tsig">Siguiente</button></div></div></div>
 <script>
 {
 /* Catálogo de estrellas y figuras: d3-celestial
@@ -567,7 +582,7 @@ const TABS={'t-fotos':'fotos','t-mapa':'cielo','t-noches':'noches'},RUTA={'t-fot
 let actual='t-mapa';
 function ir(t){
   actual=t;for(const k in TABS){k===t?$(k).setAttribute('aria-current','page'):$(k).removeAttribute('aria-current');$(TABS[k]).hidden=k!==t}
-  $('t-mapa').hidden=t==='t-mapa';$('brujula').hidden=t!=='t-mapa';document.body.classList.toggle('enmapa',t==='t-mapa');
+  document.body.classList.toggle('enmapa',t==='t-mapa');
   if(t==='t-mapa')actualizar();if(t==='t-noches')verNoches();if(t==='t-fotos'){encuadrar();if(!pila&&!fotos&&!turno)procesar(ejemplo(),true)}
 }
 for(const k in TABS)$(k).onclick=()=>{history.replaceState(null,'','#'+RUTA[k]);ir(k);scrollTo(0,0)};
@@ -586,14 +601,14 @@ $('estilos').onclick=e=>{const k=e.target.dataset.e;if(k){P={...EST[k]};ponerP()
 ponerP();
 function avisar(f,t){$('prog').hidden=false;$('progt').textContent=t;$('progb').style.width=Math.round(100*f)+'%'}
 function decir(t){$('aviso').hidden=!t;$('aviso').textContent=t||''}
-function encuadrar(){comparar();if(!pila)return;const{w,h}=pila.st,m=$('marco'),e=$('escena'),d=Math.min(2,devicePixelRatio||1);
+function encuadrar(){$('comp').hidden=$('eti').hidden=$('etd').hidden=!pila;if(!pila)return;$('comp').hidden=cerca;comparar();const{w,h}=pila.st,m=$('marco'),e=$('escena'),d=Math.min(2,devicePixelRatio||1);
   if(cerca){m.style.aspectRatio='auto';m.style.width=w/d+'px';m.style.height=h/d+'px'}else{const a=Math.min(e.clientWidth,innerHeight*(innerWidth<600?.45:.68)*w/h);m.style.width=a+'px';m.style.height=a*h/w+'px'}comparar()}
 addEventListener('resize',encuadrar);
 function comparar(){const W=$('marco').clientWidth||300,v=100*(22+$('comp').value/100*(W-44))/W;$('antes').style.clipPath=`inset(0 ${100-v}% 0 0)`;$('eti').hidden=v<22;$('etd').hidden=v>76}$('comp').oninput=comparar;comparar();
 async function revelarYa(){if(!pila)return;const r=++rev;clearTimeout(reloj);full=false;const im=await revelar(mini,an,P,()=>r===rev);if(!im)return;const c=$('despues');c.width=im.width;c.height=im.height;c.getContext('2d').putImageData(im,0,0);reloj=setTimeout(()=>completa(r),650)}
 async function completa(r=rev){if(full)return true;if(mini===pila.st){full=true;return true}const im=await revelar(pila.st,an,P,()=>r===rev);if(!im)return false;const c=$('despues');c.width=im.width;c.height=im.height;c.getContext('2d').putImageData(im,0,0);full=true;return true}
 async function procesar(ff,ej){
-  const t=++turno;rev++;clearTimeout(reloj);decir('');for(const k of['guardar','zoom'])$(k).disabled=true;$('otra').hidden=true;
+  const t=++turno;rev++;clearTimeout(reloj);decir('');if(!ej){$('pie').textContent='Mejorando tus fotos';$('consejo').hidden=true}for(const k of['guardar','zoom'])$(k).disabled=true;$('otra').hidden=true;
   let candado=null;try{candado=await navigator.wakeLock?.request('screen')}catch{}
   try{
     const q=await combinar(ff,+$('res').value,avisar,()=>t===turno);if(!q)return;
@@ -608,7 +623,7 @@ async function procesar(ff,ej){
     $('eti').textContent=una?'Original':'Una foto';$('etd').textContent=una?'Limpia':'Combinada';$('consejo').textContent=una?'Con 12 o más distintas del mismo cielo aparecen más estrellas.':ej?'Sirve una sola foto, pero con 12 o más distintas del mismo cielo aparecen más estrellas.':I.usadas<12?`Con 12 o más fotos distintas saldría mejor: ahora van ${I.usadas}.`:'';$('consejo').hidden=!$('consejo').textContent;
     $('tomarf').classList.toggle('pr',ej);$('guardar').classList.toggle('pr',!ej);
     const G2={};for(const f of I.fuera)(G2[f.por]??=[]).push(f.nombre);const m=I.fuera.length?'No usé '+Object.entries(G2).map(([p,n])=>n.length===1?`${n[0]}: ${p}`:`${n.length} fotos: ${p}`).join('; ')+'.':'';
-    decir(m);
+    decir([m,ff.camara&&`Cámara: ${ff.camara}.`].filter(Boolean).join(' '));
     for(const k of['guardar','zoom'])$(k).disabled=false;
   }catch(e){if(t===turno)decir(e.message||'Algo falló al combinar las fotos.');if(t===turno&&ff[0]?.nombre?.startsWith('Toma'))decir('La cámara de la página no captó suficientes estrellas. Prueba en un lugar más oscuro, o toma las fotos con el modo Pro del teléfono y tráelas con «Elegir».')}
   finally{if(t===turno){$('prog').hidden=true;$('otra').hidden=!fotos}try{candado?.release()}catch{}}
@@ -651,34 +666,33 @@ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 function dibujar(){
   if($('cielo').hidden&&!V.vivo)return;const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2.5,devicePixelRatio||1);if(!W)return;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
   if(V.vivo&&!V.M){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);return}
-  const t=tiempo(),th=lst(t,lugar.lon),[r,u,f]=base(),cam=conVideo(),fp=cam?focal(W,H):0,esc2=Math.min(W,H)/2/(2*Math.tan(V.fov*G/4)),CY=V.vivo?H/2:H*.43;V.gpp=cam?57.3/fp:V.fov/Math.min(W,H);
+  const t=tiempo(),th=lst(t,lugar.lon),[r,u,f]=base(),cam=conVideo(),fp=cam?focal(W,H):0,esc2=Math.min(W,H)/2/(2*Math.tan(V.fov*G/4)),CY=V.vivo?H/2:H*.39;V.gpp=cam?57.3/fp:V.fov/Math.min(W,H);
   const pr=cam?v=>{const z=dot(v,f);return z<.12?null:[W/2+fp*dot(v,r)/z,H/2-fp*dot(v,u)/z]}:v=>{const z=dot(v,f);if(z<-.6)return null;const k=2*esc2/(1+z);return[W/2+k*dot(v,r),CY-k*dot(v,u)]};
   const pe=(ra,de)=>pr(enu(ra,de,th,lugar.lat)),fuera=p=>!p||p[0]<-60||p[1]<-60||p[0]>W+60||p[1]>H+60,ancho=cam?57.3*Math.min(W,H)/fp:V.fov;
   cx.setTransform(d,0,0,d,0,0);cx.lineCap='round';cx.lineJoin='round';
   const fa=cam?V.fan/100:1;
-  if(cam){cx.clearRect(0,0,W,H);cx.fillStyle=`rgba(5,5,8,${.45*fa})`;cx.fillRect(0,0,W,H);cx.globalAlpha=fa;cx.strokeStyle='rgba(124,212,255,.7)';cx.lineWidth=1.2;cx.setLineDash([2,7]);cx.beginPath();let on=false;for(let a=0;a<=360;a+=3){const p=pr([sen(a),cs(a),0]);if(!p){on=false;continue}on?cx.lineTo(...p):cx.moveTo(...p);on=true}cx.stroke();cx.setLineDash([])}
-  else{const as=altura(sol(t),t,lugar)[0];cx.fillStyle=as>-6?'#173247':as>-14?'#0b1a28':'#04070d';cx.fillRect(0,0,W,H);
+  if(cam){cx.clearRect(0,0,W,H);cx.fillStyle=`rgba(5,5,8,${.45*fa})`;cx.fillRect(0,0,W,H);cx.globalAlpha=fa;cx.strokeStyle='rgba(255,160,125,.75)';cx.lineWidth=1.2;cx.setLineDash([2,7]);cx.beginPath();let on=false;for(let a=0;a<=360;a+=3){const p=pr([sen(a),cs(a),0]);if(!p){on=false;continue}on?cx.lineTo(...p):cx.moveTo(...p);on=true}cx.stroke();cx.setLineDash([])}
+  else{const as=altura(sol(t),t,lugar)[0];cx.fillStyle=as>-6?'#5a2a22':as>-14?'#2a1212':'#0c0505';cx.fillRect(0,0,W,H);
     /* suelo: el horizonte es un círculo en esta proyección */
-    const CX=W/2,nx=r[2],ny=u[2],nz=Math.abs(f[2])<1e-3?1e-3:f[2];cx.beginPath();if(nz>0)cx.rect(0,0,W,H);cx.arc(CX+2*nx/nz*esc2,CY-2*ny/nz*esc2,2/Math.abs(nz)*esc2,0,7);cx.fillStyle='#0a1a26';cx.fill('evenodd');
+    const CX=W/2,nx=r[2],ny=u[2],nz=Math.abs(f[2])<1e-3?1e-3:f[2];cx.beginPath();if(nz>0)cx.rect(0,0,W,H);cx.arc(CX+2*nx/nz*esc2,CY-2*ny/nz*esc2,2/Math.abs(nz)*esc2,0,7);cx.fillStyle='#2b0f0c';cx.fill('evenodd');
     /* retícula de altura y rumbo */
-    cx.strokeStyle='rgba(124,212,255,.13)';cx.lineWidth=1;const cur=P=>{cx.beginPath();let on=false;for(const v of P){const p=pr(v);if(!p||Math.abs(p[0])>9e3||Math.abs(p[1])>9e3){on=false;continue}on?cx.lineTo(...p):cx.moveTo(...p);on=true}cx.stroke()};
+    cx.strokeStyle='rgba(255,150,115,.12)';cx.lineWidth=1;const cur=P=>{cx.beginPath();let on=false;for(const v of P){const p=pr(v);if(!p||Math.abs(p[0])>9e3||Math.abs(p[1])>9e3){on=false;continue}on?cx.lineTo(...p):cx.moveTo(...p);on=true}cx.stroke()};
     for(const a of[20,40,60,80])cur(Array.from({length:91},(_,i)=>[sen(i*4)*cs(a),cs(i*4)*cs(a),sen(a)]));for(let z=0;z<360;z+=30)cur(Array.from({length:21},(_,i)=>[sen(z)*cs(i*4),cs(z)*cs(i*4),sen(i*4)]));
-    cx.strokeStyle='rgba(124,212,255,.6)';cx.lineWidth=1.3;cur(Array.from({length:121},(_,i)=>[sen(i*3),cs(i*3),0]));cx.beginPath();for(let z=0;z<360;z+=5){const a=pr([sen(z),cs(z),0]),b=pr([sen(z)*cs(z%15?1:2),cs(z)*cs(z%15?1:2),sen(z%15?1:2)]);if(a&&b&&!fuera(a)){cx.moveTo(...a);cx.lineTo(...b)}}cx.stroke()}
-  for(const c of CO){const s=c[0]===sel;if(cam)cx.globalAlpha=s?Math.max(.3,fa):fa;cx.strokeStyle=s?'#7cd4ff':cam?'rgba(214,232,242,.42)':'rgba(170,200,218,.24)';cx.lineWidth=s?(cam?2.8:2.2):1;cx.shadowColor='#3fb6ff';cx.shadowBlur=s?14*d:0;cx.beginPath();for(const g of c[5]){let on=false;for(let i=0;i<g.length;i+=2){const p=pe(g[i],g[i+1]);if(!p){on=false;continue}on?cx.lineTo(...p):cx.moveTo(...p);on=true}}cx.stroke()}
+    cx.strokeStyle='rgba(255,130,90,.6)';cx.lineWidth=1.3;cur(Array.from({length:121},(_,i)=>[sen(i*3),cs(i*3),0]));cx.beginPath();for(let z=0;z<360;z+=5){const a=pr([sen(z),cs(z),0]),b=pr([sen(z)*cs(z%15?1:2),cs(z)*cs(z%15?1:2),sen(z%15?1:2)]);if(a&&b&&!fuera(a)){cx.moveTo(...a);cx.lineTo(...b)}}cx.stroke()}
+  for(const c of CO){const s=c[0]===sel;if(cam)cx.globalAlpha=s?Math.max(.3,fa):fa;cx.strokeStyle=s?'#ff7a50':cam?'rgba(245,222,212,.42)':'rgba(230,185,170,.24)';cx.lineWidth=s?(cam?2.8:2.2):1;cx.shadowColor='#ff3d1f';cx.shadowBlur=s?14*d:0;cx.beginPath();for(const g of c[5]){let on=false;for(let i=0;i<g.length;i+=2){const p=pe(g[i],g[i+1]);if(!p){on=false;continue}on?cx.lineTo(...p):cx.moveTo(...p);on=true}}cx.stroke()}
   cx.shadowBlur=0;const lim=cam?4.8:ancho>100?4.4:5.3,q=Math.min(1.7,Math.sqrt(85/ancho));
-  for(let i=0,j=0;i<ES.length;i+=4,j++){const m=ES[i+2]/10;if(m>lim)break;const v=enu(ES[i]/10,ES[i+1]/10,th,lugar.lat),p=pr(v);if(fuera(p))continue;if(cam){if(v[2]<0)continue;const z=Math.max(3.500,(19-3.300*m)*Math.min(1.4,q)),n=V.ve.has(j);cx.globalAlpha=fa*Math.min(1,1.15-.13*m);cx.drawImage(halo(ES[i+3]/10),p[0]-z,p[1]-z,2*z,2*z);if(n){cx.globalAlpha=Math.max(.75,fa);cx.strokeStyle='#8df0c0';cx.lineWidth=1.8;cx.beginPath();cx.arc(p[0],p[1],13,0,7);cx.stroke()}continue}
+  for(let i=0,j=0;i<ES.length;i+=4,j++){const m=ES[i+2]/10;if(m>lim)break;const v=enu(ES[i]/10,ES[i+1]/10,th,lugar.lat),p=pr(v);if(fuera(p))continue;if(cam){if(v[2]<0)continue;const z=Math.max(3.500,(19-3.300*m)*Math.min(1.4,q)),n=V.ve.has(j);cx.globalAlpha=fa*Math.min(1,1.15-.13*m);cx.drawImage(halo(ES[i+3]/10),p[0]-z,p[1]-z,2*z,2*z);if(n){cx.globalAlpha=Math.max(.75,fa);cx.strokeStyle='#ffe08a';cx.lineWidth=1.8;cx.beginPath();cx.arc(p[0],p[1],13,0,7);cx.stroke()}continue}
     cx.globalAlpha=v[2]<0?.25:1;cx.fillStyle=COL[j];cx.beginPath();cx.arc(p[0],p[1],Math.max(.6,(4.6-.82*m)*.95*q),0,7);cx.fill()}
-  cx.globalAlpha=cam?fa:1;const cajas=[],tx=(s,p,c,z=13,w=500,ya)=>{if(fuera(p))return;cx.font=`${w} ${z}px Saira,sans-serif`;const a=cx.measureText(s).width/2+3,k=[p[0]-a,p[1]-z,p[0]+a,p[1]+4];if(!ya&&cajas.some(q=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]))return;cajas.push(k);cx.textAlign='center';cx.lineWidth=3;cx.strokeStyle='rgba(7,7,11,.85)';cx.strokeText(s,p[0],p[1]);cx.fillStyle=c;cx.fillText(s,p[0],p[1])};
+  cx.globalAlpha=cam?fa:1;const cajas=[],tx=(s,p,c,z=13,w=500,ya)=>{if(fuera(p))return;cx.font=`${w} ${z}px Karla,sans-serif`;const a=cx.measureText(s).width/2+3,k=[p[0]-a,p[1]-z,p[0]+a,p[1]+4];if(!ya&&cajas.some(q=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]))return;cajas.push(k);cx.textAlign='center';cx.lineWidth=3;cx.strokeStyle='rgba(7,7,11,.85)';cx.strokeText(s,p[0],p[1]);cx.fillStyle=c;cx.fillText(s,p[0],p[1])};
   for(const p of planetas(t)){const q=pe(...p.eq);if(!fuera(q)){cx.fillStyle='#fff3cf';cx.beginPath();cx.arc(q[0],q[1],5,0,7);cx.fill();tx(p.nombre,[q[0],q[1]-10],'#fff3cf',13,700)}}
   const L=luna(t),lp=pe(...L.eq);if(!fuera(lp)){cx.fillStyle='#fffaec';cx.globalAlpha=(.35+.65*L.luz)*(cam?fa:1);cx.beginPath();cx.arc(lp[0],lp[1],9,0,7);if(cam){cx.strokeStyle='#fffaec';cx.lineWidth=1.5;cx.stroke()}else cx.fill();cx.globalAlpha=cam?fa:1;tx('Luna',[lp[0],lp[1]-14],'#fffaec',13,700)}
-  const S=elegida(),sp=pe(...S.eq),sv=enu(...S.eq,th,lugar.lat);if(0){let y=1e9;for(const g of S[5])for(let i=0;i<g.length;i+=2){const p=pe(g[i],g[i+1]);if(p)y=Math.min(y,p[1])}tx(S[1],[sp[0],Math.max(24,Math.min(y,sp[1]+4)-16)],'#a5e2ff',19,700,true)}
-  if(sp&&!cam){let R=0;for(const g of S[5])for(let i=0;i<g.length;i+=2){const p=pe(g[i],g[i+1]);if(p)R=Math.max(R,Math.hypot(p[0]-sp[0],p[1]-sp[1]))}R=Math.min(W*.44,R+16);cx.strokeStyle='rgba(124,212,255,.5)';cx.lineWidth=1.2;for(let q=0;q<4;q++){cx.beginPath();cx.arc(sp[0],sp[1],R,q*1.5708+.2,q*1.5708+1.37);cx.stroke()}cajas.push([sp[0]-20,sp[1]-8,sp[0]+20,sp[1]+8])}
-  ['N','NE','E','SE','S','SO','O','NO'].forEach((n,i)=>{const p=pr([sen(i*45),cs(i*45),0]);if(p)tx(n,[p[0],p[1]+18],'#e9f5fc',n.length>1?13:18,700)});
-  for(const i in EN)if(ancho<100||ES[i*4+2]<13){const p=pe(ES[i*4]/10,ES[i*4+1]/10);if(p)tx(EN[i],[p[0],p[1]-9],'#c9dbe6')}
-  for(const c of PRI)if(c[0]!==sel&&(c[2]===1||ancho<75)){const p=pe(...c.eq);if(p)tx(c[1],[p[0],p[1]+4],cam?'#cfdfe8':'rgba(150,178,195,.8)')}
+  const S=elegida(),sp=pe(...S.eq),sv=enu(...S.eq,th,lugar.lat);if(0){let y=1e9;for(const g of S[5])for(let i=0;i<g.length;i+=2){const p=pe(g[i],g[i+1]);if(p)y=Math.min(y,p[1])}tx(S[1],[sp[0],Math.max(24,Math.min(y,sp[1]+4)-16)],'#ffb196',19,700,true)}
+  ['N','NE','E','SE','S','SO','O','NO'].forEach((n,i)=>{const p=pr([sen(i*45),cs(i*45),0]);if(p)tx(n,[p[0],p[1]+18],'#ffece4',n.length>1?13:18,700)});
+  for(const i in EN)if(ancho<100||ES[i*4+2]<13){const p=pe(ES[i*4]/10,ES[i*4+1]/10);if(p)tx(EN[i],[p[0],p[1]-9],'#ecd5cb')}
+  for(const c of PRI)if(c[0]!==sel&&(c[2]===1||ancho<75)){const p=pe(...c.eq);if(p)tx(c[1],[p[0],p[1]+4],cam?'#ecd9d0':'rgba(205,164,150,.85)')}
   cx.globalAlpha=1;
-  if(!sp||sp[0]<20||sp[1]<20||sp[0]>W-20||sp[1]>H-20-(V.vivo?0:150)){const a=Math.atan2(-dot(sv,u),dot(sv,r)),R=Math.min(W,H)/2-34,x=W/2+R*Math.cos(a),y=CY+R*Math.sin(a);cx.save();cx.translate(x,y);cx.rotate(a);cx.fillStyle='#7cd4ff';cx.beginPath();cx.moveTo(20,0);cx.lineTo(-11,-14);cx.lineTo(-11,14);cx.fill();cx.restore();if(!V.vivo)tx(S[1],[x-34*Math.cos(a),y-30*Math.sin(a)+5],'#a5e2ff',15,700)}
-  if(V.vivo&&V.M){cx.strokeStyle='#e9f5fc';cx.lineWidth=1.5;cx.beginPath();cx.arc(W/2,H/2,18,0,7);cx.stroke();guiar(sv,f,r)}
+  if(!sp||sp[0]<20||sp[1]<20||sp[0]>W-20||sp[1]>H-20-(V.vivo?0:230)){const a=Math.atan2(-dot(sv,u),dot(sv,r)),R=Math.min(W,H)/2-34,x=W/2+R*Math.cos(a),y=CY+R*Math.sin(a);cx.save();cx.translate(x,y);cx.rotate(a);cx.fillStyle='#ff7a50';cx.beginPath();cx.moveTo(20,0);cx.lineTo(-11,-14);cx.lineTo(-11,14);cx.fill();cx.restore();if(!V.vivo)tx(S[1],[x-34*Math.cos(a),y-30*Math.sin(a)+5],'#ffb196',15,700)}
+  if(V.vivo&&V.M){cx.strokeStyle='#ffece4';cx.lineWidth=1.5;cx.beginPath();cx.arc(W/2,H/2,18,0,7);cx.stroke();guiar(sv,f,r)}
 }
 /* Estrella fantasma: un brillo suave con su color real */
 const HAL={};function halo(bv){const k=Math.round(bv*5);if(HAL[k])return HAL[k];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=colorBV(bv).map(v=>Math.round(Math.min(255,120+135*Math.min(1,v)))),d=g.createRadialGradient(32,32,0,32,32,32);d.addColorStop(0,'#fff');d.addColorStop(.1,'#fff');d.addColorStop(.2,`rgba(${q},.85)`);d.addColorStop(.45,`rgba(${q},.22)`);d.addColorStop(1,`rgba(${q},0)`);g.fillStyle=d;g.fillRect(0,0,64,64);return HAL[k]=c}
@@ -752,8 +766,8 @@ function componer(R,giroZ,k){
 }
 function sensor(e){
   if(e.alpha==null||e.beta==null)return;const R=matriz(e),abs=e.absolute||e.type==='deviceorientationabsolute',ya=performance.now();
-  if(!abs){Rg=R;tg=ya;if(psi==null){if(ya-V.ini<1500)return;psi=0;sinNorte=true;V.nota='No encuentro el norte. Arrastra hasta que el mapa coincida con el cielo.'}return componer(R,psi,.55)}
-  if(!Rg||ya-tg>400)return componer(R,0,.16);          /* solo hay brújula */
+  if(!abs){vigilar(R,.3);Rg=R;tg=ya;if(psi==null){if(ya-V.ini<1500)return;psi=0;sinNorte=true;V.nota='No encuentro el norte. Arrastra hasta que el mapa coincida con el cielo.'}return componer(R,psi,.55)}
+  if(!Rg||ya-tg>400){vigilar(R,1.3);return componer(R,0,.16)}          /* solo hay brújula */
   const M=(i,j)=>R[3*i]*Rg[3*j]+R[3*i+1]*Rg[3*j+1]+R[3*i+2]*Rg[3*j+2],p=Math.atan2(M(1,0)-M(0,1),M(0,0)+M(1,1));
   if(psi==null||sinNorte){psi=p;sinNorte=false;V.nota=''}else psi+=Math.atan2(Math.sin(p-psi),Math.cos(p-psi))*(++nb<60?.12:.015);
 }
@@ -774,46 +788,75 @@ function brilloVideo(){lienzoAux.width=64;lienzoAux.height=48;cxA.drawImage(vid,
 /* suma cuadros del video durante un instante: junta más luz que un solo cuadro */
 async function sumarVideo(n,vivo){
   const w=vid.videoWidth,h=vid.videoHeight,A=new Float32Array(3*w*h);let k=0;
-  for(;k<n&&vivo();k++){await(vid.requestVideoFrameCallback?Promise.race([new Promise(r=>vid.requestVideoFrameCallback(r)),espera(400)]):espera(80));lienzoAux.width=w;lienzoAux.height=h;cxA.drawImage(vid,0,0);const d=cxA.getImageData(0,0,w,h).data;for(let i=0,j=0;j<d.length;i+=3,j+=4){A[i]+=LIN[d[j]];A[i+1]+=LIN[d[j+1]];A[i+2]+=LIN[d[j+2]]}}
+  for(;k<n&&vivo();k++){await(vid.requestVideoFrameCallback?Promise.race([new Promise(r=>vid.requestVideoFrameCallback(r)),espera(Math.max(400,2500*(V.exp||0)))]):espera(Math.max(80,1000*(V.exp||0))));lienzoAux.width=w;lienzoAux.height=h;cxA.drawImage(vid,0,0);const d=cxA.getImageData(0,0,w,h).data;for(let i=0,j=0;j<d.length;i+=3,j+=4){A[i]+=LIN[d[j]];A[i+1]+=LIN[d[j+1]];A[i+2]+=LIN[d[j+2]]}}
   const m=[];for(let i=0;i<A.length;i+=3*Math.max(1,A.length/9000|0))m.push(A[i+1]/k);const g=Math.min(4,Math.max(1,.02/Math.max(1e-4,med(m)))),E=new Uint8Array(4097);for(let i=0;i<4097;i++){const c=i/4096;E[i]=255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)+.5}
   const px=new Uint8ClampedArray(4*w*h);for(let i=0,j=0;j<px.length;i+=3,j+=4){for(let c=0;c<3;c++)px[j+c]=E[Math.min(4096,A[i+c]/k*g*4096+.5|0)];px[j+3]=255}
   return{w,h,px};
 }
+/* cada toma por video junta unos 2.5 segundos de luz como máximo */
+const cuadros=()=>Math.round(enTre(2.5/(V.exp||.1),2,16));
 async function contar(f){const d=await decodificar(f,1600);return estrellas(luz(d.px,d.w*d.h),d.w,d.h,400).length}
+/* ¿está quieto? Se mide con el giroscopio, que es más fino que la brújula */
+const mv={f:null,x:null,t:0};
+function vigilar(R,tol){const f=[-R[2],-R[5],-R[8]],x=[R[0],R[3],R[6]];if(!mv.f||dot(f,mv.f)<cs(tol)||dot(x,mv.x)<cs(tol)){mv.f=f;mv.x=x;mv.t=performance.now()}}
+const quieto=()=>V.M?performance.now()-mv.t:null;
+const enTre=(v,a,b)=>Math.min(b,Math.max(a,v));
+/* Ajusta lo que el teléfono permita: enfoque lejano, color fijo y la mayor exposición sin quemar el cielo */
+async function ajustarCamara(tr,q,sigue,esperar=espera){
+  const aj={},hecho=[],pon=async o=>{try{await tr.applyConstraints({advanced:[{...aj,...o}]});Object.assign(aj,o);return true}catch{return false}},txt=s=>s>=1?`${+s.toFixed(1)} s`:`1/${Math.round(1/s)} s`;
+  if(q.focusMode?.includes('manual')&&q.focusDistance&&await pon({focusMode:'manual',focusDistance:Number.isFinite(q.focusDistance.max)?q.focusDistance.max:1000}))hecho.push('enfoque lejano');
+  if(!(oscuro(Date.now())||brilloVideo()<70))return[...hecho,'exposición automática, porque hay luz'].join(', ');
+  if(q.whiteBalanceMode?.includes('manual')&&q.colorTemperature&&await pon({whiteBalanceMode:'manual',colorTemperature:enTre(4200,q.colorTemperature.min,q.colorTemperature.max)}))hecho.push('color fijo');
+  let bien=false;
+  if(q.exposureMode?.includes('manual')&&q.exposureTime?.max){
+    const tM=Math.min(1e5,q.exposureTime.max),tm=Math.max(1,q.exposureTime.min||1),iM=q.iso?Math.min(q.iso.max,3200):1,im=q.iso?Math.max(q.iso.min,50):1;let e=tM,s=q.iso?enTre(1600,im,iM):1;
+    for(let k=0;k<6&&sigue();k++){
+      if(!await pon({exposureMode:'manual',exposureTime:Math.round(e),...(q.iso?{iso:Math.round(s)}:{})}))break;bien=true;await esperar(600+Math.min(12e3,e/10*2.5));
+      const f=LIN[58]/Math.max(LIN[Math.round(brilloVideo())],4e-4);if(f>.6&&f<1.7)break;          /* fondo del cielo visible, pero lejos de quemarse */
+      const P=e*s*enTre(f,.05,16),s2=enTre(P/tM,im,iM),e2=enTre(P/s2,tm,tM);if(Math.abs(e2/e-1)<.05&&Math.abs(s2/s-1)<.05)break;e=e2;s=s2;
+    }
+    if(bien){const g=tr.getSettings?.()||{};V.exp=(g.exposureTime||e)/1e4;hecho.unshift('exposición '+txt((g.exposureTime||e)/1e4),...(q.iso?['ISO '+Math.round(g.iso||s)]:[]))}
+  }
+  if(!bien){if(q.exposureCompensation&&await pon({exposureMode:'continuous',exposureCompensation:q.exposureCompensation.max}))hecho.unshift('exposición automática al máximo');else hecho.unshift('exposición automática, este teléfono no deja cambiarla')}
+  return hecho.join(', ');
+}
+$('vno').onclick=()=>{$('fijo').hidden=true};$('vempezar').onclick=()=>{$('fijo').hidden=true;tomar()};
+$('vtoma').onclick=()=>{if(toma){toma=0;return}if(!flujo||!vid.videoWidth)return;$('fn').textContent=cuantas===1?'la foto':`las ${cuantas} fotos`;$('fijo').hidden=false;$('vempezar').focus()};
 async function tomar(){
-  if(toma){toma=0;return}
   if(!flujo||!vid.videoWidth)return;const id=toma=Date.now(),sigue=()=>toma===id&&V.vivo,N=cuantas,tr=flujo.getVideoTracks()[0],q=tr.getCapabilities?.()||{},lista2=[];$('vivo').classList.add('tomando');$('vb').classList.remove('ya');
   const di=(a,b)=>{$('vguia').textContent=a;$('vnota').textContent=b};
-  for(let s=3;s&&sigue();s--){di('Apoya el teléfono',`Empiezo en ${s}`);await espera(1000)}
-  /* de noche: la exposición más larga que permita, y se baja si el cielo sale muy claro */
-  if(sigue()&&oscuro(Date.now())&&q.exposureMode?.includes('manual')&&q.exposureTime){let e=Math.min(1e5,q.exposureTime.max),iso=q.iso?Math.min(q.iso.max,Math.max(q.iso.min,1600)):0;
-    for(let k=0;k<6&&sigue();k++){try{await tr.applyConstraints({advanced:[{exposureMode:'manual',exposureTime:e,...(iso?{iso}:{})}]})}catch{break}await espera(500+e/5);if(brilloVideo()<105)break;e=Math.max(q.exposureTime.min,e/2.2)}}
+  /* espera a que deje de moverse; sin giroscopio, cuenta regresiva */
+  const calma=async(ms,max)=>{const a=performance.now();while(sigue()&&quieto()<ms&&performance.now()-a<max)await espera(150)};
+  if(quieto()==null)for(let s=4;s&&sigue();s--){di('Suelta el teléfono',`Empiezo en ${s}`);await espera(1000)}
+  else{di('Suelta el teléfono','Espero a que esté quieto');await espera(900);await calma(1800,14e3)}
+  let camaraUsada='';if(sigue()){di('Ajustando la cámara','No lo toques');camaraUsada=await ajustarCamara(tr,q,sigue)}
   let ic=null;try{if(window.ImageCapture)ic=new ImageCapture(tr)}catch{}
   const foto=async()=>{const b=await Promise.race([ic.takePhoto({fillLightMode:'off'}).catch(()=>ic.takePhoto()),espera(15e3).then(()=>{throw 0})]);return{file:b}};
-  let usaFoto=!!ic;
+  let usaFoto=!!ic,repetidas=0;
   /* la primera vez compara los dos métodos y se queda con el que capta más estrellas */
   for(let k=0;k<N&&sigue();k++){
-    di(N>1?`${k+1} de ${N}`:'Tomando','No muevas el teléfono');let f=null;
+    di(N>1?`${k+1} de ${N}`:'Tomando','No muevas el teléfono');let f=null;const ini=performance.now();
     try{
-      if(k===0&&ic){let a=null,na=-1;try{a=await foto();na=await contar(a)}catch{a=null}if(!sigue())break;const v=await sumarVideo(16,sigue);if(!sigue())break;const nv=await contar(v);usaFoto=!!a&&na>=nv;f=usaFoto?a:v}
-      else f=usaFoto?await foto():await sumarVideo(16,sigue);
+      if(k===0&&ic){let a=null,na=-1;try{a=await foto();na=await contar(a)}catch{a=null}if(!sigue())break;const v=await sumarVideo(cuadros(),sigue);if(!sigue())break;const nv=await contar(v);usaFoto=!!a&&na>=nv;f=usaFoto?a:v}
+      else f=usaFoto?await foto():await sumarVideo(cuadros(),sigue);
     }catch{if(usaFoto&&!lista2.length){usaFoto=false;k--;continue}}
+    if(!sigue())break;
+    if(V.M&&mv.t>ini&&repetidas<8){repetidas++;di('Se movió','Repito esa foto');await calma(1200,6e3);k--;continue}
     if(f){f.nombre='Toma '+(k+1);lista2.push(f)}
   }
   const listo=sigue()||(V.vivo&&lista2.length>1);toma=0;$('vivo').classList.remove('tomando');
   if(!listo||!lista2.length){if(V.vivo){di('Toma cancelada','');camara(true)}return}
-  cerrarVivo();fotos=lista2;$('t-fotos').click();procesar(fotos,false);
+  cerrarVivo();fotos=lista2;fotos.camara=camaraUsada;$('t-fotos').click();procesar(fotos,false);
 }
-$('vtoma').onclick=tomar;
 function cerrarVivo(msg){
-  if(!V.vivo)return;sesion++;toma=0;$('vivo').classList.remove('tomando');for(const n of['deviceorientationabsolute','deviceorientation'])removeEventListener(n,sensor);flujo?.getTracks().forEach(t=>t.stop());flujo=null;vid.srcObject=null;vid.hidden=true;try{candadoV?.release()}catch{}candadoV=null;
+  if(!V.vivo)return;sesion++;toma=0;$('fijo').hidden=true;$('vivo').classList.remove('tomando');for(const n of['deviceorientationabsolute','deviceorientation'])removeEventListener(n,sensor);flujo?.getTracks().forEach(t=>t.stop());flujo=null;vid.srcObject=null;vid.hidden=true;try{candadoV?.release()}catch{}candadoV=null;
   V.vivo=false;V.M=null;V.nota='';$('vivo').hidden=true;$('todo').inert=false;cv=$('mapa');cx=cv.getContext('2d');decirB(msg);mirar();if(actual==='t-mapa')actualizar();
 }
 async function abrirVivo(){
   decirB('');
   if(window.claude?.use){try{const p=await claude.use('permissions');if(p){guardado('pide',Date.now());await p.request(['camera','motion'])}}catch{}}
   try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch{}
-  const s=++sesion;Object.assign(V,{vivo:true,M:null,nota:'',ini:performance.now(),cAz:0,cAlt:0,mano:0});V.ve.clear();previo=fAnt=null;Rg=null;psi=null;nb=0;sinNorte=false;halla=false;$('vcorr').hidden=true;
+  const s=++sesion;Object.assign(V,{vivo:true,exp:0,M:null,nota:'',ini:performance.now(),cAz:0,cAlt:0,mano:0});V.ve.clear();previo=fAnt=null;Rg=null;psi=null;nb=0;sinNorte=false;halla=false;$('vcorr').hidden=true;
   cv=$('mapav');cx=cv.getContext('2d');$('vcon').innerHTML=opciones(Date.now());$('vcon').value=sel;$('vivo').hidden=false;$('todo').inert=true;$('vb').classList.remove('ya');poner('vguia','Levanta el teléfono hacia el cielo');poner('vnota','');$('vcerrar').focus();try{history.pushState(null,'')}catch{}
   for(const n of['deviceorientationabsolute','deviceorientation'])addEventListener(n,sensor);
   try{candadoV=await navigator.wakeLock?.request('screen')}catch{}
@@ -821,7 +864,7 @@ async function abrirVivo(){
   setTimeout(()=>{if(s===sesion&&V.vivo&&!V.M&&flujo){poner('vguia','Cámara lista');poner('vnota','Sin giroscopio aquí: puedes tomar fotos, pero no hay guía ni fantasma.');return}if(s===sesion&&V.vivo&&!V.M)cerrarVivo(window.claude?.use?'Aquí no hay acceso al giroscopio. La app de Claude no lo permite: abre esta página en Chrome desde tu teléfono.':'Este dispositivo o navegador no da acceso al giroscopio. Ábrela en Chrome desde tu teléfono.')},3200);
 }
 $('brujula').onclick=$('tomarf').onclick=abrirVivo;
-$('vcerrar').onclick=()=>cerrarVivo();addEventListener('popstate',()=>cerrarVivo());addEventListener('keydown',e=>{if(e.key==='Escape')cerrarVivo()});
+$('vcerrar').onclick=()=>cerrarVivo();addEventListener('popstate',()=>cerrarVivo());addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('tuto').hidden)cerrarTuto();else if(!$('fijo').hidden)$('fijo').hidden=true;else cerrarVivo()}});
 $('vcam').onclick=()=>{quiereCam=vid.hidden;V.nota='';camara(quiereCam)};$('vcon').onchange=e=>elegir(e.target.value);
 $('fan').value=V.fan;$('fan').oninput=e=>{V.fan=+e.target.value;guardado('fan',V.fan);pintarCielo()};
 $('vcorr').onclick=()=>{V.cAz=V.cAlt=0;$('vcorr').hidden=true};
@@ -849,7 +892,7 @@ function calcNoches(cl){
   return out;
 }
 const dia=t=>{const s=new Date(t).toLocaleDateString('es-GT',{weekday:'long',day:'numeric',month:'long'});return s},May=s=>s[0].toUpperCase()+s.slice(1);
-function lunaSVG(L){const k=L.luz,c=L.fase<180,x=14*(1-2*k),d=`M0-14A14 14 0 0 ${c?1:0} 0 14A${Math.abs(x).toFixed(1)} 14 0 0 ${(x>0)===c?0:1} 0-14Z`;return`<svg viewBox="-17 -17 34 34" role="img" aria-label="Luna al ${Math.round(k*100)} %"><circle r="14" fill="#16303f"/><path d="${d}" fill="#eaf7ff"/></svg>`}
+function lunaSVG(L){const k=L.luz,c=L.fase<180,x=14*(1-2*k),d=`M0-14A14 14 0 0 ${c?1:0} 0 14A${Math.abs(x).toFixed(1)} 14 0 0 ${(x>0)===c?0:1} 0-14Z`;return`<svg viewBox="-17 -17 34 34" role="img" aria-label="Luna al ${Math.round(k*100)} %"><circle r="14" fill="#4a1d16"/><path d="${d}" fill="#fff1e8"/></svg>`}
 function fotogenicas(t){return CO.filter(c=>['Ori','Tau','Gem','Aur','Per','CMa','Leo','Sco','Sgr','Cyg','Lyr','Aql','Cas','UMa','Cru','Cen','And','Peg','Boo','Vir','CrB'].includes(c[0])).map(c=>[c[1],alt0(c,t)[0]]).filter(x=>x[1]>38).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0])}
 async function verNoches(fuerza){
   pintarNoches();if(!clima||fuerza){$('fuente').textContent='Consultando el pronóstico de nubes';const q=lugar;cargando=traerClima(fuerza);const c=await cargando;if(q!==lugar)return;if(!!c!==!!clima||fuerza)noche=null;clima=c;pintarNoches();
@@ -867,21 +910,31 @@ function juzgar(n,con){
   if(v&&n.con){const hu=Math.max(...H.map(h=>h.D?.[1]||0)),vi=Math.max(...H.map(h=>h.D?.[2]||0)),ll=Math.max(...H.map(h=>h.D?.[3]||0));if(hu>=92)tx+=' Humedad alta: limpia el lente entre fotos.';if(vi>=22)tx+=` Viento de ${Math.round(vi)} km/h: asegura el trípode.`;if(ll>=35)tx+=` Lluvia posible (${ll} %).`}
   return{tit,tx,ok,centro:ok?`${hora(n.hs[v[0]].t).replace(':00','')} a ${hora(n.hs[v[1]-1].t+36e5).replace(':00','')}`:tit};
 }
-const tono=h=>`color-mix(in oklab,#c9ecff ${Math.round((h.osc?h.p:0)*100)}%,${h.osc?'#16303f':'#0e1c27'})`;
+const tono=h=>`color-mix(in oklab,#ffd2ba ${Math.round((h.osc?h.p:0)*100)}%,${h.osc?'#4a1d16':'#2a120f'})`;
 function pintarNoches(){
   const con=!!clima;noches=calcNoches(clima);const best=noches.filter(n=>n.v&&(!con||n.con)).sort((a,b)=>b.me-a.me)[0],bi=noches.indexOf(best);
   if(noche==null||noche>=noches.length)noche=bi<0?0:bi;const n=noches[noche],J=juzgar(n,con),hoy=new Date(n.ini).toDateString()===new Date().toDateString();
   /* arco de las 6 pm a las 6 am */
-  const pt=(a,R)=>[180-R*Math.cos(a),172-R*Math.sin(a)].map(v=>v.toFixed(1)).join(' '),paso=Math.PI/12,seg=n.hs.map((h,i)=>{const a=i*paso+.018,b=(i+1)*paso-.018,e=J.ok&&i>=n.v[0]&&i<n.v[1];return`<path d="M${pt(a,150)}A150 150 0 0 1 ${pt(b,150)}" fill="none" stroke="${tono(h)}" stroke-width="16"><title>${hora(h.t)}${h.n!=null?`: ${Math.round(h.n*100)} % de nubes`:''}${h.mo>.02?', con Luna':''}${h.osc?'':', con luz de día'}</title></path>`+(e?`<path d="M${pt(a-.018,166)}A166 166 0 0 1 ${pt(b+.018,166)}" fill="none" stroke="#7cd4ff" stroke-width="2"/>`:'')}).join('');
+  const pt=(a,R)=>[180-R*Math.cos(a),172-R*Math.sin(a)].map(v=>v.toFixed(1)).join(' '),paso=Math.PI/12,seg=n.hs.map((h,i)=>{const a=i*paso+.018,b=(i+1)*paso-.018,e=J.ok&&i>=n.v[0]&&i<n.v[1];return`<path d="M${pt(a,150)}A150 150 0 0 1 ${pt(b,150)}" fill="none" stroke="${tono(h)}" stroke-width="16"><title>${hora(h.t)}${h.n!=null?`: ${Math.round(h.n*100)} % de nubes`:''}${h.mo>.02?', con Luna':''}${h.osc?'':', con luz de día'}</title></path>`+(e?`<path d="M${pt(a-.018,166)}A166 166 0 0 1 ${pt(b+.018,166)}" fill="none" stroke="#ff7a50" stroke-width="2"/>`:'')}).join('');
   $('dial').innerHTML=`<svg viewBox="0 0 360 196" role="img" aria-label="Horas de la noche: ${esc(J.centro)}">${seg}<text x="30" y="194" text-anchor="middle">6 pm</text><text x="330" y="194" text-anchor="middle">6 am</text><text x="180" y="50" text-anchor="middle">12 am</text></svg><div class="cen2">${lunaSVG(n.luna)}<b>${esc(J.centro)}</b></div>`;
   $('mejor').textContent=hoy?'Hoy':May(dia(n.ini));$('mejord').textContent=(noche===bi?(con?'La mejor noche. ':'La noche con menos Luna. '):J.ok?J.tit+'. ':'')+J.tx;
-  $('dias').innerHTML=noches.map((m,i)=>{const d=new Date(m.ini),q=Math.max(...m.hs.map(h=>h.p*h.osc)),c=juzgar(m,con);return`<button data-i="${i}" aria-pressed="${i===noche}" aria-label="${esc(dia(m.ini)+': '+c.tit)}">${May(d.toLocaleDateString('es-GT',{weekday:'short'}).replace('.',''))}<b>${d.getDate()}</b><i style="background:${con&&!m.con?'#16303f':tono({osc:1,p:c.ok?1:.45*q})}"></i>${i===bi?'<span class="est"></span>':''}</button>`}).join('');
+  $('dias').innerHTML=noches.map((m,i)=>{const d=new Date(m.ini),q=Math.max(...m.hs.map(h=>h.p*h.osc)),c=juzgar(m,con);return`<button data-i="${i}" aria-pressed="${i===noche}" aria-label="${esc(dia(m.ini)+': '+c.tit)}">${May(d.toLocaleDateString('es-GT',{weekday:'short'}).replace('.',''))}<b>${d.getDate()}</b><i style="background:${con&&!m.con?'#4a1d16':tono({osc:1,p:c.ok?1:.45*q})}"></i>${i===bi?'<span class="est"></span>':''}</button>`}).join('');
 }
 $('dias').onclick=e=>{const b=e.target.closest('[data-i]');if(b){noche=+b.dataset.i;pintarNoches();$('dias').children[noche].focus()}};
 $('recarga').onclick=()=>verNoches(true);
 
+/* --- Tutorial --- */
+const pasos=$('pasos'),pasoN=()=>Math.round(pasos.scrollLeft/Math.max(1,pasos.clientWidth));
+function marcar(){const n=pasoN();[...$('puntos').children].forEach((p,i)=>p.classList.toggle('si',i===n));$('tsig').textContent=n===3?'Empezar':'Siguiente';$('tcerrar').style.visibility=n===3?'hidden':''}
+function abrirTuto(){$('tuto').hidden=false;$('todo').inert=true;pasos.scrollLeft=0;marcar();$('tsig').focus()}
+function cerrarTuto(){$('tuto').hidden=true;$('todo').inert=false;guardado('tuto',1)}
+pasos.onscroll=marcar;$('tsig').onclick=()=>pasoN()===3?cerrarTuto():pasos.scrollTo({left:(pasoN()+1)*pasos.clientWidth});$('tcerrar').onclick=cerrarTuto;
+$('tuto').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)pasos.scrollTo({left:(pasoN()+d)*pasos.clientWidth})};
+for(const a of document.querySelectorAll('.ayuda'))a.onclick=abrirTuto;
+
 ponerLugares();hoyInicial();textosCielo();if(Date.now()-(guardado('pide')||0)<45e3&&location.hash!=='#planear')decirB('Listo el permiso. Toca otra vez el botón para empezar.');
 const deHash=()=>{const k=Object.keys(TABS).find(k=>RUTA[k]===location.hash.slice(1))||'t-mapa';ir(k)};addEventListener('hashchange',deHash);deHash();
+if(!guardado('tuto')&&!guardado('pide'))abrirTuto();
 
 }
 </script>
