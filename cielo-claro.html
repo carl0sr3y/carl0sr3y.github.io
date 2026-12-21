@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cielo claro</title>
+<meta name="claude:search" content="Herramienta para fotografiar constelaciones con el teléfono. Combina muchas fotos del mismo cielo para bajar el ruido, quita el resplandor de la ciudad y realza el color de las estrellas; busca constelaciones en vivo con giroscopio y cámara, y muestra las noches despejadas y la Luna. Fondo oscuro, un solo acento coral. Otros nombres: apilador de astrofotografía, star stacker, planetario, realidad aumentada del cielo, pronóstico para astronomía.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600&family=Karla:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121011;--sup:#1e1b1c;--linea:#2e292a;--ink:#f1e9e6;--soft:#aba09c;--ac:#ff7d6b;--sobre:#230805;--negro:#050506}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+img{max-width:100%}body{background:var(--bg);color:var(--ink);font:16px/1.5 Karla,'Segoe UI',Roboto,sans-serif;overflow-x:clip;margin:0}
+.b{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin:0 auto}
+h1,h2{font-family:'Josefin Sans',Karla,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:25px}h2{font-size:clamp(28px,5vw,38px)}
+p{margin:0;max-width:60ch}.s{color:var(--soft)}.p{font-size:14.5px}
+button,select,input,.arch{font:inherit;color:inherit}
+:focus-visible,.arch:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+header{padding-block:16px 12px}header .in{display:flex;align-items:center;justify-content:space-between;gap:24px}
+nav{display:flex;gap:6px}
+nav button{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:22px;min-height:44px;padding:4px 16px;color:var(--soft);cursor:pointer}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-selected=true]{background:var(--sup);color:var(--ink);font-weight:700}nav button[aria-selected=true] svg{stroke:var(--ac)}
+.bt,.arch{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 22px;border-radius:25px;border:0;background:var(--sup);cursor:pointer;text-align:center;line-height:1.2}
+.pr{background:var(--ac);color:var(--sobre);font-weight:700}
+.bt:disabled{color:var(--soft);cursor:default}
+.tx{border:0;background:none;min-height:44px;padding:4px 0;color:var(--ac);cursor:pointer;text-align:start}
+.arch{position:relative}.arch input{position:absolute;width:1px;height:1px;opacity:0}
+.dos{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding-block:6px 48px}
+@media(min-width:860px){.dos{grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:56px}}
+.col{display:grid;gap:18px;align-content:start}
+.fila{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.caja{position:relative}
+.escena{background:var(--negro);border-radius:18px;overflow:auto;display:grid;place-items:center;min-height:280px;max-height:78vh}
+.marco{position:relative;line-height:0;margin:auto;width:min(100%,58vh);aspect-ratio:3/4}.marco canvas{display:block;width:100%;height:100%}.marco #antes{position:absolute;inset:0}
+.et{position:absolute;bottom:12px;font-size:13.5px;line-height:1;padding:7px 11px;border-radius:14px;background:rgba(8,8,10,.72);pointer-events:none}.et.i{left:12px}.et.d{right:12px}
+.red{width:46px;height:46px;border-radius:50%;border:0;background:rgba(30,27,28,.86);cursor:pointer;display:grid;place-items:center;padding:0}.red svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.red:disabled{opacity:.4}.esq{position:absolute;top:10px;right:10px;display:grid;gap:8px}
+.prog{position:absolute;inset:auto 12px 12px;background:rgba(18,16,17,.95);border-radius:14px;padding:12px 16px;line-height:1.35}
+.barra{height:4px;border-radius:2px;background:#3b3435;overflow:hidden;margin-top:9px}.barra i{display:block;height:100%;width:0;background:var(--ac)}
+input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--ac);cursor:pointer}
+select{background:var(--sup);border:0;border-radius:22px;min-height:44px;padding:4px 14px;font-size:16px;max-width:100%;cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(3,auto);background:var(--sup);border-radius:25px;padding:4px}.seg button{border:0;background:none;border-radius:21px;min-height:44px;padding:4px 8px;color:var(--soft);cursor:pointer;line-height:1.1;font-size:15px}.seg button[aria-pressed=true]{background:#3a3334;color:var(--ink);font-weight:700}
+.desl{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.desl::-webkit-scrollbar{display:none}
+.desl button{flex:none;border:0;background:none;min-height:44px;padding:4px 10px;color:var(--soft);cursor:pointer;border-bottom:2px solid transparent}.desl button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--ac)}
+.val{display:flex;justify-content:space-between;gap:14px}
+.mas details{border-top:1px solid var(--linea)}.mas details:last-child{border-bottom:1px solid var(--linea)}
+.mas summary{cursor:pointer;min-height:52px;display:flex;align-items:center;list-style:none}.mas summary::-webkit-details-marker,.noche summary::-webkit-details-marker{display:none}.mas summary::after{content:'';width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 auto}.mas details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.mas details>*:not(summary){margin-bottom:18px}
+ol{margin:0;padding-left:20px}li{margin-block:6px;max-width:60ch}
+#mapa{display:block;width:100%;height:min(54vh,600px);border-radius:18px;background:var(--negro);touch-action:none;cursor:grab}
+#todas{font:600 clamp(28px,5vw,38px)/1.1 'Josefin Sans',Karla,sans-serif;background:none;padding:0 6px 0 0;margin-left:-4px;border-radius:6px;min-height:48px}
+#todas option,#todas optgroup{font:16px Karla,sans-serif;background:var(--sup)}
+.mejor{display:grid;gap:6px;padding-block:10px 26px}
+.noche{border-top:1px solid var(--linea)}.noches>.noche:last-child{border-bottom:1px solid var(--linea)}
+.noche summary,.eje{display:grid;grid-template-columns:60px 24px minmax(0,1fr) 84px;gap:12px;align-items:center;min-height:58px;list-style:none}
+.noche summary{cursor:pointer}.noche svg{width:24px;height:24px;display:block}.noche b{font-weight:700;white-space:nowrap}.noche .q{font-size:15px;line-height:1.2;text-align:end}.noche .q.ok{color:var(--ac);font-weight:700}
+.noche p{padding:0 0 18px 106px}
+.tira{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;border-radius:7px;overflow:hidden}.tira i{height:20px}
+.eje{min-height:26px;font-size:13px;color:var(--soft)}.eje div{grid-column:3;display:flex;justify-content:space-between}
+@media(min-width:760px){.noche summary,.eje{grid-template-columns:90px 28px minmax(0,1fr) 130px;gap:22px}.noche p{padding-left:162px}}
+a{color:var(--ac)}
+.vivo{position:fixed;inset:0;z-index:20;background:#050506;overflow:hidden}
+.vivo video,.vivo canvas{position:absolute;inset:0;width:100%;height:100%}.vivo video{object-fit:cover}.vivo canvas{touch-action:none}
+.va,.vb{position:absolute;left:0;right:0;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+.va{top:0;padding-top:max(14px,env(safe-area-inset-top,0px));display:flex;gap:10px;justify-content:space-between;align-items:center}
+.va select{background:rgba(30,27,28,.86);font-weight:700;flex:0 1 auto}
+.vb{bottom:0;padding-bottom:max(20px,env(safe-area-inset-bottom,0px));display:grid;gap:4px;justify-items:center;text-align:center;text-shadow:0 1px 4px #000,0 0 14px #000}
+.vb #vguia{font:600 26px/1.15 'Josefin Sans',Karla,sans-serif;text-wrap:balance}.vb.ya #vguia{color:var(--ac)}
+.vb .tx{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.vf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:min(100%,440px);font-size:15px}
+.red[aria-pressed=true]{background:var(--ac);color:var(--sobre)}
+[hidden]{display:none!important}
+@media(min-width:860px){.desl{flex-wrap:wrap;margin:0;padding:0;gap:4px 8px}#cielo .dos>:first-child{order:2}}
+@media(max-width:700px){
+nav{position:fixed;z-index:9;left:0;right:0;bottom:0;background:rgba(18,16,17,.97);border-top:1px solid var(--linea);padding:5px max(10px,env(safe-area-inset-right,0px)) max(5px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));gap:0}
+nav button{flex:1;flex-direction:column;gap:1px;padding:5px 4px;font-size:13.5px;line-height:1.2}nav button[aria-selected=true]{background:none}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+</head>
+<body>
+<header class="b"><div class="in"><h1>Cielo claro</h1>
+  <nav role="tablist" aria-label="Secciones"><button role="tab" id="t-fotos" aria-controls="fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 9l9 5 9-5zM4.500 13 12 17.200 19.500 13M4.500 16.800 12 21l7.500-4.200"/></svg>Fotos</button><button role="tab" id="t-mapa" aria-controls="cielo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.800 8.200-2.300 5.300-5.300 2.300 2.300-5.300z"/></svg>Buscar</button><button role="tab" id="t-noches" aria-controls="noches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>Noches</button></nav>
+</div></header>
+
+<main id="todo">
+<section id="fotos" role="tabpanel" aria-labelledby="t-fotos" class="b"><div class="in dos">
+  <div class="col" style="gap:8px">
+    <div class="caja">
+      <div class="escena" id="escena"><div class="marco" id="marco"><canvas id="despues" width="3" height="4" aria-label="Imagen combinada"></canvas><canvas id="antes" width="3" height="4" aria-label="Una sola foto, sin procesar"></canvas></div></div>
+      <span class="et i" id="eti">Una foto</span><span class="et d" id="etd">Combinada</span>
+      <div class="esq"><button class="red" id="zoom" disabled aria-label="Ver de cerca" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5M8 10.500h5M10.500 8v5"/></svg></button></div>
+      <div class="prog" id="prog" role="status"><span id="progt">Preparando el ejemplo</span><div class="barra"><i id="progb"></i></div></div>
+    </div>
+    <input type="range" id="comp" min="0" max="100" value="30" aria-label="Comparar una sola foto con la combinada">
+  </div>
+  <div class="col">
+    <div class="col" style="gap:10px"><div class="par"><label class="arch pr" id="larch"><span id="tarch">Elegir mis fotos</span><input type="file" id="arch" accept="image/*" multiple></label><button class="bt" id="guardar" disabled>Guardar</button></div>
+    <p class="s p" id="pie">Ejemplo simulado de Orión, no es una foto real.</p><p class="s p" id="consejo">Sirve una sola foto, pero con 12 o más distintas del mismo cielo aparecen estrellas más débiles. Repetir la misma no ayuda.</p><p class="p" id="aviso" role="status" hidden></p></div>
+    <div class="seg" id="estilos" role="group" aria-label="Estilo"></div>
+    <div><div class="desl" id="cuales" role="group" aria-label="Qué ajustar"></div>
+      <div style="padding-top:10px"><div class="val"><label for="ajuste" class="s p" id="ajd"></label><span id="ajv"></span></div><input type="range" id="ajuste" min="0" max="100"></div></div>
+    <div class="mas">
+      <details><summary>Cómo tomar las fotos con tu A34</summary><ol><li>Apoya bien el teléfono o usa trípode, y apunta solo al cielo. Los techos y árboles salen borrosos.</li><li>Cámara, Más, Pro. ISO 800 a 1600 y la velocidad más larga que te deje, hasta 10 segundos.</li><li>Enfoque manual en infinito (la montaña) y balance de blancos fijo, cerca de 4000 K.</li><li>Temporizador de 2 segundos, para no moverlo al tocar.</li><li>Toma 12 fotos seguidas como mínimo; de 20 a 30 es mejor.</li></ol><p class="s p">Si tu modo Pro no muestra la velocidad, prueba con la app DeepSkyCamera.</p></details>
+      <details><summary>Tamaño y calidad</summary><div class="fila"><label for="res" class="s">Tamaño</label><select id="res"><option value="1600">Rápido, 1600 px</option><option value="2400" selected>Bueno, 2400 px</option><option value="4000">Máximo, 4000 px (lento)</option></select><button class="tx" id="otra" hidden>Combinar de nuevo</button></div></details>
+      <details><summary>¿Una foto o varias?</summary><p style="margin-bottom:10px"><b>Varias distintas, siempre que puedas.</b> El grano cambia en cada foto y las estrellas no. Al promediar 12, el grano baja unas 3.5 veces y salen estrellas que antes tapaba.</p><p style="margin-bottom:10px"><b>Con una sola</b> se separa la imagen en capas por tamaño de detalle, se limpia el grano de cada capa y se vuelven a sumar. Queda más limpia y con más color, pero no aparece nada que la foto no haya captado. Si tenía mucho grano, puede quedar algún punto que no es estrella.</p><p>Copias de la misma foto traen el mismo grano, así que no suman. Si repites alguna, la descarto.</p></details>
+      <details><summary>Qué le hace a tus fotos</summary><p>Encuentra las estrellas, calcula cuánto giró el cielo entre foto y foto, las encima y promedia. Lo que solo sale en una o dos, como satélites y aviones, se descarta. No inventa estrellas ni usa IA. El único efecto añadido es «Destacar», y en cero desaparece. Tus fotos no salen del teléfono.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section id="cielo" role="tabpanel" aria-labelledby="t-mapa" class="b" hidden><div class="in dos">
+  <div class="col">
+    <div><select id="todas" aria-label="Constelación"></select><p id="cd"></p><p class="s p" id="cm"></p></div>
+    <button class="bt pr" id="brujula">Buscarla con la cámara</button>
+    <p class="s p">Verás el cielo que debería salir ahí, como un fantasma sobre la cámara. El giroscopio te guía.</p>
+    <p id="avisob" class="p" role="status" hidden></p>
+    <div class="desl" id="lista" role="group" aria-label="Altas a esa hora"></div>
+  </div>
+  <div class="col" style="gap:8px;order:1">
+    <div class="caja"><canvas id="mapa" tabindex="0" aria-label="Mapa del cielo. Arrastra para mirar alrededor."></canvas>
+      <div class="esq"><button class="red" id="cerca" aria-label="Acercar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="red" id="lejos" aria-label="Alejar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div></div>
+    <div class="val" style="align-items:center"><label for="cuando" id="cuandot"></label><button class="tx" id="ahora">Ahora</button></div>
+    <input type="range" id="cuando" min="0" max="1440" step="10" value="0">
+    <div class="fila"><label for="lugar1" class="s">Visto desde</label><select id="lugar1" class="lugar"></select></div>
+  </div>
+</div></section>
+
+<section id="noches" role="tabpanel" aria-labelledby="t-noches" class="b" hidden><div class="in" style="padding-bottom:48px">
+  <div class="mejor"><p class="s" id="mejort"></p><h2 id="mejor">Calculando</h2><p id="mejord"></p></div>
+  <div class="eje" aria-hidden="true"><div><span>6 pm</span><span>12 am</span><span>6 am</span></div></div>
+  <div class="noches" id="dias"></div>
+  <p class="s p" style="padding-block:14px 22px">Entre más clara la hora, mejor para fotos. Toca una noche para ver el detalle.</p>
+  <div class="fila"><label for="lugar2" class="s">Lugar</label><select id="lugar2" class="lugar"></select><button class="tx" id="gps">Usar mi ubicación</button><button class="tx" id="recarga">Actualizar</button></div>
+  <p class="s p" id="fuente" role="status" style="padding-top:12px"></p>
+</div></section>
+</main>
+
+<div class="vivo" id="vivo" role="dialog" aria-label="Buscar en vivo" hidden>
+  <video id="video" playsinline muted autoplay hidden></video><canvas id="mapav" aria-hidden="true"></canvas>
+  <div class="va"><button class="red" id="vcerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><select id="vcon" aria-label="Constelación"></select><button class="red" id="vcam" aria-label="Cámara" aria-pressed="true"><svg viewBox="0 0 24 24" stroke-linejoin="round"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button></div>
+  <div class="vb" id="vb"><p id="vguia" role="status"></p><p class="p" id="vnota"></p><button class="tx" id="vcorr" hidden>Quitar corrección</button><div class="vf" id="vf"><label for="fan">Cámara</label><input type="range" id="fan" min="0" max="100" aria-label="Intensidad del fantasma"><span>Fantasma</span></div></div>
+</div>
+<script>
+{
+/* Catálogo de estrellas y figuras: d3-celestial
+Copyright (c) 2015, Olaf Frohn
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
+const ES=[1013,-167,-14,0,960,-527,-6,2,2139,192,0,12,2199,-608,0,7,2792,388,0,0,792,460,1,8,786,-82,2,0,1148,52,4,4,244,-572,4,-2,888,74,4,15,2110,-604,6,-2,2977,89,8,2,1866,-631,8,-2,690,165,9,15,2013,-112,10,-2,2474,-264,11,19,1163,280,12,10,3444,-296,12,1,1919,-597,12,-2,3104,453,12,1,2199,-608,14,9,1521,120,14,-1,1047,-290,15,-2,1136,319,16,0,1878,-571,16,16,2634,-371,16,-2,813,63,16,-2,816,286,16,-1,1383,-697,17,1,841,-12,17,-2,3321,-470,17,-1,852,-19,17,-2,1224,-473,18,-1,1935,560,18,0,511,499,18,5,2760,-344,18,0,1659,618,18,11,1071,-264,18,7,2069,493,18,-1,1256,-595,19,12,2643,-430,19,4,899,449,19,1,2522,-690,19,14,994,164,19,0,1312,-547,19,0,3064,-567,19,-1,380,893,20,6,957,-180,20,-2,1419,-87,20,14,318,235,20,12,1550,198,20,11,109,-180,20,10,2838,-263,20,-1,2117,-364,21,10,21,291,21,0,174,356,21,16,869,-97,21,-2,2227,742,21,15,3407,-469,21,16,2637,126,21,2,470,410,21,0,310,423,21,14,1773,146,21,1,142,607,22,0,1904,-490,22,0,1209,-400,22,-3,1393,-593,22,2,2337,267,22,0,1370,-434,22,17,2010,549,22,1,3056,403,22,7,101,565,22,12,2692,515,22,15,830,-3,22,-2,23,591,23,4,2050,-535,23,-2,2401,-226,23,-1,2525,-343,23,11,2205,-474,23,-2,2189,-422,23,-2,1655,564,23,0,2212,271,24,10,3260,99,24,15,2656,-390,24,-2,66,-423,24,11,1785,537,24,0,2576,-157,24,1,3459,281,24,17,1110,-293,24,-1,3196,626,24,3,1405,-550,25,-1,3116,340,25,10,3462,152,25,0,456,41,25,16,2493,-106,25,0,2089,-473,26,-2,1685,205,26,1,2414,-198,26,-1,832,-178,26,2,1821,-507,26,-1,1840,-175,26,-1,2857,-299,26,1,2293,-94,26,-1,2361,64,26,12,287,208,26,2,849,-341,26,-1,899,372,26,-1,1886,-234,26,9,215,602,27,2,2087,184,27,6,2246,-431,27,-2,742,332,27,15,1617,-494,27,9,1893,-691,27,-2,2627,-373,27,-2,1093,-371,27,16,2752,-298,27,14,2966,106,27,15,2436,-37,27,16,2460,615,27,9,1607,-644,27,-2,1904,-14,27,4,839,-59,28,-2,2001,-367,28,1,2227,-160,28,1,2659,46,28,12,770,-51,28,2,2476,215,28,9,2587,144,28,12,1838,-587,28,-2,2626,523,28,10,2338,-412,28,-2,821,-208,28,8,2503,316,28,6,64,-773,28,6,2490,-282,28,-2,2770,-254,28,10,33,152,28,-2,1219,-243,28,5,2388,-634,28,3,585,319,28,3,2613,-555,28,15,2630,-499,28,-1,569,241,28,-1,1955,110,28,9,3268,-161,28,2,297,-616,29,3,2962,451,29,0,957,225,29,16,2297,-687,29,0,3346,-603,29,14,446,-403,29,1,2874,-210,29,4,1118,83,29,-1,1940,383,29,-1,2397,-261,29,-2,595,400,29,-2,2453,-256,29,3,3229,-56,29,8,462,535,29,7,1468,-651,29,3,3408,302,29,9,1025,-506,29,12,1875,-165,29,0,3314,-3,30,10,595,-135,30,16,844,211,30,-1,1465,238,30,8,2715,-304,30,10,1997,-232,30,9,2669,-401,30,5,2864,139,30,0,324,350,30,1,1674,445,30,11,2302,718,30,1,2530,-380,30,-2,3285,-374,30,-1,557,478,30,-1,951,-301,30,-2,1058,-238,30,-1,1825,-226,30,13,755,438,30,5,1916,-681,30,-2,2180,383,30,2,2927,280,30,11,3053,-148,30,8,1010,251,31,14,1556,415,31,16,2881,677,31,10,2744,-368,31,16,1338,59,31,10,1624,-162,31,12,1739,-630,31,0,3094,-473,31,10,877,-358,31,11,1348,480,31,2,2547,-560,31,16,2588,248,31,1,2248,-421,31,-2,1403,344,31,16,1428,-570,32,15,2588,368,32,14,994,-432,32,-1,1432,517,32,5,2572,657,32,-1,2814,-270,32,-1,766,412,32,-1,2206,-650,32,3,725,70,32,5,764,-224,32,15,2544,94,32,12,2675,-370,32,12,3182,302,32,10,3548,776,32,10,2303,-406,32,-2,2446,-47,32,10,2753,-29,32,9,3222,706,32,-2,1020,-619,32,2,3028,-8,32,-1,1123,-433,32,15,2116,-267,32,11,2260,-253,32,17,2847,327,32,0,568,-742,33,16,98,309,33,13,2605,-250,33,-2,3437,-158,33,1,782,-162,33,-1,1534,-700,33,-1,2312,590,33,12,685,-550,33,-1,1580,-617,33,-1,937,225,33,16,2613,-564,33,-2,165,-467,33,9,463,388,33,15,1839,570,33,1,2580,-432,33,4,2698,-98,33,10,2867,-277,33,12,636,-625,33,9,1686,154,33,0,1173,-249,33,12,286,637,34,-2,811,-24,34,-2,1013,129,34,4,1276,607,34,9,2914,31,34,3,2307,-447,34,-2,1317,64,34,7,2037,-6,34,1,838,99,34,-2,1543,-613,34,15,1939,34,34,16,3327,582,34,16,672,159,34,2,221,-433,34,15,602,125,34,-1,2074,-417,34,-2,2281,-521,34,9,3113,618,34,9,3404,108,34,-1,283,296,34,5,2400,-384,34,-2,2666,277,34,8,3112,-662,34,2,1377,-590,34,-2,1542,234,34,3,2866,-49,34,-1,1543,429,34,0,123,578,35,6,171,-102,35,12,1192,-530,35,-2,2289,333,35,10,408,32,35,1,2074,-425,35,-2,1518,168,35,0,2507,389,35,9,260,-159,35,7,1054,-279,35,17,1696,331,35,14,2255,404,35,10,2767,-460,35,-2,3421,-513,35,1,1025,-325,35,-1,1100,220,35,4,3424,662,35,11,2997,195,35,16,3425,246,35,9,558,-98,35,9,1453,99,35,5,1492,-546,35,-1,2825,334,35,0,2844,-211,35,12,3325,62,35,1,672,192,35,10,1241,92,35,15,1733,-319,35,9,2374,-34,35,0,2644,-154,35,3,645,-338,36,-1,867,-148,36,1,2149,-461,36,-2,2753,727,36,5,3022,-662,36,8,49,-88,36,12,341,-515,36,-1,1698,-148,36,11,2531,-380,36,-2,1161,244,36,9,1359,472,36,0,2180,304,36,13,2305,-363,36,15,1095,165,36,1,3045,-125,36,9,245,486,36,13,794,-68,36,-1,861,-224,36,5,1777,18,36,5,1853,-604,36,14,210,-82,36,11,1032,340,36,1,1301,-529,36,-2,1427,-405,36,4,2343,-281,36,14,2628,-607,36,-1,425,273,36,-1,512,90,36,9,1526,-124,36,10,1956,-715,36,12,2664,-647,36,12,229,153,36,10,573,241,36,-1,1163,-380,36,17,2536,-424,36,14,3455,423,36,-1,1764,-667,36,2,3094,146,36,4,649,156,36,10,1429,631,36,4,2365,154,36,1,2717,-501,36,-1,3372,0,36,4,2320,291,37,3,2347,-298,37,-2,2111,644,37,0,3137,-585,37,12,728,56,37,-2,1309,-332,37,-2,2968,185,37,13,3474,-212,37,12,92,539,37,-2,290,-516,37,8,756,411,37,12,1463,-625,37,10,1765,478,37,12,3250,-167,37,3,499,-218,37,16,2694,292,37,9,3493,33,37,9,736,24,37,-2,891,-142,37,3,1181,-406,37,10,2377,45,37,1,2718,96,37,2,2988,64,37,9,532,-95,37,9,562,241,37,-1,899,543,37,10,3162,439,37,16,518,97,37,-1,2216,19,37,0,2684,569,37,12,3254,-774,37,10,3432,-76,37,16,279,-103,37,11,2455,192,37,3,3187,380,37,4,1360,-471,38,12,2670,27,38,0,834,-625,38,6,878,-209,38,10,972,-70,38,-1,2862,-217,38,10,2924,517,38,1,3378,503,38,0,427,559,38,17,563,426,38,4,657,175,38,10,847,-26,38,-2,1264,-661,38,11,1302,-466,38,7,2524,-590,38,16,3099,159,38,-1,3217,-224,38,10,3318,253,38,4,1072,-705,38,10,1114,278,38,10,1477,590,38,3,1634,-589,38,9,2203,137,38,0,3119,-95,38,0,474,449,38,10,1633,342,38,10,1695,315,38,6,480,-290,38,5,1147,-268,38,-2,2337,105,38,3,2893,534,38,10,3034,467,38,13,689,-306,38,10,1570,-587,38,3,2357,263,38,0,3544,465,38,10,305,28,38,0,1397,368,38,1,1729,693,38,16,2477,20,38,0,2649,460,38,-2,1565,-168,38,15,2096,-421,38,-2,2220,-790,38,14,560,-648,38,11,561,323,38,0,671,160,38,10,1338,-606,38,-1,1582,93,38,-1,1593,-482,38,3,1881,-721,38,-2,2719,288,38,0,2734,-211,38,2,2970,703,38,9,635,-423,38,11,868,-511,38,2,955,-334,38,9,1537,-421,38,1,1884,698,38,-1,1894,-485,38,0,2391,157,38,5,2759,218,38,12,2788,-82,38,13,142,385,39,1,695,-143,39,11,828,-355,39,11,2439,-637,39,11,2484,-789,39,9,2691,373,39,14,3354,-14,39,-1,565,244,39,-1,1315,-460,39,0,2097,-448,39,-2,2208,-57,39,4,2392,-292,39,-2,2981,10,39,6,24,-457,39,10,284,193,39,0,1482,260,39,12,2280,-487,39,0,3476,-452,39,10,441,-89,39,11,1035,-242,39,17,1386,23,39,-1,1850,-7,39,0,2991,351,39,10,1450,-11,39,13,1703,-545,39,-2,2028,-394,39,12,608,60,39,0,1264,-39,39,0,1870,-502,39,-2,2263,-471,39,-1,2339,-148,39,10,2449,463,39,-2,2551,309,39,0,2904,-178,39,2,3190,52,39,5,66,-437,39,2,228,-491,39,10,436,528,39,8,691,-34,39,-2,1155,-726,39,10,1671,-590,39,12,2417,-207,39,0,2702,29,39,0,171,-552,39,-1,1153,-96,39,10,1160,-290,39,2,1312,182,39,11,3143,412,39,0,309,724,40,0,992,-193,40,10,622,477,40,0,898,-428,40,11,1352,418,40,5,1378,-623,40,-2,2907,-445,40,-1,2910,-406,40,-1,3039,477,40,15,3507,-201,40,11,660,-340,40,15,879,391,40,11,1092,-680,40,8,1300,-353,40,9,1829,-524,40,-2,2377,-336,40,0,3001,-729,40,0,3373,-435,40,10,3416,236,40,11,597,358,40,0,3235,456,40,9,300,-211,40,16,937,-63,40,13,1561,-740,40,4,2013,550,40,2,3494,-582,40,4,1356,-664,40,1,1710,105,40,4,2430,-195,40,1,259,507,40,-1,714,-33,40,-1,1060,206,40,9,1087,-268,40,-2,2205,-378,40,-2,2405,586,40,5,2450,-502,40,11,2808,-714,40,11,3073,304,40,4,1326,-277,40,13,1821,-247,40,3,2849,151,40,11,2854,-57,40,11,343,338,40,0,759,604,40,9,1317,288,40,10,1936,-572,40,-2,2714,25,40,9,3083,113,40,-1,3598,69,40,4,630,-68,40,3,1765,65,40,15,2163,519,40,5,3388,-1,40,-1,473,496,40,6,1246,-769,40,4,1311,-426,40,9,1703,60,40,-1,2074,158,40,15,2151,-379,40,0,2195,-494,40,-2,3424,-136,40,16,741,135,41,12,1140,269,41,15,1712,-177,41,2,1844,-680,41,16,1846,-640,41,-2,2209,-352,41,14,2549,-532,41,15,2140,-60,41,5,2272,-453,41,-2,2294,-588,41,1,3373,584,41,8,118,243,41,11,354,-687,41,0,399,3,41,-2,456,-236,41,2,1035,-120,41,14,1436,-592,41,0,1649,-183,41,11,2838,439,41,14,3165,-172,41,0,3205,198,41,11,842,93,41,10,2372,181,41,16,242,414,41,5,410,492,41,5,1173,-464,41,-2,2772,-491,41,10,2875,-393,41,12,402,-399,41,10,1059,-156,41,-1,1294,-430,41,1,1479,-148,41,9,1589,-786,41,16,1766,-612,41,9,2342,-663,41,12,2874,-379,41,0,3452,-528,41,10,399,-683,41,-1,637,484,41,9,906,96,41,2,1813,87,41,10,2988,-419,41,11,3130,-269,41,16,3374,-437,41,16,810,-78,41,9,972,202,41,-1,2385,-167,41,10,3115,-253,41,4,3415,-814,41,2,3550,56,41,5,527,129,41,11,566,239,41,-1,1294,57,41,0,1817,-646,41,4,2332,314,41,-1,2394,269,41,12,3262,256,41,4,3340,377,41,14,1080,-5,42,0,2609,371,42,0,3551,443,42,-1,910,233,42,8,1123,318,42,3,2411,-114,42,5,2616,-242,42,3,82,629,42,1,574,-362,42,9,3342,-78,42,10,2132,-103,42,13,2141,461,42,1,2491,-353,42,15,3338,570,42,3,3402,-270,42,-1,2074,-345,42,15,2814,205,42,5,827,59,42,-1,1192,-229,42,7,1570,367,42,9,2485,424,42,0,3417,122,42,5,3440,-325,42,10,523,599,42,4,663,223,42,1,2515,820,42,9,3074,630,42,2,3216,-654,42,5,426,383,42,3,567,-232,42,4,1183,-481,42,-1,2416,-368,42,-2,2468,-185,42,2,2752,713,42,-1,2818,-47,42,11,2831,-622,42,-2,2836,369,42,16,3114,307,42,11,3194,394,42,1,3486,-60,42,15,50,-649,42,6,1158,289,42,11,1980,279,42,6,2064,-330,42,4,2104,15,42,1,2422,449,42,0,2508,-775,42,11,2866,-371,42,5,3259,588,42,22,3267,493,42,-1,172,863,42,12,367,-477,42,-1,410,-139,42,-1,1846,-793,42,-1,1884,414,42,6,2478,-347,42,-2,2654,-129,42,1,3490,-91,42,11,189,-689,42,5,616,504,42,0,689,102,42,2,692,413,42,12,773,-88,42,-2,1257,432,42,16,1934,-402,42,2,2169,757,42,14,3264,611,42,5,174,472,43,0,263,92,43,9,500,-431,43,7,534,-216,43,-1,640,-515,43,3,735,663,43,0,1346,119,43,1,2641,-386,43,11,2704,216,43,4,3309,646,43,4,157,79,43,10,412,101,43,3,639,89,43,-1,695,125,43,1,706,230,43,-1,1967,-499,43,-2,2296,-479,43,-1,2908,-448,43,4,3117,161,43,10,3520,64,43,11,666,228,43,3,1443,813,43,15,1568,-311,43,14,2618,-299,43,4,3033,566,43,1,3206,-168,43,9,3325,332,43,5,3467,-435,43,4,542,4,43,6,799,-132,43,-2,1598,-556,43,10,1782,-339,43,-1,2360,778,43,0,2478,-166,43,9,3316,-139,43,-1,3379,-323,43,0,3545,433,43,-1,147,-294,43,-2,370,85,43,-1,563,245,43,-1,571,-376,43,0,664,179,43,0,900,459,43,17,1308,34,43,-2,1639,247,43,0,1742,-8,43,10,1774,-638,43,-1,1880,-162,43,4,2151,-564,43,1,3044,-125,43,9,1302,-598,43,-1,2167,-837,43,13,2311,374,43,3,2419,-209,43,8,3096,-11,43,9,541,482,43,-1,701,-197,43,16,831,186,43,21,938,295,43,10,1316,-135,43,9,1429,230,43,15,1808,-633,43,3,1975,175,43,5,2080,-330,43,-1,2229,-436,43,-2,2602,-128,43,0,1120,89,43,14,1933,-489,43,13,2165,-454,43,4,2588,-266,43,9,2721,-637,43,2,2750,361,43,12,92,337,43,-1,96,293,43,9,178,551,43,2,862,-657,43,2,980,-234,43,-2,1252,-775,43,12,1391,-575,43,16,1442,-494,43,2,2104,-456,43,6,2345,-426,43,14,2616,41,43,15,2812,376,43,2,2818,182,43,1,3261,174,43,12,3374,477,43,17,479,197,44,10,727,89,44,0,987,-530,44,0,1043,584,44,8,1220,-686,44,-1,1321,58,44,0,1867,283,44,11,2295,-301,44,11,2631,866,44,0,2758,-615,44,15,2891,381,44,13,3262,-330,44,-1,79,-630,44,-1,108,-575,44,0,332,88,44,9,526,480,44,14,612,221,44,11,732,-55,44,3,783,-129,44,-1,894,-353,44,-2,1040,-171,44,-1,1221,-30,44,10,2115,-412,44,-2,2942,-13,44,-1,5,-60,44,16,941,-351,44,10,1097,-250,44,-1,1650,-422,44,1,2722,208,44,-2,2999,-353,44,-2,1975,-55,44,0,3022,777,44,0,3515,-206,44,15,3532,-378,44,-1,284,-463,44,16,574,655,44,19,837,95,44,-2,886,203,44,6,959,46,44,2,1206,23,44,13,1520,100,44,14,2257,21,44,10,2535,102,44,-1,2603,-211,44,4,2950,180,44,8,2953,175,44,10,3200,-534,44,2,143,234,44,9,1170,-259,44,-1,1223,-192,44,-2,2842,-672,44,5,3295,-550,44,3,1025,-536,44,9,1078,302,44,13,2158,-395,44,-2,2627,261,44,14,2696,302,44,4,3195,349,44,-1,3470,754,44,8,3495,-92,44,-1,3497,-325,44,11,919,148,44,-2,995,-182,44,11,1084,-446,44,13,1086,-264,44,-2,1235,-403,44,12,1656,202,44,1,2226,-280,44,14,2366,74,44,6,2704,13,44,0,3359,522,44,10,3513,234,44,6,565,-121,44,16,638,-77,44,8,743,538,44,0,2884,391,44,-2,3007,-277,44,16,3060,322,44,13,3109,151,44,3,3119,-50,44,16,37,-189,44,16,122,76,44,15,641,-593,44,11,701,-419,44,3,949,590,44,0,1135,-223,44,5,1228,-396,44,16,1246,-367,44,2,2182,-505,44,-2,2922,247,44,15,254,55,44,13,423,-324,44,10,781,-119,44,-1,930,142,44,-2,1297,33,44,12,1350,-413,44,6,1589,-576,44,16,1614,-805,44,-2,1692,-37,44,2,2480,-215,44,1,2889,734,44,13,2935,74,44,12,373,674,45,2,586,-30,45,7,783,29,45,12,1372,516,45,3,1679,-228,45,0,1820,-507,45,-2,2468,-476,45,-1,3431,-329,45,0,413,-186,45,5,501,290,45,16,746,17,45,14,970,-326,45,-2,982,73,45,0,1196,-492,45,-2,1363,-726,45,6,1412,262,45,12,1437,521,45,0,1778,-452,45,13,2187,297,45,4,2243,-43,45,3,3186,100,45,5,3315,-395,45,13,112,483,45,-1,602,-622,45,15,666,156,45,3,1020,24,45,11,1520,-4,45,0,2308,-593,45,2,2460,-200,45,10,3460,38,45,-1,3467,-237,45,9,305,709,45,2,684,-298,45,10,1010,132,45,12,1081,-468,45,3,1182,-389,45,-2,1519,352,45,2,2202,164,45,0,2941,502,45,4,3168,-250,45,16,3260,287,45,5,3555,18,45,2,3557,-145,45,0,3600,-656,45,-1,848,41,45,-1,875,-562,45,11,1317,-568,45,-2,1552,-560,45,-1,1770,202,45,5,2068,175,45,5,3039,278,45,13,3174,-114,45,9,3222,-218,45,9,3321,-330,45,1,3335,397,45,14,3401,443,45,13,46,368,45,1,179,301,45,11,873,392,45,9,1423,-360,45,14,1448,-613,45,-1,2354,197,45,1,3007,679,45,13,3110,-519,45,3,3243,-195,45,-2,3368,-650,45,0,3586,575,45,12,420,292,45,11,2007,-610,45,-1,2010,-645,45,8,2148,-134,45,1,2261,269,45,12,2728,-460,45,10,2904,-160,45,1,3113,576,45,5,3225,236,45,16,3376,431,45,-1,79,-630,45,1,125,411,45,-1,900,-31,45,12,1143,-350,45,-1,2134,518,45,2,2617,-51,45,4,2669,-278,45,6,3119,365,45,-1,3481,494,45,3,795,334,45,13,988,-230,45,0,1430,-12,45,1,1436,364,45,9,1436,698,45,8,2228,191,45,7,2281,-198,45,-1,2308,-369,45,-2,2992,-272,45,15,3468,94,45,16,3523,128,45,9,9,-173,46,0,525,589,46,5,761,-355,46,12,1050,770,46,14,1124,120,46,13,1480,541,46,0,2340,-450,46,-2,2452,-242,46,8,2720,-285,46,9,3255,713,46,11,3353,465,46,-1,3361,495,46,1,429,351,46,16,597,-614,46,16,883,276,46,0,1366,385,46,10,1688,231,46,17,2165,-452,46,-1,2639,-465,46,0,3130,271,46,8,3167,476,46,16,543,-403,46,10,2464,140,46,0,2464,-234,46,2,2655,721,46,4,2837,226,46,8,2871,-405,46,11,2984,241,46,0,838,-48,46,-2,1479,-465,46,12,1609,-606,46,17,1981,-599,46,-1,2079,647,46,16,2431,-279,46,-2,2645,-81,46,1,3502,237,46,2,103,-461,46,10,557,-373,46,12,576,713,46,1,817,31,46,-2,1301,643,46,12,1423,-28,46,4,1549,-550,46,16,1682,-603,46,5,2374,261,46,8,2384,-253,46,-1,2811,396,46,2,2942,-249,46,-1,3572,-281,46,0,646,503,46,0,1513,-131,46,-1,1642,-371,46,10,2213,170,46,10,2313,-387,46,0,2382,425,46,6,2902,657,46,0,13,-57,46,10,43,387,46,1,284,32,46,9,478,396,46,11,1117,492,46,0,1200,-184,46,1,2335,-101,46,10,3085,353,46,16,142,592,46,10,600,-240,46,-1,758,216,46,2,830,-73,46,-3,1370,-259,46,16,1663,73,46,3,1666,-624,46,10,1737,-543,46,-1,1916,-565,46,-2,1937,-591,46,-2,2470,-84,46,2,2701,-37,46,4,2784,-423,46,10,2841,42,46,2,448,213,46,0,1159,-284,46,16,1183,-496,46,-2,1309,-72,46,8,1389,-374,46,5,1900,-400,46,-1,2052,547,46,16,2244,659,46,16,2377,-258,46,-1,2409,-578,46,3,2778,-623,46,-1,2828,594,46,12,3594,251,46,16,584,-246,46,-1,737,102,46,1,910,201,46,2,2067,-514,46,10,2348,366,46,-1,2353,-447,46,4,2525,-108,46,5,2594,373,46,0,2718,87,46,10,2916,3,46,6,3088,147,46,1,3393,515,46,3,3460,501,46,11,409,277,46,-1,685,148,46,3,761,154,46,-1,885,-631,46,10,1096,-367,46,-1,1127,-310,46,9,1138,-284,46,-1,1569,-576,46,5,1802,66,46,1,2408,-492,46,9,179,210,47,10,274,-107,47,3,1002,99,47,-2,1039,-201,47,4,1091,-279,47,16,1308,215,47,0,1364,-705,47,-1,1635,432,47,0,1898,-80,47,12,1906,-488,47,11,2349,-344,47,10,2713,-296,47,8,2745,-270,47,16,2759,-89,47,9,3003,278,47,2,184,246,47,10,523,495,47,-1,637,405,47,10,698,159,47,1,915,-149,47,0,1231,176,47,5,1377,635,47,4,2700,168,47,13,2773,-146,47,1,2811,397,47,2,2931,697,47,8,3153,-323,47,9,235,592,47,10,287,-676,47,9,311,-293,47,-2,447,397,47,1,1341,-527,47,-1,1446,46,47,13,1501,80,47,16,1597,320,47,8,2030,-63,47,16,2036,490,47,1,2451,-787,47,17,2948,302,47,10,3244,-79,47,2,3409,-188,47,14,667,147,47,10,798,401,47,6,1146,-254,47,-1,1171,-471,47,10,1203,-14,47,15,1597,-592,47,16,1914,-610,47,10,3255,512,47,-1,3308,-568,47,11,3538,-426,47,1,801,-212,47,0,1742,-98,47,-1,1751,-347,47,-1,2535,-424,47,4,2806,-91,47,4,2990,-263,47,7,3176,101,47,3,3436,843,47,14,3533,-209,47,0,449,89,47,-1,523,-629,47,4,731,143,47,18,764,-575,47,5,824,-11,47,16,832,322,47,3,1404,-260,47,16,1408,-288,47,9,1762,-184,47,10,1966,-485,47,-1,2094,-637,47,11,2986,85,47,10,3195,-322,47,1,3475,-225,47,7,215,681,47,10,804,-4,47,-2,878,373,47,16,926,-550,47,-2,1228,-129,47,9,1418,-223,47,12,1565,338,47,3,1576,-720,47,0,1583,404,47,2,1811,-632,47,-1,1852,178,47,10,1994,406,47,3,2407,460,47,-1,2592,-4,47,11,3257,-189,47,9,364,503,47,15,1037,132,47,3,1229,-430,47,2,1655,-25,47,16,2416,-452,47,2,2422,365,47,10,3132,-90,47,3,79,545,47,-1,199,273,47,0,380,-152,47,5,400,-429,47,1,500,657,47,-1,527,-51,47,-1,1223,-613,47,4,1303,-473,47,1,1356,676,47,15,1996,-183,47,7,2125,-534,47,9,2378,210,47,15,2699,-238,47,0,2858,-421,47,0,2929,345,47,-2,3150,475,47,-1,3308,-22,47,-1,3545,-455,47,1,1087,-483,48,-1,1771,-668,48,15,2083,-319,48,-1,2140,514,48,2,2355,-197,48,16,2357,-347,48,-2,3089,-606,48,3,3497,681,48,8,79,-488,48,0,426,-751,48,13,428,-210,48,9,881,19,48,14,947,693,48,0,1194,-303,48,2,1453,-236,48,-1,1606,-645,48,-1,1698,382,48,1,1860,516,48,9,1947,174,48,16,2019,-160,48,11,2079,344,48,16,2157,-585,48,8,2605,-678,48,12,2651,-494,48,4,2891,214,48,-1,3245,621,48,2,3468,255,48,13,110,-106,48,10,464,567,48,10,847,-72,48,1,1018,80,48,14,1399,-120,48,9,1726,-30,48,15,1936,-95,48,16,2642,688,48,4,2708,-82,48,4,2781,570,48,6,3009,-379,48,14,3044,380,48,4,3052,-128,48,0,3072,-178,48,4,3419,832,48,13,4,-771,48,13,133,-11,48,16,321,379,48,1,565,633,48,7,676,162,48,2,750,-125,48,3,838,-60,48,-2,1221,515,48,0,1234,-359,48,-1,1461,-278,48,5,1549,195,48,5,1856,258,48,5,1994,55,48,16,2152,-452,48,3,2158,-278,48,13,2629,-240,48,0,2675,-401,48,3,2814,-649,48,2,3353,283,48,0,3370,47,48,10,37,202,48,16,295,236,48,3,732,367,48,14,1256,-485,48,-1,1402,-624,48,9,1988,-679,48,-1,2378,357,48,10,2476,-251,48,-1,2673,-317,48,0,2701,44,48,-1,3038,256,48,-2,3325,723,48,9,3339,-413,48,8,105,505,48,-1,133,611,48,5,490,-88,48,2,654,465,48,0,660,174,48,2,754,-72,48,-2,998,425,48,12,1376,671,48,5,1390,540,48,2,1401,-96,48,9,1610,-640,48,-1,1887,226,48,0,1968,276,48,15,2122,775,48,14,2145,355,48,11,2209,265,48,17,2255,250,48,15,2446,-286,48,0,2593,331,48,-2,3033,468,48,1,3133,444,48,-1,3202,-408,48,0,3363,14,48,-2,3404,293,48,0,774,156,48,3,784,-672,48,13,794,-349,48,10,895,260,48,-1,1201,-636,48,-2,1438,396,48,10,1712,-109,48,16,2171,-22,48,7,2763,-205,48,13,3096,212,48,0,3122,461,48,6,293,-474,48,9,784,385,48,2,998,-141,48,15,1034,-202,48,-2,1134,-145,48,14,1556,-416,48,11,1577,560,48,5,1866,-515,48,-1,2044,363,48,2,2126,251,48,5,2406,228,48,1,2455,10,48,3,2523,460,48,1,2553,-42,48,15,2765,656,48,12,2836,713,48,12,3161,-199,48,2,3354,122,48,-1,3377,-107,48,-1,3494,490,48,17,3554,-178,48,8,138,590,48,12,219,454,48,4,399,-119,48,4,414,-676,48,1,1072,-397,48,-2,1092,-233,48,16,1253,-331,48,14,1306,-531,48,-2,1959,-495,48,0,2259,477,48,6,2282,-445,48,-2,2472,419,48,13,2562,-341,48,3,2815,267,48,12,2843,-58,48,11,2847,-371,48,4,225,61,48,14,333,442,48,15,343,342,48,6,498,34,48,7,635,93,48,8,853,165,48,-1,1149,-383,48,-2,1288,-580,48,10,1651,36,48,11,1763,83,48,2,2149,163,48,12,2482,115,48,15,2502,646,48,12,2513,568,48,4,2997,-262,48,9,3409,-414,48,10,3414,-535,48,12,3467,594,48,-1,480,744,48,0,497,342,48,15,1125,-230,48,2,1522,-518,48,-1,1980,-378,48,7,2294,-636,48,13,2692,-443,48,12,2752,34,48,9,2846,-529,48,-1,70,-330,49,16,496,-225,49,9,1016,594,49,1,1299,-296,49,9,1588,757,49,10,1993,-668,49,15,2158,84,49,0,2204,82,49,10,2455,309,49,10,2485,-440,49,0,2497,489,49,16,2631,552,49,3,2659,-217,49,5,2811,-356,49,-2,2835,-227,49,14,2889,-253,49,6,3094,-615,49,4,3314,51,49,14,206,455,49,11,390,56,49,9,487,210,49,0,636,-103,49,12,1083,-452,49,0,1304,-159,49,11,1339,-277,49,1,1486,-259,49,12,1593,-274,49,16,1617,-644,49,-1,2966,-198,49,11,3237,385,49,11,365,-123,49,0,819,219,49,-1,873,246,49,10,883,-338,49,-2,1097,-246,49,-2,1799,-782,49,-1,1905,102,49,1,1951,308,49,12,2540,651,49,5,2694,-417,49,16,2809,-83,49,11,2894,-190,49,10,2938,-481,49,11,3568,587,49,11,3597,-36,49,9,3598,558,49,-1,28,-155,49,5,725,375,49,14,812,18,49,-2,874,127,49,-1,1148,346,49,4,1165,185,49,14,1578,-537,49,5,1594,-134,49,28,1766,-405,49,7,1780,-652,49,-1,1933,212,49,9,2146,-810,49,2,2563,127,49,1,2630,552,49,3,2961,374,49,9,3125,-338,49,10,3398,391,49,-2,3525,585,49,-1,122,510,49,-1,214,-146,49,12,856,15,49,11,1044,451,49,0,1927,-340,49,0,1986,-591,49,5,2409,-386,49,-1,2414,-198,49,0,2471,-701,49,6,2978,226,49,-2,3124,-462,49,15,406,402,49,6,680,0,49,13,754,-201,49,0,769,186,49,7,950,-29,49,16,1076,-42,49,10,1079,393,49,15,1596,-169,49,9,1905,-597,49,0,2037,372,49,4,2252,-85,49,0,2287,-315,49,4,2504,-177,49,11,2563,545,49,5,2989,524,49,1,3074,-29,49,12,3092,-26,49,16,3383,-620,49,16,3438,88,49,0,292,-225,49,14,905,-106,49,-1,912,-165,49,2,962,493,49,19,1060,-496,49,1,1128,824,49,16,1389,-386,49,11,1663,-273,49,4,1866,273,49,3,2035,37,49,0,2074,213,49,14,2212,-352,49,0,2310,-103,49,5,2717,-434,49,3,2751,220,49,16,2779,-459,49,-1,2833,507,49,9,3112,253,49,12,627,-420,49,3,643,206,49,3,651,346,49,10,748,379,49,0,1139,-525,49,14,1158,587,49,1,1199,-37,49,12,1342,-592,49,-2,1456,-239,49,5,1731,-293,49,5,1752,-621,49,11,1841,239,49,10,1929,275,49,7,1952,564,49,4,2127,-163,49,17,2228,-23,49,10,2268,249,49,4,2430,-101,49,1,2942,-70,49,0,3018,-529,49,16,3024,368,49,-1,3036,368,49,2,3118,344,49,13,3492,-77,49,16,3560,294,49,9,331,303,49,8,448,352,49,12,1041,-487,49,17,1106,-190,49,0,1209,278,49,11,1324,-453,49,0,1487,-190,49,16,1560,656,49,-1,1578,-732,49,17,1973,-231,49,10,1984,402,49,11,2470,688,49,-1,2850,321,49,15,3036,152,49,1,3075,490,49,-1,3325,-325,49,5,109,470,50,2,200,582,50,7,594,631,50,-1,852,-11,50,-2,930,161,50,-1,1720,29,50,10,1887,700,50,13,2395,-143,50,-1,2434,-546,50,10,2444,758,50,4,2990,385,50,-1,3004,-594,50,14,3430,433,50,16,3517,13,50,0,3566,35,50,25,251,406,50,-1,254,426,50,6,385,-282,50,0,504,433,50,1,671,164,50,11,798,221,50,9,887,557,50,1,2075,-181,50,11,2394,547,50,3,2408,-259,50,12,2715,222,50,17,2729,-237,50,11,2730,314,50,16,3512,623,50,17,188,-455,50,6,290,687,50,-1,556,340,50,0,603,-611,50,14,651,274,50,12,889,-371,50,11,1184,268,50,1,1557,-669,50,-1,1851,33,50,12,2021,138,50,7,2170,-295,50,-1,2351,-238,50,13,2443,-501,50,8,2558,141,50,16,3535,313,50,14,3549,-142,50,3,3565,464,50,11,257,-37,50,14,324,259,50,3,447,-641,50,1,767,516,50,3,838,-54,50,5,838,-54,50,-1,1151,-153,50,15,1300,-125,50,14,1652,61,50,2,1775,-702,50,14,1867,268,50,1,2329,409,50,1,2404,299,50,0,2760,588,50,1,2841,42,50,2,2901,-54,50,9,2990,588,50,16,11,-105,50,16,306,545,50,-1,520,491,50,-1,556,-319,50,-2,593,611,50,14,697,-121,50,1,807,35,50,-1,1027,418,50,13,1027,-344,50,14,1057,-42,50,-2,1114,93,50,10,1233,-158,50,11,1365,51,50,12,1378,-449,50,2,1430,113,50,10,1707,435,50,10,1841,331,50,11,2054,-546,50,-1,2131,24,50,-1,2305,-479,50,5,2308,303,50,6,2399,-417,50,10,2735,644,50,4,2910,296,50,-1,3011,-321,50,12,3321,-340,50,15,3441,497,50,18,3497,-96,50,0,611,592,50,5,811,174,50,5,919,-373,50,-1,939,-137,50,-1,1040,-140,50,12,1096,495,50,1,1443,68,50,11,1708,-362,50,15,1759,-625,50,8,2329,773,50,15,2420,170,50,9,2698,-303,50,17,2719,435,50,9,2838,-227,50,13,2854,469,50,2,2885,577,50,12,2936,198,50,-1,2966,337,50,5,3594,-643,50,1,26,461,50,4,70,179,50,16,248,444,50,9,755,-263,50,11,789,327,50,2,928,-656,50,16,945,615,50,18,1125,279,50,11,1181,-347,50,5,1287,-499,50,13,1435,-513,50,-2,1608,691,50,14,1749,-654,50,8,1847,-551,50,16,1865,390,50,10,1875,692,50,16,2601,181,50,17,2972,191,50,1,2995,-155,50,1,672,130,50,2,812,374,50,14,1433,-211,50,10,1582,-470,50,10,1639,335,50,11,2091,275,50,14,2232,-378,50,-2,2293,718,50,14,2673,508,50,0,2674,770,50,5,2754,491,50,16,2812,21,50,-1,2843,-207,50,1,2913,-245,50,2,3269,-309,50,0,316,226,50,1,725,-162,50,10,908,-263,50,13,1092,-366,50,-2,1165,-146,50,3,1274,-447,50,-2,1649,404,50,6,1888,184,50,12,2054,-87,50,16,2137,-571,50,-1,2529,247,50,12,2555,-321,50,-1,2597,109,50,15,2807,555,50,-1,2907,-544,50,0,2927,-28,50,18,2977,530,50,13,3136,281,50,15,6,-297,50,-2,170,439,50,1,265,-535,50,0,491,509,50,11,705,-371,50,4,898,-96,50,2,918,-622,50,13,941,123,50,4,1008,445,50,15,1109,251,50,9,1149,177,50,16,1157,-452,50,8,1217,-453,50,15,1812,-765,50,15,1980,-162,50,5,2013,-749,50,11,2024,-512,50,1,2292,-610,50,-1,2298,18,50,5,2327,408,50,16,2383,-202,50,0,3196,439,50,-1,3242,404,50,2,3298,732,50,4,3394,-42,50,11,498,501,50,-1,573,241,50,-1,762,-496,50,15,800,340,50,3,997,-482,50,10,1151,870,50,16,1298,-227,50,7,2718,306,50,5,3329,594,50,2,3474,87,50,15,3501,54,50,12,3570,678,50,0,555,632,51,17,789,-269,51,-1,804,-248,51,7,922,-688,51,-1,930,-66,51,-2,970,-48,51,-2,1136,-235,51,5,1246,-656,51,11,1515,-474,51,9,1652,392,51,3,2156,-801,51,-1,2577,-446,51,9,2952,455,51,4,2956,-161,51,3,3003,501,51,11,3096,241,51,-1,3125,441,51,2,3129,-516,51,11,3183,-701,51,16,3581,191,51,16,82,-630,51,0,122,169,51,5,482,-12,51,6,677,-450,51,-2,700,531,51,11,811,-9,51,10,1046,-341,51,-2,1083,162,51,17,1123,281,51,1,1169,-385,51,-1,1430,97,51,14,1435,-809,51,-1,1451,-143,51,-1,1481,-81,51,0,1587,70,51,9,1729,-594,51,10,2132,-273,51,11,2491,529,51,0,2574,408,51,13,2630,681,51,11,2780,-458,51,-1,2867,111,51,-1,3098,101,51,7,3275,302,51,0,3313,623,51,2,90,542,51,-1,571,111,51,-1,698,158,51,1,728,188,51,2,806,792,51,5,819,345,51,14,926,-748,51,7,1019,-90,51,18,1193,-441,51,-2,1269,-531,51,3,1471,460,51,6,1576,-6,51,-1,1585,-237,51,16,1591,-596,51,12,1609,232,51,0,1708,-188,51,4,1937,-572,51,-1,2242,-628,51,0,2837,-156,51,1,3017,236,51,-2,3068,-182,51,0,3283,-136,51,4,3389,736,51,4,121,-749,51,13,293,178,51,9,525,555,51,0,751,812,51,13,984,-12,51,-1,1105,204,51,15,1116,-510,51,10,1198,-233,51,11,1235,-363,51,-2,1326,-465,51,-2,1416,-534,51,-1,1466,571,51,16,1475,-457,51,-1,1708,-650,51,-1,1840,149,51,1,2378,-31,51,1,2428,-294,51,11,2672,256,51,11,2756,-387,51,15,3013,200,51,11,3250,433,51,16,3283,259,51,-2,3315,450,51,16,3350,-804,51,13,3457,428,51,1,3508,123,51,13,3558,103,51,17,443,319,51,0,507,207,51,12,625,807,51,6,660,95,51,1,875,-669,51,-1,1772,-267,51,16,1992,-315,51,10,2160,58,51,1,2403,178,51,10,2517,-671,51,-1,2611,-442,51,-1,2722,200,51,2,2896,11,51,11,3249,22,51,10,3263,-91,51,11,3450,569,51,10,3580,-820,51,9,224,-216,51,0,584,-347,51,-1,772,-45,51,5,1034,689,51,-1,1097,-367,51,-2,1494,411,51,5,1671,-619,51,2,2015,-398,51,12,2389,-686,51,11,2761,395,51,0,2809,-383,51,1,2873,766,51,3,3100,-605,51,5,3121,-440,51,4,3292,636,51,15,3341,-416,51,9,3397,568,51,15,3410,418,51,10,286,-425,51,-1,459,-597,51,3,767,-47,51,-1,1077,-489,51,13,1105,368,51,11,1159,-409,51,11,1179,18,51,-1,1391,-443,51,16,1434,-490,51,-1,1605,657,51,12,1634,546,51,14,1730,-595,51,4,1889,-410,51,2,1917,166,51,13,2660,-518,51,7,2753,289,51,2,2779,-184,51,0,2788,-110,51,9,2927,280,51,-1,2938,-106,51,11,2978,104,51,6,3085,-445,51,10,3354,-216,51,11,3459,-347,51,3,5,-30,51,-1,36,-78,51,16,194,36,51,1,370,-338,51,1,512,646,51,20,838,-54,51,0,1250,272,51,5,1265,76,51,9,1732,-311,51,16,2120,439,51,15,2263,-411,51,10,2337,-280,51,13,2438,-474,51,-1,2602,245,51,0,2879,569,51,10,3162,-770,51,5,3597,-527,51,11,92,445,51,16,186,-79,51,4,526,113,51,0,574,331,51,1,816,-589,51,10,909,197,51,-1,1025,-466,51,5,1027,676,51,-2,1052,-514,51,17,1059,110,51,14,1061,-567,51,0,1143,-41,51,4,1169,334,51,16,1195,-456,51,13,1213,131,51,0,1234,-470,51,-1,1617,-568,51,-1,1721,-427,51,0,1743,-613,51,11,1830,776,51,4,1852,-136,51,10,1996,497,51,0,2149,-23,51,10,2338,390,51,16,2392,-340,51,1,2595,-243,51,10,2847,-602,51,14,2884,23,51,-1,2914,198,51,10,2983,575,51,-1,3047,350,51,7,3105,-668,51,-1,178,314,52,3,304,-447,52,15,380,361,52,15,944,-168,52,13,1167,375,52,16,1309,-498,52,-2,1330,437,52,10,1371,669,52,15,1457,723,52,10,1534,-664,52,2,1668,-426,52,0,1745,-618,52,0,1809,-424,52,4,1855,-675,52,2,1970,-107,52,11,2067,-363,52,0,2215,-254,52,3,2227,-160,52,4,2287,673,52,6,2290,-415,52,6,2322,18,52,2,2515,86,52,15,3000,370,52,-1,3099,5,52,11,3100,-181,52,16,3117,161,52,5,3479,87,52,1,53,380,52,4,356,558,52,4,442,-37,52,1,497,502,52,-1,877,-521,52,10,978,-124,52,13,1179,-139,52,6,1238,-629,52,1,1373,220,52,10,1588,571,52,3,2087,-15,52,11,2262,-640,52,9,2314,154,52,16,2336,-92,52,-1,2781,-397,52,1,3207,68,52,1,3254,-140,52,7,3431,98,52,5,76,-238,52,1,125,-106,52,5,171,549,52,7,395,728,52,9,412,124,52,2,659,-37,52,1,1174,-172,52,13,1347,-472,52,3,1349,-591,52,4,1790,-172,52,0,1820,-754,52,13,1861,261,52,1,1903,-130,52,4,1943,-512,52,-1,2683,400,52,12,2866,-523,52,5,2912,119,52,8,2915,363,52,-1,2942,447,52,9,3163,-547,52,12,3189,-207,52,12,3578,-189,52,-1,54,-290,52,10,71,444,52,0,257,706,52,0,617,276,52,-1,737,114,52,1,779,160,52,15,830,-763,52,11,849,259,52,-2,865,-323,52,-3,1050,-679,52,14,1112,-162,52,0,1253,-365,52,-2,1264,-517,52,-2,1300,-531,52,-1,1386,614,52,6,1609,462,52,3,1693,20,52,15,1714,-640,52,5,2130,694,52,16,2239,-601,52,12,2832,-521,52,10,2948,54,52,0,2976,387,52,17,3039,235,52,10,3079,750,52,1,3258,723,52,11,3568,-502,52,-2,356,-238,52,6,361,500,52,10,769,-634,52,16,911,-67,52,-1,968,3,52,12,1199,-606,52,18,1298,-704,52,0,1325,-328,52,9,1574,-27,52,0,1740,693,52,10,1992,94,52,6,2267,-163,52,16,2367,626,52,1,2477,-616,52,12,2615,-506,52,11,3036,287,52,2,3139,137,52,11,3198,649,52,0,3397,636,52,1,3498,-135,52,9,3507,-150,52,2,75,298,52,3,88,-36,52,6,642,536,52,1,685,-82,52,17,887,599,52,0,937,192,52,4,974,-569,52,11,1006,176,52,1,1056,242,52,10,1060,-423,52,2,1090,596,52,11,1119,214,52,5,1224,-441,52,-2,1301,-403,52,0,1305,-454,52,2,1754,-325,52,15,1851,-222,52,-1,1964,358,52,-1,2096,-250,52,-1,2456,338,52,16,2768,2,52,5,2819,-404,52,8,2843,329,52,6,2869,325,52,4,3166,-323,52,11,3167,387,52,11,3498,-135,52,8];
+const EN={"0":"Sirio","1":"Canopo","2":"Arturo","3":"Rigil Kentaurus","4":"Vega","5":"Capella","6":"Rigel","7":"Procyon","8":"Achernar","9":"Betelgeuse","10":"Hadar","11":"Altair","12":"Acrux","13":"Aldebarán","14":"Espiga","15":"Antares","16":"Pólux","17":"Fomalhaut","18":"Mimosa","19":"Deneb","20":"Toliman","21":"Régulo","22":"Adhara","23":"Cástor","24":"Gacrux","25":"Shaula","26":"Bellatrix","27":"Elnath","28":"Miaplacidus","29":"Alnilam","30":"Alnair","31":"Alnitak","32":"Regor","33":"Alioth","46":"Polaris","56":"Saiph","60":"Algol","73":"Mintaka"};
+const CO=[["And","Andrómeda",1,0.8,43,[[31.0,42.3,17.4,35.6,9.8,30.9,2.1,29.1],[14.3,23.4,11.8,24.3,9.6,29.3,9.8,30.9,9.2,33.7,354.5,43.3,345.5,42.3],[354.5,43.3,355.1,44.3,354.4,46.5],[17.4,35.6,14.2,38.5,12.5,41.1,17.4,47.2,24.5,48.6],[355.1,44.3,356.5,46.4]]],["Ant","Máquina Neumática",3,156,-36,[[142.3,-36.0,156.8,-31.1,164.2,-37.1]]],["Aps","Ave del Paraíso",3,240,-74,[[222.0,-79.0,245.1,-78.7,250.8,-77.5,248.4,-78.9]]],["Aqr","Acuario",2,337.5,-5,[[311.9,-9.5,313.2,-9.0,322.9,-5.6,331.4,-0.3,335.4,-1.4,337.2,-0.0,338.8,-0.1,343.2,-7.6,349.5,-9.2,347.4,-21.2],[322.9,-5.6,331.6,-13.9],[331.4,-0.3,334.2,-7.8],[337.2,-0.0,336.3,1.4],[350.7,-20.1,349.5,-9.2,355.4,-17.8]]],["Aql","Águila",1,291,8,[[296.6,10.6,297.7,8.9,298.8,6.4,302.8,-0.8,298.1,1.0,291.4,3.1,286.4,13.9,297.7,8.9,291.4,3.1,286.6,-4.9]]],["Ara","Altar",3,258,-56,[[261.3,-56.4,262.8,-60.7,252.4,-59.0,254.7,-56.0,254.9,-53.2,263.0,-49.9,261.3,-55.5]]],["Ari","Aries",1,42,22,[[42.5,27.3,31.8,23.5,28.7,20.8,28.4,19.3]]],["Aur","Auriga",1,82.5,37,[[89.9,44.9,79.2,46.0,76.6,41.2,74.2,33.2,81.6,28.6,89.9,37.2,89.9,44.9,89.9,54.3,79.2,46.0,75.5,43.8,75.6,41.1]]],["Boo","Boyero",1,223.5,35,[[206.8,17.5,208.7,18.4,213.9,19.2,218.0,30.4,218.0,38.3,225.5,40.4,228.9,33.3,221.2,27.1,213.9,19.2,220.3,13.7],[218.0,38.3,214.1,46.1,213.4,51.8,216.3,51.9,214.1,46.1]]],["Cae","Cincel",3,73.5,-42,[[67.7,-45.0,70.1,-41.9,70.5,-37.1,76.1,-35.5]]],["Cam","Jirafa",2,84,72,[[74.3,53.8,75.9,60.4,73.5,66.3,57.6,71.3,57.4,65.5,52.3,59.9],[73.5,66.3,94.7,69.3,105.0,77.0]]],["Cnc","Cáncer",2,128.2,27,[[134.6,11.9,131.2,18.2,130.8,21.5,131.7,28.8],[131.2,18.2,124.1,9.2]]],["CVn","Lebreles",2,192,43,[[194.0,38.3,188.4,41.4]]],["CMa","Perro Mayor",1,97.5,-26,[[95.7,-18.0,101.3,-16.7,105.8,-23.8,107.1,-26.4,105.4,-27.9,104.7,-29.0,95.1,-30.1],[111.0,-29.3,107.1,-26.4],[101.3,-16.7,104.0,-17.1,105.9,-15.6,103.5,-12.0,104.0,-17.1]]],["CMi","Perro Menor",2,109.5,5,[[114.8,5.2,111.8,8.3]]],["Cap","Capricornio",2,315,-22,[[304.4,-12.5,305.3,-14.8,307.2,-17.8,311.5,-25.3,313.0,-26.9,321.7,-22.4,326.8,-16.1,325.0,-16.7,320.6,-16.8,316.5,-17.2,304.4,-12.5]]],["Car","Carina",1,144,-66,[[99.4,-43.2,96.0,-52.7,138.3,-69.7,153.4,-70.0,160.7,-64.4,158.0,-61.7,154.3,-61.3,139.3,-59.3,125.6,-59.5,119.2,-53.0,122.4,-47.3,131.2,-54.7,139.3,-59.3],[160.7,-64.4,166.6,-62.4,167.1,-61.9,168.2,-60.3,167.1,-59.0,163.4,-58.9,158.0,-61.7]]],["Cas","Casiopea",1,354,55.5,[[28.6,63.7,21.5,60.2,14.2,60.7,10.1,56.5,2.3,59.1]]],["Cen","Centauro",1,199.5,-40,[[170.3,-54.5,182.1,-50.7,187.0,-50.2,190.4,-49.0,205.0,-53.5,208.9,-47.3,207.4,-42.5,207.4,-41.7,211.7,-36.4,218.9,-42.2,224.8,-42.1],[207.4,-41.7,200.1,-36.7],[219.9,-60.8,205.0,-53.5,211.0,-60.4],[187.0,-50.2,182.9,-52.4,172.9,-59.4]]],["Cep","Cefeo",2,337.5,71,[[307.4,63.0,311.3,61.8,319.6,62.6,325.9,58.8,333.8,57.0,332.7,58.2,337.3,58.4,342.4,66.2,354.8,77.6,322.2,70.6,319.6,62.6],[322.2,70.6,342.4,66.2]]],["Cet","Ballena",1,28.5,-5,[[40.8,3.2,39.0,5.6,37.0,8.5,41.2,10.1,44.9,8.9,45.6,4.1,40.8,3.2,39.9,0.3,34.8,-3.0,27.9,-10.3,26.0,-15.9,10.9,-18.0,4.9,-8.8,17.1,-10.2,21.0,-8.2,27.9,-10.3]]],["Cha","Camaleón",3,189,-81,[[124.6,-76.9,158.9,-78.6,161.3,-80.5,184.6,-79.3,179.9,-78.2,158.9,-78.6]]],["Cir","Compás",3,217.5,-67,[[229.4,-58.8,220.6,-65.0,230.8,-59.3]]],["Col","Paloma",3,85.5,-39,[[95.5,-33.4,87.7,-35.8,84.9,-34.1,82.8,-35.5],[87.7,-35.8,89.8,-42.8]]],["Com","Pelo de Berenice",3,193.5,24,[[197.5,17.5,198.0,27.9,186.7,28.3]]],["CrA","Corona Austral",3,282,-40,[[284.7,-37.1,286.6,-37.1,287.4,-37.9,287.5,-39.3,287.1,-40.5,285.8,-42.1,282.4,-43.4,278.4,-42.3]]],["CrB","Corona Boreal",2,238.5,32,[[233.2,31.4,232.0,29.1,233.7,26.7,235.7,26.3,237.4,26.1,239.4,26.9,240.4,29.9]]],["Crv","Cuervo",3,186,-19.5,[[182.1,-24.7,182.5,-22.6,184.0,-17.5,187.5,-16.5,188.6,-23.4,182.5,-22.6]]],["Crt","Copa",3,174.8,-15,[[174.2,-9.8,171.2,-10.9,169.8,-14.8,164.9,-18.3,167.9,-22.8,170.8,-18.8,171.2,-17.7,176.2,-18.4,179.0,-17.2],[169.8,-14.8,171.2,-17.7]]],["Cru","Cruz del Sur",2,193.5,-62,[[191.9,-59.7,183.8,-58.7],[186.6,-63.1,187.8,-57.1]]],["Cyg","Cisne",1,307.5,50,[[318.2,30.2,311.6,34.0,305.6,40.3,296.2,45.1,292.4,51.7,289.3,53.4],[310.4,45.3,305.6,40.3,299.1,35.1,292.7,28.0]]],["Del","Delfín",3,309,6,[[308.3,11.3,309.4,14.6,309.9,15.9,311.7,16.1,310.9,15.1,309.4,14.6]]],["Dor","Pez dorado",3,76.5,-64,[[64.0,-51.5,68.5,-55.0,83.4,-62.5,86.2,-65.7,88.5,-63.1,83.4,-62.5,76.4,-57.5,68.5,-55.0]]],["Dra","Dragón",2,268.5,64,[[268.4,56.9,269.2,51.5,262.6,52.3,263.1,55.2,268.4,56.9,288.1,67.7,275.2,71.3,257.2,65.7,246.0,61.5,240.5,58.6,231.2,59.0,211.1,64.4,188.4,69.8,172.9,69.3],[275.2,71.3,275.3,72.7],[288.1,67.7,297.0,70.3]]],["Equ","Caballito",3,320.2,11.5,[[319.0,5.2,318.6,10.0,317.6,10.1]]],["Eri","Erídano",1,52.5,-18,[[77.0,-5.1,71.4,-3.3,69.1,-3.4,63.0,-6.8,59.5,-13.5,56.5,-12.1,55.8,-9.8,53.2,-9.5,44.1,-8.9,41.0,-13.9,41.3,-18.6,45.6,-23.6,49.9,-21.8,53.4,-21.6,56.7,-23.2,68.9,-30.6,66.0,-34.0,64.5,-33.8,57.4,-36.2,54.3,-40.3,50.0,-43.1,44.6,-40.3,40.2,-39.9,36.7,-47.7,34.1,-51.5,29.0,-51.6,24.4,-57.2]]],["For","Horno",3,40.5,-28,[[48.0,-29.0,42.3,-32.4,31.1,-29.3]]],["Gem","Géminis",1,107.2,23.5,[[93.7,22.5,95.7,22.5,101.0,25.1,107.8,30.2,113.6,31.9,116.3,28.0,114.0,26.9,110.0,22.0,106.0,20.6,99.4,16.4,101.3,12.9],[110.0,22.0,109.5,16.5]]],["Gru","Grulla",3,342,-41.5,[[345.2,-52.8,342.1,-51.3,340.7,-46.9,337.4,-43.7,332.1,-47.0,340.7,-46.9],[337.3,-43.5,333.9,-41.3,331.5,-39.5,328.5,-37.4]]],["Her","Hércules",2,253.5,35,[[245.5,19.2,247.6,21.5,250.3,31.6,250.7,38.9,248.5,42.4,244.9,46.3,242.2,44.9,238.2,42.5],[250.3,31.6,255.1,30.9],[250.7,38.9,258.8,36.8],[269.1,37.3,260.9,37.1,258.8,36.8,255.1,30.9,258.8,24.8,266.6,27.7,269.4,29.2,271.9,28.8],[258.7,14.4,247.6,21.5]]],["Hor","Reloj",3,51,-52,[[63.5,-42.3,40.6,-50.8,39.4,-52.5,40.2,-54.5,45.9,-59.7,44.7,-64.1]]],["Hya","Hidra",2,150,-22,[[131.7,6.4,132.1,5.8,130.8,3.4,129.7,3.3,129.4,5.7,131.7,6.4,133.8,5.9,138.6,2.3,145.0,-1.1,141.9,-8.7,147.9,-14.8,152.6,-12.4,156.5,-16.8,162.4,-16.2,173.3,-31.9,178.2,-33.9,199.7,-23.2,211.6,-26.7,222.6,-28.0]]],["Hyi","Hidra Macho",3,34.5,-72,[[6.4,-77.3,56.8,-74.2,39.9,-68.3,35.4,-68.7,28.7,-67.6,29.7,-61.6]]],["Ind","Indio",3,318,-55.5,[[309.4,-47.3,311.0,-51.9,313.7,-58.5,329.5,-55.0,320.0,-53.4,309.4,-47.3]]],["Lac","Lagarto",3,342,47,[[335.9,52.2,337.8,50.3,337.4,47.7,335.3,46.5,337.6,43.1,340.1,44.3,337.4,47.7,336.1,49.5,335.9,52.2],[337.6,43.1,333.5,39.7,334.0,37.7]]],["Leo","Leo",1,159,15,[[152.1,12.0,151.8,16.8,155.0,19.8,168.5,20.5,177.3,14.6,168.6,15.4,152.1,12.0],[155.0,19.8,154.2,23.4,148.2,26.0,146.5,23.8]]],["LMi","León Menor",3,157.5,30,[[151.9,35.2,156.5,33.8,163.3,34.2,157.0,36.7,151.9,35.2,143.6,36.4]]],["Lep","Liebre",3,88.5,-25,[[91.5,-14.9,89.1,-14.2,86.7,-14.8,83.2,-17.8,78.2,-16.2,76.4,-22.4,82.1,-20.8,86.1,-22.4,87.8,-20.9],[78.3,-12.9,78.2,-16.2,79.9,-13.2]]],["Lib","Libra",2,231,-26,[[226.0,-25.3,222.7,-16.0,229.3,-9.4,233.9,-14.8,234.3,-28.1,234.7,-29.8],[222.7,-16.0,233.9,-14.8]]],["Lup","Lobo",3,228.8,-35,[[237.7,-33.6,234.9,-34.4,230.5,-36.3,230.3,-40.6,224.6,-43.1,220.5,-47.4,228.1,-52.1,229.6,-47.9,230.7,-44.7,233.8,-41.2,240.0,-38.4,241.6,-36.8],[230.3,-40.6,233.8,-41.2]]],["Lyn","Lince",3,121.5,49,[[94.9,59.0,104.3,58.4,111.7,49.2,125.7,43.2,135.2,41.8,139.7,36.8,140.3,34.4]]],["Lyr","Lira",2,279,30,[[281.2,37.6,281.1,39.6,279.2,38.8,281.2,37.6,283.6,36.9,284.7,32.7,282.5,33.4,281.2,37.6]]],["Men","Mesa",3,82.5,-80,[[92.6,-74.8,83.0,-76.3,73.8,-74.9,75.7,-71.3]]],["Mic","Microscopio",3,316.5,-37,[[312.5,-33.8,312.1,-44.0,320.2,-40.8,319.5,-32.2,315.3,-32.3,312.5,-33.8]]],["Mon","Unicornio",2,114.8,-6,[[115.3,-9.6,122.1,-3.0,108.0,-0.5,97.2,-7.0,93.7,-6.3],[108.0,-0.5,102.0,2.4,95.9,4.6,98.2,7.3,100.2,9.9]]],["Mus","Mosca",3,195,-73,[[176.4,-66.7,184.4,-68.0,189.3,-69.1,191.6,-68.1,195.6,-71.5,188.1,-72.1,189.3,-69.1]]],["Nor","Escuadra",3,243,-52,[[241.6,-45.2,246.8,-47.6,245.0,-50.2,240.8,-49.2,241.6,-45.2]]],["Oct","Octante",3,300,-80,[[216.7,-83.7,341.5,-81.4,325.4,-77.4,216.7,-83.7]]],["Oph","Ofiuco",2,258,3,[[269.8,-9.8,267.0,2.7,265.9,4.6,263.7,12.6,254.4,9.4,247.7,2.0,243.6,-3.7,244.6,-4.7,249.3,-10.6,257.6,-15.7],[254.4,9.4,249.3,-10.6,247.8,-16.6,246.8,-18.5,246.0,-20.0,246.4,-23.4],[265.9,4.6,257.6,-15.7,260.5,-25.0,261.8,-29.9]]],["Ori","Orión",1,84,13,[[91.9,14.8,88.6,20.3,91.0,20.1,93.0,14.2,90.6,9.6,88.8,7.4,81.3,6.3,73.7,10.2],[74.6,1.7,73.6,2.4,72.8,5.6,72.5,7.0,72.7,8.9,73.7,10.2,74.1,13.5,76.1,15.4,77.4,15.6],[78.6,-8.2,81.1,-2.4,83.0,-0.3,81.3,6.3,83.8,9.9,88.8,7.4,85.2,-1.9,86.9,-9.7],[85.2,-1.9,84.1,-1.2,83.0,-0.3]]],["Pav","Pavo",2,297,-62,[[306.4,-56.7,311.2,-66.2,302.2,-66.2,283.1,-62.2,275.8,-61.5,272.1,-63.7,266.4,-64.7,280.8,-71.4,300.1,-72.9,311.2,-66.2,321.6,-65.4]]],["Peg","Pegaso",1,334.5,16,[[332.5,33.2,340.8,30.2,345.9,28.1,2.1,29.1,3.3,15.2,346.2,15.2,341.7,12.2,340.4,10.8,332.5,6.2,326.0,9.9],[346.2,15.2,345.9,28.1,342.5,24.6,341.6,23.6,331.8,25.3,326.2,25.6]]],["Per","Perseo",1,66,45,[[56.1,32.3,58.5,31.9,59.7,35.8,59.5,40.0,56.3,42.6,55.7,47.8,54.1,48.2,51.1,49.9,46.2,53.5,42.7,55.9,43.6,52.8,47.3,49.6,47.4,44.9,47.0,41.0,47.8,39.6,46.3,38.8,44.7,39.7,44.9,41.0,47.0,41.0],[61.6,50.4,63.7,48.4,62.2,47.7,55.7,47.8],[47.3,49.6,41.0,49.2,25.9,50.7]]],["Phe","Fénix",2,16.5,-43,[[6.6,-42.3,16.5,-46.7,22.1,-43.3,22.8,-49.1,17.1,-55.2,16.5,-46.7,2.4,-45.7,6.6,-42.3]]],["Pic","Paleta del Pintor",3,82.5,-50,[[102.0,-61.9,87.5,-56.2,86.8,-51.1]]],["Psc","Piscis",2,19.5,15,[[18.4,24.6,17.9,30.1,19.9,27.3,18.4,24.6,17.9,21.0,22.9,15.3,26.3,9.2,30.5,2.8,28.4,3.2,25.4,5.5,22.5,6.1,18.4,7.6,15.7,7.9,12.2,7.6,359.8,6.9,355.0,5.6,352.0,6.4,350.1,5.4,349.3,3.3,351.7,1.3,355.5,1.8,356.6,3.5,355.0,5.6],[349.3,3.3,346.0,3.8]]],["PsA","Pez Austral",2,333,-29,[[340.2,-27.0,344.4,-29.6,344.0,-32.5,343.1,-32.9,337.9,-32.3,332.1,-33.0,326.2,-33.0,326.9,-30.9,332.1,-33.0,340.2,-27.0]]],["Pup","Popa",2,111,-46,[[99.4,-43.2,109.3,-37.1,113.8,-28.4,114.7,-26.8,117.3,-24.9,119.2,-22.9,121.9,-24.3,120.9,-40.0,122.4,-47.3],[117.3,-24.9,117.0,-25.9,116.0,-29.0,113.8,-28.4]]],["Pyx","Brújula",3,132,-24,[[120.9,-40.0,130.0,-35.3,130.9,-33.2,132.6,-27.7]]],["Ret","Retículo",3,55.5,-61,[[63.6,-62.5,64.1,-59.3,59.7,-61.4,56.0,-64.8,63.6,-62.5]]],["Sge","Flecha",3,291,18,[[295.0,18.0,296.8,18.5,299.7,19.5],[295.3,17.5,296.8,18.5]]],["Sgr","Sagitario",1,292.5,-34,[[274.4,-36.8,276.0,-34.4,275.2,-29.8,277.0,-25.4,273.4,-21.1],[290.7,-44.5,291.0,-40.6,285.7,-29.9,281.4,-27.0,277.0,-25.4],[298.8,-41.9,299.9,-35.3,299.0,-26.3,294.2,-24.9,291.3,-24.5,288.9,-25.3,283.8,-26.3,281.4,-27.0,275.2,-29.8,271.5,-30.4,276.0,-34.4,285.7,-29.9,286.7,-27.7,283.8,-26.3,286.2,-21.7,287.4,-21.0,289.4,-19.0,290.4,-17.8,290.4,-16.0],[286.2,-21.7,284.4,-21.1,283.5,-22.7,283.8,-26.3]]],["Sco","Escorpión",1,249,-38,[[239.7,-26.1,240.1,-22.6,241.4,-19.8],[240.1,-22.6,245.3,-25.6,247.4,-26.4,249.0,-28.2,252.5,-34.3,253.0,-38.0,253.6,-42.4,258.0,-43.2,264.3,-43.0,266.9,-40.1,265.6,-39.0,263.4,-37.1]]],["Scl","Escultor",3,1.5,-33,[[14.7,-29.4,357.2,-28.1,349.7,-32.5,353.2,-37.8]]],["Sct","Escudo",3,282,-12.5,[[278.8,-8.2,281.8,-4.7,280.6,-9.1,277.3,-14.6,278.8,-8.2]]],["Ser","Serpiente",3,232.5,5,[[236.5,15.4,235.4,19.7,237.2,18.1,239.1,15.7,236.5,15.4,233.7,10.5,236.1,6.4,237.7,4.5,243.6,-3.7],[257.6,-15.7,264.4,-15.4,269.8,-9.8,270.8,-8.2,275.3,-2.9,284.1,4.2]]],["Sex","Sextante",3,157.5,-7,[[152.0,-0.4,148.1,-8.1,157.4,-2.7,157.6,-0.6]]],["Tau","Tauro",1,54,15,[[84.4,21.1,69.0,16.5,67.2,15.9,64.9,15.6,65.7,17.5,67.2,19.2,81.6,28.6],[64.9,15.6,60.2,12.5,51.8,9.7,60.8,6.0],[51.8,9.7,51.2,9.0,54.2,0.4]]],["Tel","Telescopio",3,277.5,-54,[[272.8,-46.0,276.7,-46.0,277.2,-49.1]]],["Tri","Triángulo",3,27,34,[[28.3,29.6,32.4,35.0,34.3,33.8,28.3,29.6]]],["TrA","Triángulo Austral",2,240,-67.5,[[252.2,-69.0,238.8,-63.4,229.7,-68.7,252.2,-69.0]]],["Tuc","Tucán",3,348,-64,[[334.6,-60.3,349.4,-58.2,7.9,-63.0,5.0,-64.9,360.0,-65.6,336.8,-65.0,334.6,-60.3]]],["UMa","Osa Mayor",1,165,48,[[183.9,57.0,165.9,61.8,165.5,56.4,178.5,53.7,183.9,57.0,193.5,56.0,201.0,54.9,206.9,49.3],[178.5,53.7,176.5,47.8,169.6,33.1,169.5,31.5],[176.5,47.8,167.4,44.5,155.6,41.5],[167.4,44.5,154.3,42.9],[165.9,61.8,142.9,63.1,127.6,60.7,147.7,59.0,165.5,56.4],[165.5,56.4,148.0,54.1,143.2,51.7,134.8,48.0],[135.9,47.2,143.2,51.7]]],["UMi","Osa Menor",2,226.5,68,[[236.0,77.8,244.4,75.8,230.2,71.8,222.7,74.2,236.0,77.8,251.5,82.0,263.1,86.6,38.0,89.3]]],["Vel","Vela",2,143.2,-46,[[131.2,-54.7,140.5,-55.0,149.2,-54.6,161.7,-49.4,153.7,-42.1,142.7,-40.5,137.0,-43.4,122.4,-47.3]]],["Vir","Virgo",1,199.5,-4,[[176.5,6.5,177.7,1.8,185.0,-0.7,190.4,-1.4,197.5,-5.5,201.3,-11.2,214.0,-6.0,220.8,-5.7],[195.5,11.0,193.9,3.4,190.4,-1.4],[197.5,-5.5,203.7,-0.6,210.4,1.5,221.6,1.9]]],["Vol","Pez Volador",3,111,-73,[[135.6,-66.4,126.4,-66.1,122.0,-68.6,109.2,-68.0,107.2,-70.5,122.0,-68.6,135.6,-66.4]]],["Vul","Zorro",3,295.5,21,[[289.1,21.4,292.2,24.7,298.4,24.1,300.3,27.8,303.9,27.8]]]];
+
+/* ---------- Motor: alinear y combinar fotos de estrellas ---------- */
+const LIN=new Float32Array(256);for(let i=0;i<256;i++){const c=i/255;LIN[i]=c<=.04045?c/12.92:((c+.055)/1.055)**2.4}
+const tick=()=>new Promise(r=>setTimeout(r));
+const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const med=a=>{a.sort((x,y)=>x-y);return a.length?a[a.length>>1]:0};
+const lienzoAux=document.createElement('canvas'),cxA=lienzoAux.getContext('2d',{willReadFrequently:true});
+
+async function decodificar(f,max){
+  if(f.px)return f;
+  const b=await createImageBitmap(f.file),k=Math.min(1,max/Math.max(b.width,b.height));
+  const w=Math.round(b.width*k),h=Math.round(b.height*k);
+  lienzoAux.width=w;lienzoAux.height=h;cxA.imageSmoothingQuality='high';cxA.drawImage(b,0,0,w,h);b.close();
+  return{w,h,px:cxA.getImageData(0,0,w,h).data};
+}
+function luz(px,n){const L=new Float32Array(n);for(let i=0,j=0;i<n;i++,j+=4)L[i]=(LIN[px[j]]+LIN[px[j+1]]+LIN[px[j+2]])/3;return L}
+function huella(px){let h=2166136261;const p=4*Math.max(1,Math.floor(px.length/4/6000));for(let j=0;j<px.length;j+=p)h=Math.imul(h^(px[j]|px[j+1]<<8|px[j+2]<<16),16777619);return h>>>0}
+/* mediana del fondo por canal, en luz lineal */
+function fondoRGB(px){const r=[],g=[],b=[],p=Math.max(4,4*Math.floor(px.length/4/9000));for(let j=0;j<px.length;j+=p){r.push(LIN[px[j]]);g.push(LIN[px[j+1]]);b.push(LIN[px[j+2]])}return[med(r),med(g),med(b)]}
+function ruido(L,w,h){const d=[],p=Math.max(1,Math.floor(w*h/20000));for(let i=0;i<w*h-3;i+=p)if(i%w<w-3)d.push(Math.abs(L[i]-L[i+3]));return Math.max(1e-6,med(d)*1.4826/Math.SQRT2)}
+
+/* Encuentra estrellas: puntos compactos por encima del fondo local */
+function estrellas(L,w,h,cuantas=150){
+  const n=w*h,S=new Float32Array(n);
+  for(let y=1;y<h-1;y++)for(let x=1,i=y*w+1;x<w-1;x++,i++)
+    S[i]=(4*L[i]+2*(L[i-1]+L[i+1]+L[i-w]+L[i+w])+L[i-w-1]+L[i-w+1]+L[i+w-1]+L[i+w+1])/16;
+  const T=Math.max(24,Math.round(Math.max(w,h)/50)),gw=Math.ceil(w/T),gh=Math.ceil(h/T),B=new Float32Array(gw*gh),D=new Float32Array(gw*gh);
+  for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){
+    const a=[];for(let y=Math.max(1,gy*T);y<Math.min(h-1,gy*T+T);y+=3)for(let x=Math.max(1,gx*T);x<Math.min(w-1,gx*T+T);x+=3)a.push(S[y*w+x]);
+    const m=med(a);B[gy*gw+gx]=m;D[gy*gw+gx]=med(a.map(v=>Math.abs(v-m)))*1.4826;
+  }
+  const dm=Math.max(1e-6,med([...D])),r=Math.max(2,Math.round(Math.max(w,h)/600)),m=3*r+2,out=[];
+  for(let y=m;y<h-m;y++)for(let x=m,i=y*w+m;x<w-m;x++,i++){
+    const v=S[i],c=((y/T)|0)*gw+((x/T)|0),b=B[c],e=v-b;
+    if(e<5.5*Math.max(D[c],.6*dm)||e<.0015)continue;
+    if(v<S[i-1]||v<=S[i+1]||v<S[i-w]||v<=S[i+w]||v<S[i-w-1]||v<S[i-w+1]||v<=S[i+w-1]||v<=S[i+w+1])continue;
+    let an=0;for(let k=0;k<12;k++)an+=S[i+Math.round(3*r*Math.cos(k*.5236))+w*Math.round(3*r*Math.sin(k*.5236))]-b;
+    if(an/12>.3*e)continue;                       /* luces grandes, nubes y bordes no cuentan */
+    let sx=0,sy=0,s=0,mm=0;for(let q=-r;q<=r;q++)for(let p=-r;p<=r;p++){const u=S[i+p+q*w]-b;if(u>0){s+=u;sx+=u*p;sy+=u*q;mm+=u*(p*p+q*q)}}
+    out.push({x:x+sx/s,y:y+sy/s,s,e,i,t:mm/s-(sx*sx+sy*sy)/s/s});
+  }
+  out.sort((a,b)=>b.s-a.s);
+  const fin=[];for(const p of out){if(fin.length>=cuantas)break;if(!fin.some(q=>(q.x-p.x)**2+(q.y-p.y)**2<9*r*r))fin.push(p)}
+  return fin;
+}
+
+/* ---------- Alineación: la cámara solo gira respecto al cielo, así que basta una rotación 3D ---------- */
+const mul=(A,B)=>{const C=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)C.push(A[3*i]*B[j]+A[3*i+1]*B[3+j]+A[3*i+2]*B[6+j]);return C};
+function giro(wx,wy,wz){const t=Math.hypot(wx,wy,wz);if(t<1e-12)return[1,0,0,0,1,0,0,0,1];const x=wx/t,y=wy/t,z=wz/t,c=Math.cos(t),s=Math.sin(t),d=1-c;
+  return[c+x*x*d,x*y*d-z*s,x*z*d+y*s,y*x*d+z*s,c+y*y*d,y*z*d-x*s,z*x*d-y*s,z*y*d+x*s,c+z*z*d]}
+function aplicar(R,g,x,y){const X=(x-g.cx)/g.f,Y=(y-g.cy)/g.f,q=R[6]*X+R[7]*Y+R[8];return[g.f*(R[0]*X+R[1]*Y+R[2])/q+g.cx,g.f*(R[3]*X+R[4]*Y+R[5])/q+g.cy]}
+function resolver(A,b){const n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];
+  if(Math.abs(A[i][i])<1e-14)return null;for(let r=i+1;r<n;r++){const k=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=k*A[i][c];b[r]-=k*b[i]}}
+  for(let i=n-1;i>=0;i--){for(let c=i+1;c<n;c++)b[i]-=A[i][c]*b[c];b[i]/=A[i][i]}return b}
+function ajustar(par,R,g,vueltas=8){
+  let rms=1e9;
+  for(let v=0;v<vueltas;v++){
+    const A=[[0,0,0],[0,0,0],[0,0,0]],b=[0,0,0];let e2=0,sw=0;
+    for(const[p,q]of par){
+      const X0=(p.x-g.cx)/g.f,Y0=(p.y-g.cy)/g.f,z=R[6]*X0+R[7]*Y0+R[8],X=(R[0]*X0+R[1]*Y0+R[2])/z,Y=(R[3]*X0+R[4]*Y0+R[5])/z;
+      const du=q.x-g.cx-g.f*X,dv=q.y-g.cy-g.f*Y,d2=du*du+dv*dv,w=v?1/(1+d2/4):1;
+      const j1=[-g.f*X*Y,g.f*(1+X*X),-g.f*Y],j2=[-g.f*(1+Y*Y),g.f*X*Y,g.f*X];
+      for(let i=0;i<3;i++){b[i]+=w*(j1[i]*du+j2[i]*dv);for(let k=0;k<3;k++)A[i][k]+=w*(j1[i]*j1[k]+j2[i]*j2[k])}
+      e2+=w*d2;sw+=w;
+    }
+    for(let i=0;i<3;i++)A[i][i]+=1e-3;
+    const o=resolver(A,b);if(!o)break;R=mul(giro(...o),R);rms=Math.sqrt(e2/sw);
+  }
+  return{R,rms};
+}
+function parejas(ref,est,R,g,radio){
+  const out=[],r2=radio*radio;
+  for(const p of ref){const[x,y]=aplicar(R,g,p.x,p.y);let m=null,d=r2;for(const q of est){const e=(q.x-x)**2+(q.y-y)**2;if(e<d){d=e;m=q}}if(m)out.push([p,m])}
+  return out;
+}
+const I3=[1,0,0,0,1,0,0,0,1];
+/* Sin pista previa: prueba pares de estrellas con la misma separación */
+function buscarGiro(ref,est,g,u){
+  const a=ref.slice(0,28),b=est.slice(0,28),tol=5*u;let mejor=[],nm=0;
+  for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){
+    const dx=a[j].x-a[i].x,dy=a[j].y-a[i].y,d=Math.hypot(dx,dy);if(d<60*u)continue;
+    for(let p=0;p<b.length;p++)for(let q=0;q<b.length;q++){
+      if(p===q)continue;const ex=b[q].x-b[p].x,ey=b[q].y-b[p].y,e=Math.hypot(ex,ey);if(Math.abs(e-d)>.012*d+1.5*u)continue;
+      const c=(dx*ex+dy*ey)/(d*d),s=(dx*ey-dy*ex)/(d*d);if(c<.5)continue;
+      let n=0;const par=[];
+      for(const k of a){const x=b[p].x+c*(k.x-a[i].x)-s*(k.y-a[i].y),y=b[p].y+s*(k.x-a[i].x)+c*(k.y-a[i].y);for(const m of b)if(Math.abs(m.x-x)<tol&&Math.abs(m.y-y)<tol){n++;par.push([k,m]);break}}
+      if(n>nm){nm=n;mejor=par}
+    }
+    if(nm>.8*Math.min(a.length,b.length)&&nm>7)return mejor;
+  }
+  return mejor;
+}
+function alinear(ref,est,g,u,pista){
+  const base=Math.min(ref.length,est.length,40),bien=(p,r)=>p.length>=Math.max(4,.35*base)&&r<1.6*Math.max(1,u);
+  const afinar=R=>{let par,r={R,rms:9};for(const rad of[6*u,3.5*u,2.5*u]){par=parejas(ref,est,r.R,g,Math.max(1.6,rad));if(par.length<3)return null;r=ajustar(par,r.R,g)}return{...r,n:par.length,par,ok:bien(par,r.rms)}};
+  for(const R of pista){const par=parejas(ref,est,R,g,11*u);if(par.length>=4){const a=afinar(ajustar(par,R,g).R);if(a?.ok)return a}}
+  const par=buscarGiro(ref,est,g,u);if(par.length<4)return null;
+  const a=afinar(ajustar(par,I3,g,14).R);return a?.ok?a:null;
+}
+
+/* ---------- Apilado ---------- */
+async function combinar(fotos,max,avisar,vivo){
+  const N=fotos.length,inf=[];let w=0,h=0;
+  for(let k=0;k<N;k++){
+    avisar(.35*k/N,`Buscando estrellas: foto ${k+1} de ${N}`);await tick();if(!vivo())return null;
+    let d;try{d=await decodificar(fotos[k],max)}catch{inf.push({mal:'no se pudo abrir'});continue}
+    if(!w){w=d.w;h=d.h}
+    if(d.w!==w||d.h!==h){inf.push({mal:'tiene otro tamaño u orientación'});continue}
+    const hu=huella(d.px);if(inf.some(f=>f.hu===hu)){inf.push({mal:'es copia de otra'});continue}
+    const L=luz(d.px,w*h);inf.push({hu,est:estrellas(L,w,h),bg:fondoRGB(d.px),r:ruido(L,w,h)});
+  }
+  const u=Math.max(w,h)/2400,ok=inf.map((f,i)=>i).filter(i=>inf[i].est);
+  if(!ok.length)throw Error('No pude abrir ninguna de las fotos. Usa JPG o PNG.');
+  const tip=med(ok.map(i=>inf[i].est.length));
+  if(ok.length>1)for(const i of ok)if(inf[i].est.length<Math.max(4,.35*tip))inf[i].mal='tiene muy pocas estrellas: nube o foto movida';
+  const ancho=i=>med(inf[i].est.slice(0,30).map(e=>e.t)),tam=med(ok.map(ancho));
+  for(const i of ok)if(!inf[i].mal&&ancho(i)>1.45*tam)inf[i].mal='salió movida';
+  /* Transparencia: cuánta luz llega de las estrellas más fuertes de cada foto */
+  const fl=i=>med(inf[i].est.slice(0,30).map(e=>e.s)),buenas=ok.filter(i=>!inf[i].mal),fm=med(buenas.map(fl));
+  for(const i of buenas)if(fl(i)<.45*fm)inf[i].mal='había nube o bruma';
+  const val=ok.filter(i=>!inf[i].mal);
+  if(!val.length)throw Error('No encontré suficientes estrellas. Prueba con más exposición, buen enfoque y un cielo más oscuro.');
+  const centro=val.slice(Math.floor(val.length/3),Math.ceil(val.length*2/3)+1),ref=centro.reduce((a,b)=>fl(b)>fl(a)?b:a),er=inf[ref].est;
+  const g={f:.6*Math.hypot(w,h),cx:w/2,cy:h/2};inf[ref].al={R:I3,n:er.length,rms:0};
+  const recorrer=()=>{for(const dir of[1,-1]){let pista=I3;for(let k=val.indexOf(ref)+dir;k>=0&&k<val.length;k+=dir){const f=inf[val[k]];f.al=alinear(er,f.est,g,u,[pista,I3]);if(f.al)pista=f.al.R}}};
+  avisar(.36,'Alineando las estrellas');await tick();recorrer();
+  /* La distancia focal se deduce de la foto que más se movió */
+  const mov=f=>{let s=0;for(const[p,q]of f.al.par)s+=Math.hypot(p.x-q.x,p.y-q.y);return s/f.al.par.length};
+  let lejos=null,dm=12*u;for(const i of val)if(i!==ref&&inf[i].al&&inf[i].al.par.length>=8){const m=mov(inf[i]);if(m>dm){dm=m;lejos=inf[i]}}
+  if(lejos){const D=Math.hypot(w,h);let mejor=lejos.al.rms*.93,f0=g.f;for(const k of[.36,.43,.5,.6,.7,.82,.96,1.15,1.4,1.75,2.3,3.2]){const t={...g,f:k*D},r=ajustar(lejos.al.par,I3,t,14).rms;if(r<mejor){mejor=r;f0=t.f}}if(f0!==g.f){g.f=f0;recorrer()}}
+  for(const i of val)if(!inf[i].al)inf[i].mal='no pude hacer coincidir sus estrellas';else if(i!==ref)inf[i].tr=med(inf[i].al.par.map(([p,q])=>q.s/p.s));
+  const claro=Math.max(1,med(val.filter(i=>inf[i].tr).map(i=>inf[i].tr)));
+  for(const i of val)if(inf[i].tr<.55*claro)inf[i].mal='había nube o bruma';
+  const uso=val.filter(i=>!inf[i].mal),n=w*h;
+  const R=new Float32Array(n),G=new Float32Array(n),B=new Float32Array(n),S2=new Float32Array(n),M1=new Uint32Array(n),M2=new Uint32Array(n),C=new Uint8Array(n);
+  let refpx=null,maxmov=0;const b0=inf[ref].bg;
+  for(let k=0;k<uso.length;k++){
+    const F=inf[uso[k]],{px}=await decodificar(fotos[uso[k]],max),H=F.al.R,o0=b0[0]-F.bg[0],o1=b0[1]-F.bg[1],o2=b0[2]-F.bg[2],f=g.f;
+    if(uso[k]===ref)refpx=new Uint8ClampedArray(px);else maxmov=Math.max(maxmov,mov(F));
+    for(let y=0;y<h;y++){
+      if(y%160===0){avisar(.4+.52*(k+y/h)/uso.length,`Combinando: foto ${k+1} de ${uso.length}`);await tick();if(!vivo())return null}
+      const Y=(y-g.cy)/f,a0=H[1]*Y+H[2],a1=H[4]*Y+H[5],a2=H[7]*Y+H[8];
+      for(let x=0,i=y*w;x<w;x++,i++){
+        const X=(x-g.cx)/f,z=1/(H[6]*X+a2),sx=f*(H[0]*X+a0)*z+g.cx,sy=f*(H[3]*X+a1)*z+g.cy;
+        if(sx<0||sy<0||sx>=w-1||sy>=h-1){if(sx<-.01||sy<-.01||sx>w-.99||sy>h-.99)continue}
+        const ix=Math.min(w-2,Math.max(0,sx|0)),iy=Math.min(h-2,Math.max(0,sy|0)),fx=sx-ix,fy=sy-iy,j=4*(iy*w+ix),q=j+4*w;
+        const w3=fx*fy,w2=fy-w3,w1=fx-w3,w0=1-fx-w2;
+        let r=w0*LIN[px[j]]+w1*LIN[px[j+4]]+w2*LIN[px[q]]+w3*LIN[px[q+4]]+o0,v=w0*LIN[px[j+1]]+w1*LIN[px[j+5]]+w2*LIN[px[q+1]]+w3*LIN[px[q+5]]+o1,b=w0*LIN[px[j+2]]+w1*LIN[px[j+6]]+w2*LIN[px[q+2]]+w3*LIN[px[q+6]]+o2;
+        if(r<0)r=0;if(v<0)v=0;if(b<0)b=0;
+        R[i]+=r;G[i]+=v;B[i]+=b;const l=r+v+b;S2[i]+=l*l;C[i]++;
+        const pr=Math.min(1023,Math.sqrt(r)*1023+.5|0),pg=Math.min(1023,Math.sqrt(v)*1023+.5|0),pb=Math.min(1023,Math.sqrt(b)*1023+.5|0),e=pr*pr+pg*pg+pb*pb;
+        let m=M2[i],t=m&1023,s=m>>>10&1023,c=m>>>20;
+        if(e>t*t+s*s+c*c){const p=(pr|pg<<10|pb<<20)>>>0;m=M1[i];t=m&1023;s=m>>>10&1023;c=m>>>20;if(e>t*t+s*s+c*c){M2[i]=m;M1[i]=p}else M2[i]=p}
+      }
+    }
+  }
+  /* Quita lo que solo aparece en una o dos fotos: satélites, aviones, puntos calientes */
+  avisar(.93,'Quitando satélites y aviones');await tick();
+  const K=1/(1023*1023),sg=3*med(uso.map(i=>inf[i].r));let quitados=0;
+  for(let i=0;i<n;i++){
+    let c=C[i];if(!c)continue;
+    if(c>=3){
+      const a=M1[i],b=M2[i],ar=(a&1023)**2*K,ag=(a>>>10&1023)**2*K,ab=(a>>>20)**2*K,br=(b&1023)**2*K,bg=(b>>>10&1023)**2*K,bb=(b>>>20)**2*K,la=ar+ag+ab,lb=br+bg+bb,T=R[i]+G[i]+B[i];
+      const dos=c>=6,m=c-(dos?2:1),mu=(T-la-(dos?lb:0))/m,va=(S2[i]-la*la-(dos?lb*lb:0))/m-mu*mu,s=Math.max(1.35*Math.sqrt(Math.max(0,va)),.7*sg),lim=mu+4.5*s+.15*mu;
+      if(la>lim){R[i]-=ar;G[i]-=ag;B[i]-=ab;c--;quitados++;if(dos&&lb>lim){R[i]-=br;G[i]-=bg;B[i]-=bb;c--}}
+    }
+    R[i]/=c;G[i]/=c;B[i]/=c;
+  }
+  /* Recorta los bordes donde hubo pocas fotos */
+  let x0=0,y0=0,x1=w,y1=h;const min=Math.max(1,.65*uso.length),falta=(ax,ay,bx,by)=>{let f=0,t=0;for(let y=ay;y<by;y+=ay+1===by?1:7)for(let x=ax;x<bx;x+=ax+1===bx?1:7){t++;if(C[y*w+x]<min)f++}return f/t};
+  for(let v=0;v<w+h;v++){const L=[falta(x0,y0,x0+1,y1),falta(x1-1,y0,x1,y1),falta(x0,y0,x1,y0+1),falta(x0,y1-1,x1,y1)],m=Math.max(...L);if(m<=.01||x1-x0<w*.4||y1-y0<h*.4)break;const k=L.indexOf(m);if(k===0)x0++;else if(k===1)x1--;else if(k===2)y0++;else y1--}
+  const W=x1-x0,Hh=y1-y0,corte=A=>{if(W===w&&Hh===h)return A;const o=new Float32Array(W*Hh);for(let y=0;y<Hh;y++)o.set(A.subarray((y+y0)*w+x0,(y+y0)*w+x1),y*W);return o};
+  const antes=new ImageData(W,Hh);for(let y=0;y<Hh;y++)antes.data.set(refpx.subarray(4*((y+y0)*w+x0),4*((y+y0)*w+x1)),4*y*W);
+  const st={w:W,h:Hh,u,R:corte(R),G:corte(G),B:corte(B)};
+  avisar(.97,'Preparando la imagen');await tick();
+  const L1=luz(antes.data,W*Hh);
+  st.fotos=uso.length;st.r1=ruido(L1,W,Hh);
+  if(uso.length<5){avisar(.98,'Separando la foto en capas para limpiar el grano');await tick();await limpiarCapas(st,uso.length===1?1:.7);if(!vivo())return null}
+  return{st,antes,info:{det:inf.map((f,i)=>[i,f.est?.length,f.al?.n,f.al&&+f.al.rms.toFixed(2),f.tr&&+f.tr.toFixed(2),f.est&&+(med(f.est.slice(0,30).map(e=>e.t))).toFixed(2)].join(' ')),f:g.f/Math.hypot(w,h),x0,y0,ref,total:N,usadas:uso.length,fuera:inf.map((f,i)=>f.mal?{i,nombre:fotos[i].nombre,por:f.mal}:null).filter(Boolean),mov:maxmov,quitados:quitados/n,r1:st.r1,e1:estrellas(L1,W,Hh,4000).length}};
+}
+
+/* ---------- Una sola foto: capas por tamaño de detalle (transformada wavelet «à trous») ----------
+   Cada capa guarda detalles de un tamaño. En cada una se mide el grano y se conserva solo lo que sobresale. */
+function suavePaso(A,w,h,s){
+  const T=new Float32Array(w*h),O=new Float32Array(w*h),cl=(v,m)=>v<0?-v:v>=m?2*m-2-v:v;
+  for(let y=0;y<h;y++){const f=y*w;for(let x=0;x<w;x++){const a=f+cl(x-2*s,w),b=f+cl(x-s,w),c=f+cl(x+s,w),d=f+cl(x+2*s,w);T[f+x]=(A[a]+A[d]+4*(A[b]+A[c])+6*A[f+x])/16}}
+  for(let y=0;y<h;y++){const a=w*cl(y-2*s,h),b=w*cl(y-s,h),c=w*cl(y+s,h),d=w*cl(y+2*s,h),f=y*w;for(let x=0;x<w;x++)O[f+x]=(T[a+x]+T[d+x]+4*(T[b+x]+T[c+x])+6*T[f+x])/16}
+  return O;
+}
+/* grano de una capa por zonas, porque cerca del horizonte suele haber más */
+function mapaGrano(D,w,h,fondo){
+  const gw=fondo?14:8,gh=gw,M=new Float32Array(gw*gh);
+  for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){const a=[],x0=gx*w/gw|0,x1=(gx+1)*w/gw|0,y0=gy*h/gh|0,y1=(gy+1)*h/gh|0,p=Math.max(1,Math.sqrt((x1-x0)*(y1-y0)/900)|0);for(let y=y0;y<y1;y+=p)for(let x=x0;x<x1;x+=p)a.push(fondo?D[y*w+x]:Math.abs(D[y*w+x]));M[gy*gw+gx]=fondo?med(a):1.4826*med(a)}
+  const g=med([...M])||1e-7;if(!fondo)for(let i=0;i<M.length;i++)M[i]=Math.max(.5*g,Math.min(3*g,M[i]));
+  return(x,y)=>{const X=Math.max(0,Math.min(gw-1.001,x/w*gw-.5)),Y=Math.max(0,Math.min(gh-1.001,y/h*gh-.5)),a=X|0,b=Y|0,f=X-a,q=Y-b,i=b*gw+a;return(M[i]*(1-f)+M[i+1]*f)*(1-q)+(M[i+gw]*(1-f)+M[i+gw+1]*f)*q};
+}
+/* agranda una máscara para que cada estrella conserve también su contorno */
+function agrandar(M,w,h,pasos){
+  for(const s of pasos){const T=M.slice();for(let y=0;y<h;y++)for(let x=s,i=y*w+s;x<w-s;x++,i++){const a=M[i-s],b=M[i+s];if(a>T[i])T[i]=a;if(b>T[i])T[i]=b}M.set(T);for(let y=s;y<h-s;y++)for(let x=0,i=y*w;x<w;x++,i++){const a=T[i-s*w],b=T[i+s*w];if(a>M[i])M[i]=a;if(b>M[i])M[i]=b}}
+  return M;
+}
+async function limpiarCapas(st,fuerza){
+  const{w,h}=st,n=w*h,J=Math.max(3,Math.min(5,Math.round(Math.log2(Math.max(w,h)/110)))),PAS=[[1,2],[1,2,2],[1,2,4,2],[1,2,4,8,2],[1,2,4,8,16,2]];
+  const L=media(st),canal=[L.slice(),new Float32Array(n),new Float32Array(n)];for(let i=0;i<n;i++){canal[1][i]=st.R[i]-L[i];canal[2][i]=st.B[i]-L[i]}
+  const masc=[];let A2=null;st.luz0=L;
+  for(let c=0;c<3;c++){
+    let A=canal[c];const D=[];for(let j=0;j<J;j++){const B=suavePaso(A,w,h,1<<j),d=new Float32Array(n);for(let i=0;i<n;i++)d[i]=A[i]-B[i];D[j]=d;A=B;if(c===0&&j===1)A2=B;await tick()}
+    if(c===0){
+      /* detalle real: lo que sobresale del grano en las capas del tamaño de una estrella o mayores */
+      const sig=(j,a,b)=>{const g=mapaGrano(D[j],w,h),M=new Float32Array(n),d=D[j];for(let y=0;y<h;y++)for(let x=0,i=y*w;x<w;x++,i++)if(d[i]>0){const s=g(x,y);if(d[i]>a*s)M[i]=ss(a*s,b*s,d[i])}return M};
+      for(let j=0;j<J;j++){
+        /* núcleo: solo el punto que sobresale. Contorno: únicamente en estrellas fuertes, donde el grano ya no se nota */
+        const nu=agrandar(sig(j,j?4.4:4.6,j?6:7.5),w,h,[1]),co=agrandar(sig(j,14,30),w,h,PAS[j]);for(let i=0;i<n;i++)if(co[i]>nu[i])nu[i]=co[i];
+        masc[j]=nu;await tick();
+      }
+      /* un punto aislado de un píxel, sin nada en la capa siguiente, es grano */
+      for(let i=0;i<n;i++)masc[0][i]*=Math.min(1,1.5*masc[1][i]);
+      for(let j=0;j<J;j++)masc[j]=suavePaso(masc[j],w,h,1);
+    }
+    const O=A,F=c?null:mapaGrano(st.luz0,w,h,true);for(let j=J-1;j>=0;j--){const d=D[j],M=masc[j];for(let i=0;i<n;i++)O[i]+=d[i]*(1-fuerza*(1-M[i]))}
+    /* sin aros oscuros: junto a una estrella no puede quedar más negro que el cielo */
+    if(F){for(let y=0;y<h;y++)for(let x=0,i=y*w;x<w;x++,i++){const m=Math.min(F(x,y),A2[i]);if(O[i]<m)O[i]=m}delete st.luz0}
+    canal[c]=O;await tick();
+  }
+  for(let i=0;i<n;i++){const l=canal[0][i],a=canal[1][i],b=canal[2][i];st.R[i]=Math.max(0,l+a);st.B[i]=Math.max(0,l+b);st.G[i]=Math.max(0,l-a-b)}
+}
+
+/* ---------- Revelado ---------- */
+function media(st){const L=new Float32Array(st.w*st.h);for(let i=0;i<L.length;i++)L[i]=(st.R[i]+st.G[i]+st.B[i])/3;return L}
+function polis(x,y){return[1,x,y,x*x,x*y,y*y,x*x*x,x*x*y,x*y*y,y*y*y]}
+/* Superficie suave del resplandor del cielo, por canal, ignorando estrellas y paisaje */
+function resplandor(st){
+  const{w,h}=st,gw=24,gh=Math.max(8,Math.round(24*h/w)),cel=[];
+  for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){
+    const x0=Math.floor(gx*w/gw),x1=Math.floor((gx+1)*w/gw),y0=Math.floor(gy*h/gh),y1=Math.floor((gy+1)*h/gh),p=Math.max(1,Math.floor(Math.sqrt((x1-x0)*(y1-y0)/300))),a=[[],[],[]];
+    for(let y=y0;y<y1;y+=p)for(let x=x0;x<x1;x+=p){const i=y*w+x;a[0].push(st.R[i]);a[1].push(st.G[i]);a[2].push(st.B[i])}
+    cel.push({b:polis(2*(x0+x1)/2/w-1,2*(y0+y1)/2/h-1),v:a.map(med)});
+  }
+  return[0,1,2].map(c=>{
+    let uso=cel,k=null;
+    for(let v=0;v<6;v++){
+      const A=Array.from({length:10},()=>new Array(10).fill(0)),b=new Array(10).fill(0);
+      for(const e of uso)for(let i=0;i<10;i++){b[i]+=e.b[i]*e.v[c];for(let j=0;j<10;j++)A[i][j]+=e.b[i]*e.b[j]}
+      for(let i=1;i<10;i++)A[i][i]+=.02*uso.length*(i>5?1:.05);
+      k=resolver(A,b)||k;const res=cel.map(e=>e.v[c]-e.b.reduce((s,q,i)=>s+q*k[i],0)),s=1.4826*med(res.map(Math.abs))+1e-6,sig=cel.filter((e,i)=>res[i]<2.2*s&&res[i]>-3*s);
+      if(sig.length<40)break;uso=sig;
+    }
+    return k;
+  });
+}
+function gauss(A,w,h,s){
+  if(s<.35)return A;const r=Math.ceil(2.6*s),k=[];let t=0;for(let i=-r;i<=r;i++){k.push(Math.exp(-i*i/2/s/s));t+=k[i+r]}for(let i=0;i<k.length;i++)k[i]/=t;
+  const T=new Float32Array(w*h),O=new Float32Array(w*h);
+  for(let y=0;y<h;y++){const f=y*w;for(let x=0;x<w;x++){let v=0;if(x>=r&&x<w-r)for(let i=-r;i<=r;i++)v+=k[i+r]*A[f+x+i];else for(let i=-r;i<=r;i++)v+=k[i+r]*A[f+Math.min(w-1,Math.max(0,x+i))];T[f+x]=v}}
+  for(let y=0;y<h;y++)for(let i=-r;i<=r;i++){const f=w*Math.min(h-1,Math.max(0,y+i)),o=y*w,q=k[i+r];for(let x=0;x<w;x++)O[o+x]+=q*T[f+x]}
+  return O;
+}
+function reducir(st,k){
+  if(k<2)return st;const w=Math.floor(st.w/k),h=Math.floor(st.h/k),o={w,h,u:st.u/k,fotos:st.fotos,r1:st.r1/k};
+  for(const c of'RGB'){const A=st[c],D=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let s=0;for(let q=0;q<k;q++)for(let p=0,i=(y*k+q)*st.w+x*k;p<k;p++,i++)s+=A[i];D[y*w+x]=s/k/k}o[c]=D}
+  return o;
+}
+function analizar(st){
+  const L=media(st),pol=resplandor(st),e=estrellas(L,st.w,st.h,4000),s=ruido(L,st.w,st.h),picos=e.map(p=>p.e).sort((a,b)=>b-a);
+  return{pol,sig:s,sb:Math.max(s,st.fotos<5?st.r1/(st.fotos===1?2.2:2.6):0),n:e.length,W:Math.min(1,Math.max(.08,picos[2]||.3)),um:picos[Math.min(picos.length-1,22)]||.2,est:e.slice(0,120)};
+}
+async function revelar(st,an,p,vivo){
+  const{w,h,u}=st,n=w*h,W=an.W,fs=p.fondo/100,L=new Float32Array(n),V=[new Float32Array(n),new Float32Array(n),new Float32Array(n)];
+  const piso=an.pol.reduce((s,k)=>s+k[0],0)/3*.75;
+  /* Resta del resplandor */
+  for(let y=0;y<h;y++){const Y=2*y/h-1,q=an.pol.map(k=>[k[0]+k[2]*Y+k[5]*Y*Y+k[9]*Y*Y*Y,k[1]+k[4]*Y+k[8]*Y*Y,k[3]+k[7]*Y,k[6]]);
+    for(let x=0,i=y*w;x<w;x++,i++){const X=2*x/w-1;let s=0;for(let c=0;c<3;c++){const k=q[c],b=fs*(k[0]+X*(k[1]+X*(k[2]+X*k[3])))+(1-fs)*piso,v=((c?c>1?st.B:st.G:st.R)[i]-b)/W;V[c][i]=v;s+=v}L[i]=s/3}}
+  await tick();if(!vivo())return null;
+  const pocas=st.fotos<5?st.r1/W:0,sg=Math.max(ruido(L,w,h),.45*pocas),sF=an.sb/W;
+  /* Color: se toma del halo de cada estrella, porque el centro suele salir quemado en blanco */
+  const m=u>.7?2:1,mw=Math.ceil(w/m),mh=Math.ceil(h/m),K=[0,1,2].map(()=>new Float32Array(mw*mh));
+  for(let y=0;y<h;y++)for(let x=0,i=y*w;x<w;x++,i++){const j=((y/m)|0)*mw+((x/m)|0),q=Math.max(st.R[i],st.G[i],st.B[i])>.72?.02:1;for(let c=0;c<3;c++)K[c][j]+=q*V[c][i]/m/m}
+  const kc=K.map(a=>gauss(a,mw,mh,Math.max(.8,2.4*u/m)));await tick();if(!vivo())return null;
+  const kl=new Float32Array(mw*mh);for(let i=0;i<kl.length;i++)kl[i]=(kc[0][i]+kc[1][i]+kc[2][i])/3;
+  const sk=Math.max(ruido(kl,mw,mh)*1.6,.26*pocas);
+  if(!an.gan){const r=[[],[],[]];for(const e of an.est){const j=((e.y/m)|0)*mw+((e.x/m)|0);if(kl[j]>8*sk)for(let c=0;c<3;c++)r[c].push(kc[c][j]/kl[j])}an.gan=r.map(a=>a.length>5?Math.min(1.5,Math.max(.7,(1/Math.max(.3,med(a)))**.6)):1)}
+  const sat=p.color/50,cf=[0,1,2].map(()=>new Float32Array(mw*mh));
+  for(let i=0;i<kl.length;i++){const l=kl[i],q=ss(2.5*sk,10*sk,l);for(let c=0;c<3;c++)cf[c][i]=q?Math.max(0,1+sat*q*(Math.min(3,Math.max(0,kc[c][i]/l))*an.gan[c]-1)):1}
+  /* Ruido y nitidez */
+  const bl=gauss(L,w,h,Math.max(.7,1.5*u)),nr=p.ruido/100,D=new Float32Array(n);
+  for(let i=0;i<n;i++){const q=nr*(1-ss(2*sg,7*sg,bl[i]));D[i]=L[i]+(bl[i]-L[i])*q}
+  await tick();if(!vivo())return null;
+  if(p.nitidez){const b2=gauss(D,w,h,Math.max(.6,1.7*u)),a=p.nitidez/45;for(let i=0;i<n;i++){const q=ss(4*sg,14*sg,b2[i]);if(q){const v=D[i]+a*q*(D[i]-b2[i]);D[i]=v>.25*b2[i]?v:.25*b2[i]}}}
+  /* Brillo: curva asinh que levanta lo débil sin quemar lo fuerte */
+  const meta=.03+.24*(p.brillo/100)**1.5;let lo=1,hi=4000;for(let v=0;v<40;v++){const k=Math.sqrt(lo*hi);Math.asinh(k*3*sF)/Math.asinh(k)<meta?lo=k:hi=k}
+  const k=Math.sqrt(lo*hi),ka=1/Math.asinh(k);
+  /* Halo de las estrellas principales */
+  let hg=null,q4=4,gw=0,gh=0;
+  if(p.halo){
+    q4=Math.max(1,Math.round(4*u));gw=Math.ceil(w/q4);gh=Math.ceil(h/q4);const E=[0,1,2].map(()=>new Float32Array(gw*gh)),um=.6*an.um/W;
+    for(let y=0;y<h;y++)for(let x=0,i=y*w;x<w;x++,i++){const e=L[i]-um;if(e>0){const j=((y/q4)|0)*gw+((x/q4)|0),t=((y/m)|0)*mw+((x/m)|0);for(let c=0;c<3;c++)E[c][j]+=Math.min(e,1.2)*cf[c][t]}}
+    const s1=7*u/q4,s2=20*u/q4;hg=E.map(a=>{const x=gauss(a,gw,gh,s1),y=gauss(a,gw,gh,s2);for(let i=0;i<x.length;i++)x[i]+=1.6*y[i];return x});
+    let mx=1e-9;for(let i=0;i<gw*gh;i++)mx=Math.max(mx,(hg[0][i]+hg[1][i]+hg[2][i])/3);
+    for(let i=0;i<gw*gh;i++){const l=(hg[0][i]+hg[1][i]+hg[2][i])/3/mx,e=l>1e-6?l**.6/l/mx:0;for(let c=0;c<3;c++)hg[c][i]*=e}
+  }
+  await tick();if(!vivo())return null;
+  const im=new ImageData(w,h),o=im.data,ph=p.halo/100,base=[.040,.043,.056],bi=(A,aw,ah,x,y)=>{x=Math.max(0,Math.min(aw-1.001,x));y=Math.max(0,Math.min(ah-1.001,y));const a=x|0,b=y|0,f=x-a,g=y-b,i=b*aw+a;return(A[i]*(1-f)+A[i+1]*f)*(1-g)+(A[i+aw]*(1-f)+A[i+aw+1]*f)*g};
+  const t=[0,0,0];
+  for(let y=0;y<h;y++)for(let x=0,i=y*w,j=4*i;x<w;x++,i++,j+=4){
+    const f=Math.asinh(k*D[i])*ka,cx=(x+.5)/m-.5,cy=(y+.5)/m-.5,bl=f>.8?.45*ss(.8,1.05,f):0;let M=0;
+    for(let c=0;c<3;c++){let v=f*(m===1?cf[c][i]:bi(cf[c],mw,mh,cx,cy));v+=(f-v)*bl;v=base[c]+(1-base[c])*v;if(hg){const g=Math.min(1,ph*bi(hg[c],gw,gh,(x+.5)/q4-.5,(y+.5)/q4-.5));v=1-(1-Math.min(1.5,v))*(1-g)}t[c]=v;if(v>M)M=v}
+    if(M>1)for(let c=0;c<3;c++)t[c]=t[c]/M*.9+.1;
+    o[j]=t[0]*255+.5;o[j+1]=t[1]*255+.5;o[j+2]=t[2]*255+.5;o[j+3]=255;
+  }
+  return im;
+}
+
+/* ---------- Ejemplo: Orión simulado con las posiciones reales de sus estrellas ---------- */
+function colorBV(b){b=Math.max(-.3,Math.min(1.9,b));const t=(b+.3)/2.2;return b<.4?[.62+.5*(b+.3),.78+.3*(b+.3),1.15]:[1.02+.12*t,.99-.42*(t-.3),1-.95*(t-.3)]}
+function ejemplo(){
+  const w=720,h=960,N=12,f=.86*1200,rad=Math.PI/180,fr=[];let semilla=7;const az=()=>(semilla=(semilla*16807)%2147483647)/2147483647;
+  const nz=new Float32Array(1<<18);for(let i=0;i<nz.length;i++)nz[i]=Math.sqrt(-2*Math.log(az()+1e-9))*Math.cos(6.2832*az());
+  const enc=new Uint8Array(4097);for(let i=0;i<4097;i++){const c=i/4096;enc[i]=255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)+.5}
+  const st=[];for(let i=0;i<ES.length;i+=4)st.push([ES[i]/10,ES[i+1]/10,ES[i+2]/10,ES[i+3]/10]);for(let i=0;i<420;i++)st.push([83+60*(az()-.5),70*(az()-.5),5.2+1.9*Math.sqrt(az()),az()*1.4-.1]);
+  const ca=83.6*rad,cd=.5*rad,F=[Math.cos(cd)*Math.cos(ca),Math.cos(cd)*Math.sin(ca),Math.sin(cd)],Rt=[Math.sin(ca),-Math.cos(ca),0],U=[-Math.sin(cd)*Math.cos(ca),-Math.sin(cd)*Math.sin(ca),Math.cos(cd)];
+  for(let q=0;q<N;q++){
+    const A=[0,1,2].map(()=>new Float32Array(w*h)),tt=(q-5.5)*.16*rad;
+    const pinta=(x,y,amp,s,col)=>{const r=Math.ceil(4*s);for(let v=Math.max(0,Math.round(y)-r);v<=Math.min(h-1,Math.round(y)+r);v++)for(let c=Math.max(0,Math.round(x)-r);c<=Math.min(w-1,Math.round(x)+r);c++){const e=amp*Math.exp(-((c-x)**2+(v-y)**2)/2/s/s);if(e>1e-5)for(let k=0;k<3;k++)A[k][v*w+c]+=e*col[k]}};
+    const donde=(ra,de)=>{const a=ra*rad-tt,d=de*rad,v=[Math.cos(d)*Math.cos(a),Math.cos(d)*Math.sin(a),Math.sin(d)],z=v[0]*F[0]+v[1]*F[1]+v[2]*F[2];if(z<.5)return null;return[w/2+f*(v[0]*Rt[0]+v[1]*Rt[1])/z,h/2-f*(v[0]*U[0]+v[1]*U[1]+v[2]*U[2])/z]};
+    for(const[ra,de,mg,bv]of st){const p=donde(ra,de);if(!p||p[0]<-9||p[1]<-9||p[0]>w+9||p[1]>h+9)continue;const a=1.1*10**(-.4*(mg-2.1)),c=colorBV(bv);pinta(p[0],p[1],Math.min(a,1.6),1.02,c);if(a>.5)pinta(p[0],p[1],.05*a**.6,3.2,c)}
+    let p=donde(83.82,-5.4);pinta(p[0],p[1],.035,6.5,[1.3,.62,.95]);pinta(p[0]+4,p[1]+3,.014,13,[1.3,.6,.85]);
+    if(q===3)for(let t=0;t<1;t+=.0008)pinta(90+470*t,120+330*t,.05,.9,[1,1,1]);
+    if(q===8)for(let t=0;t<1;t+=.001)pinta(690-560*t,560+250*t,(t*22%1<.12?.5:.03),1,[1,.75,.7]);
+    const px=new Uint8ClampedArray(4*w*h);let o=az()*nz.length|0;
+    for(let i=0,j=0;i<w*h;i++,j+=4){if(i%w===0)o=az()*nz.length|0;const y=(i/w|0)/h,x=i%w/w,b=.016+.03*y*y*(1.15-.5*x),k=.010+.012*y*y;
+      px[j]=enc[Math.max(0,Math.min(4096,4096*(A[0][i]+b*1.25+k*nz[o++&262143])))|0];px[j+1]=enc[Math.max(0,Math.min(4096,4096*(A[1][i]+b*.95+k*.85*nz[o++&262143])))|0];px[j+2]=enc[Math.max(0,Math.min(4096,4096*(A[2][i]+b*.72+k*1.15*nz[o++&262143])))|0];px[j+3]=255}
+    fr.push({w,h,px,nombre:`Ejemplo ${q+1}`});
+  }
+  return fr;
+}
+
+/* ---------- Astronomía: Sol, Luna, planetas y altura en el cielo ---------- */
+const G=Math.PI/180,sen=x=>Math.sin(x*G),cs=x=>Math.cos(x*G),dias=t=>t/864e5-10957.5,mod=(x,m)=>((x%m)+m)%m;
+const ecl2eq=(l,b)=>{const e=23.4393,x=cs(b)*cs(l),y=cs(b)*sen(l)*cs(e)-sen(b)*sen(e),z=cs(b)*sen(l)*sen(e)+sen(b)*cs(e);return[mod(Math.atan2(y,x)/G,360),Math.asin(z)/G]};
+const solLon=d=>{const g=357.529+.98560028*d;return mod(280.459+.98564736*d+1.915*sen(g)+.02*sen(2*g),360)};
+const sol=t=>ecl2eq(solLon(dias(t)),0);
+function luna(t){
+  const d=dias(t),L=218.316+13.176396*d,M=134.963+13.064993*d,F=93.272+13.22935*d,D=297.85+12.190749*d,S=357.529+.98560028*d;
+  const l=L+6.289*sen(M)+1.274*sen(2*D-M)+.658*sen(2*D)+.214*sen(2*M)-.186*sen(S)-.114*sen(2*F)+.059*sen(2*D-2*M)+.057*sen(2*D-M-S)+.053*sen(2*D+M)+.046*sen(2*D-S)-.041*sen(S-M)-.035*sen(D)-.031*sen(M+S);
+  const b=5.128*sen(F)+.281*sen(M+F)+.278*sen(M-F)+.173*sen(2*D-F)+.055*sen(2*D-M+F)+.046*sen(2*D-M-F)+.033*sen(2*D+F);
+  const el=mod(l-solLon(d),360);return{eq:ecl2eq(l,b),luz:(1-cs(el))/2,fase:el};
+}
+const PL=[['Venus',.72333566,.00677672,3.39467605,181.9790995,58517.81538729,131.60246718,76.67984255],['Marte',1.52371034,.0933941,1.84969142,-4.55343205,19140.30268499,-23.94362959,49.55953891],['Júpiter',5.202887,.04838624,1.30439695,34.39644051,3034.74612775,14.72847983,100.47390909],['Saturno',9.53667594,.05386179,2.48599187,49.95424423,1222.49362201,92.59887831,113.66242448]];
+function helio([,a,e,I,L,n,w,O],T){const M=mod(L+n*T-w+180,360)-180;let E=M+e/G*sen(M);for(let i=0;i<6;i++)E-=(E-e/G*sen(E)-M)/(1-e*cs(E));const x=a*(cs(E)-e),y=a*Math.sqrt(1-e*e)*sen(E),o=w-O;
+  return[(cs(o)*cs(O)-sen(o)*sen(O)*cs(I))*x+(-sen(o)*cs(O)-cs(o)*sen(O)*cs(I))*y,(cs(o)*sen(O)+sen(o)*cs(O)*cs(I))*x+(-sen(o)*sen(O)+cs(o)*cs(O)*cs(I))*y,sen(o)*sen(I)*x+cs(o)*sen(I)*y]}
+function planetas(t){const T=dias(t)/36525,e=helio(['',1.00000261,.01671123,0,100.46457166,35999.37244981,102.93768193,0],T);return PL.map(p=>{const q=helio(p,T).map((v,i)=>v-e[i]);return{nombre:p[0],eq:ecl2eq(Math.atan2(q[1],q[0])/G,Math.atan2(q[2],Math.hypot(q[0],q[1]))/G)}})}
+const lst=(t,lon)=>mod(280.46061837+360.98564736629*dias(t)+lon,360);
+/* vector este-norte-arriba */
+function enu(ra,de,th,lat){const H=th-ra,a=cs(de)*cs(H),b=cs(de)*sen(H),z=sen(de);return[-b,z*cs(lat)-a*sen(lat),a*cs(lat)+z*sen(lat)]}
+const altaz=v=>[Math.asin(Math.max(-1,Math.min(1,v[2])))/G,mod(Math.atan2(v[0],v[1])/G,360)];
+const altura=(eq,t,l)=>altaz(enu(eq[0],eq[1],lst(t,l.lon),l.lat));
+const alturaLuna=(t,l)=>{const a=altura(luna(t).eq,t,l)[0];return a-Math.asin(cs(a)/60.3)/G};
+const RUMBO=['norte','noreste','este','sureste','sur','suroeste','oeste','noroeste'],rumbo=a=>RUMBO[Math.round(a/45)%8];
+const hora=t=>new Date(t).toLocaleTimeString('es-GT',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s*([ap])\.?\s*m\.?/i,' $1m');
+
+/* ---------- Interfaz ---------- */
+const $=i=>document.getElementById(i),guardado=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('cielo-'+k));localStorage.setItem('cielo-'+k,JSON.stringify(v))}catch{return null}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(/^h?i/i.test(a.at(-1))?' e ':' y ')+a.at(-1);
+const TABS={'t-fotos':'fotos','t-mapa':'cielo','t-noches':'noches'},RUTA={'t-fotos':'combinar','t-mapa':'buscar','t-noches':'planear'};
+function ir(t){for(const k in TABS){const s=k===t;$(k).setAttribute('aria-selected',s);$(k).tabIndex=s?0:-1;$(TABS[k]).hidden=!s}if(t==='t-mapa')actualizar();if(t==='t-noches')verNoches();if(t==='t-fotos')encuadrar()}
+for(const k in TABS)$(k).onclick=()=>{history.replaceState(null,'','#'+RUTA[k]);ir(k);scrollTo(0,0)};
+document.querySelector('nav').onkeydown=e=>{const L=Object.keys(TABS),i=L.indexOf(document.activeElement.id),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&i>=0){const k=L[(i+d+3)%3];$(k).click();$(k).focus()}};
+
+/* --- Combinar --- */
+const CTRL=[['brillo','Brillo','Levanta las estrellas débiles'],['fondo','Resplandor','Quita la luz de la ciudad y de la Luna'],['color','Color','Realza el color de las estrellas'],['nitidez','Nitidez','Afina el borde de las estrellas'],['ruido','Fondo','Suaviza el grano del cielo'],['halo','Destacar','Efecto: agranda las estrellas principales']];
+const EST={Natural:{brillo:42,fondo:100,color:50,nitidez:35,ruido:60,halo:0},Constelación:{brillo:48,fondo:100,color:78,nitidez:40,ruido:75,halo:55},'Muchas estrellas':{brillo:80,fondo:100,color:65,nitidez:60,ruido:55,halo:15}};
+let P={...EST.Constelación},pila=null,mini=null,an=null,turno=0,rev=0,reloj=0,fotos=null,esEj=true,cerca=false,full=false;
+let cual='brillo';
+$('cuales').innerHTML=CTRL.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
+$('estilos').innerHTML=Object.keys(EST).map(k=>`<button data-e="${k}">${k}</button>`).join('');
+function ponerP(){const c=CTRL.find(([k])=>k===cual);$('ajuste').value=P[cual];$('ajv').textContent=P[cual];$('ajd').textContent=c[2];for(const b of $('cuales').children)b.setAttribute('aria-pressed',b.dataset.k===cual);for(const b of $('estilos').children)b.setAttribute('aria-pressed',CTRL.every(([k])=>EST[b.dataset.e][k]===P[k]))}
+$('cuales').onclick=e=>{const k=e.target.dataset.k;if(k){cual=k;ponerP();e.target.scrollIntoView({block:'nearest',inline:'center'})}};
+$('ajuste').oninput=e=>{P[cual]=+e.target.value;ponerP();revelarYa()};
+$('estilos').onclick=e=>{const k=e.target.dataset.e;if(k){P={...EST[k]};ponerP();revelarYa()}};
+ponerP();
+function avisar(f,t){$('prog').hidden=false;$('progt').textContent=t;$('progb').style.width=Math.round(100*f)+'%'}
+function decir(t){$('aviso').hidden=!t;$('aviso').textContent=t||''}
+function encuadrar(){if(!pila)return;const{w,h}=pila.st,m=$('marco'),e=$('escena'),d=Math.min(2,devicePixelRatio||1);
+  if(cerca){m.style.aspectRatio='auto';m.style.width=w/d+'px';m.style.height=h/d+'px'}else{const a=Math.min(e.clientWidth,innerHeight*(innerWidth<600?.6:.78)*w/h);m.style.width=a+'px';m.style.height=a*h/w+'px'}}
+addEventListener('resize',encuadrar);
+function comparar(){const v=+$('comp').value;$('antes').style.clipPath=`inset(0 ${100-v}% 0 0)`;$('eti').hidden=v<8;$('etd').hidden=v>92}$('comp').oninput=comparar;comparar();
+async function revelarYa(){if(!pila)return;const r=++rev;clearTimeout(reloj);full=false;const im=await revelar(mini,an,P,()=>r===rev);if(!im)return;const c=$('despues');c.width=im.width;c.height=im.height;c.getContext('2d').putImageData(im,0,0);reloj=setTimeout(()=>completa(r),650)}
+async function completa(r=rev){if(full)return true;if(mini===pila.st){full=true;return true}const im=await revelar(pila.st,an,P,()=>r===rev);if(!im)return false;const c=$('despues');c.width=im.width;c.height=im.height;c.getContext('2d').putImageData(im,0,0);full=true;return true}
+async function procesar(ff,ej){
+  const t=++turno;rev++;clearTimeout(reloj);decir('');for(const k of['guardar','zoom'])$(k).disabled=true;$('otra').hidden=true;
+  let candado=null;try{candado=await navigator.wakeLock?.request('screen')}catch{}
+  try{
+    const q=await combinar(ff,+$('res').value,avisar,()=>t===turno);if(!q)return;
+    pila=q;an=analizar(q.st);mini=reducir(q.st,Math.max(1,Math.ceil(Math.max(q.st.w,q.st.h)/1100)));esEj=ej;
+    const a=$('antes');a.width=q.st.w;a.height=q.st.h;a.getContext('2d').putImageData(q.antes,0,0);
+    if(cerca)$('zoom').click();encuadrar();await revelarYa();
+    const I=window.__info=q.info,nr=I.r1/an.sig;
+    const v1=nr.toLocaleString('es-GT',{maximumFractionDigits:1}),una=I.usadas===1;
+    $('pie').textContent=ej?`Ejemplo simulado de Orión, no es una foto real. ${I.usadas} fotos, ${v1} veces menos ruido, de ${I.e1} a ${an.n} estrellas.`
+      :una?'Una sola foto: separé sus capas, limpié el grano y realcé el color.'
+      :`${I.usadas} de ${I.total} fotos, ${v1} veces menos ruido, de ${I.e1} a ${an.n} estrellas.`;
+    $('eti').textContent=una?'Original':'Una foto';$('etd').textContent=una?'Limpia':'Combinada';$('consejo').textContent=una?'No puede mostrar estrellas que la foto no captó. Con 12 o más fotos distintas del mismo cielo sí aparecen más.':ej?'Sirve una sola foto, pero con 12 o más distintas del mismo cielo aparecen estrellas más débiles. Repetir la misma no ayuda.':I.usadas<12?`Con 12 o más fotos distintas saldría mejor: ahora van ${I.usadas}.`:'';$('consejo').hidden=!$('consejo').textContent;
+    $('tarch').textContent=ej?'Elegir mis fotos':'Cambiar fotos';$('larch').classList.toggle('pr',ej);$('guardar').classList.toggle('pr',!ej);
+    let m='';if(I.fuera.length)m='No usé '+I.fuera.slice(0,4).map(f=>`${f.nombre} (${f.por})`).join('; ')+(I.fuera.length>4?` y ${I.fuera.length-4} más`:'')+'.';
+    decir(m);
+    for(const k of['guardar','zoom'])$(k).disabled=false;
+  }catch(e){if(t===turno)decir(e.message||'Algo falló al combinar las fotos.')}
+  finally{if(t===turno){$('prog').hidden=true;$('otra').hidden=!fotos}try{candado?.release()}catch{}}
+}
+$('arch').onchange=e=>{const f=[...e.target.files];e.target.value='';if(!f.length)return;f.sort((a,b)=>a.name.localeCompare(b.name,'es',{numeric:true}));fotos=f.map(x=>({file:x,nombre:x.name}));procesar(fotos,false)};
+$('otra').onclick=()=>procesar(fotos,false);
+$('zoom').onclick=()=>{cerca=!cerca;$('zoom').setAttribute('aria-pressed',cerca);$('zoom').setAttribute('aria-label',cerca?'Ver completa':'Ver de cerca');const e=$('escena');e.style.height=cerca?Math.max(300,e.clientHeight)+'px':'';encuadrar();if(cerca)e.scrollTo((e.scrollWidth-e.clientWidth)/2,(e.scrollHeight-e.clientHeight)/2)};
+$('guardar').onclick=async()=>{
+  const b=$('guardar');b.disabled=true;b.textContent='Preparando';
+  try{
+    clearTimeout(reloj);if(!await completa())return;
+    const blob=await new Promise(r=>$('despues').toBlob(r,'image/jpeg',.95)),d=new Date(),n=`cielo-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.jpg`;
+    if(window.claude?.use){const D=await claude.use('downloads');if(!D)decir('Aquí no se puede guardar. Abre esta página en Chrome para hacerlo.');else await D.save({filename:n,data:blob}).then(()=>decir('Imagen guardada.'),e=>{if(e.code!=='declined')decir(e.code==='rate_limited'?'Espera un momento y vuelve a intentar.':'No se pudo guardar aquí. Abre esta página en Chrome para hacerlo.')})}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+  }finally{b.disabled=false;b.textContent='Guardar'}
+};
+
+/* --- Lugar --- */
+const LUG=[['Ciudad de Guatemala',14.635,-90.507],['Antigua Guatemala',14.557,-90.734],['Quetzaltenango',14.845,-91.519],['Huehuetenango',15.319,-91.471],['Cobán',15.471,-90.371],['Panajachel, Atitlán',14.741,-91.159],['Chimaltenango',14.662,-90.819],['Escuintla',14.305,-90.785],['Monterrico',13.894,-90.482],['Mazatenango',14.534,-91.503],['Retalhuleu',14.536,-91.678],['San Marcos',14.964,-91.795],['Santa Cruz del Quiché',15.03,-91.149],['Salamá',15.104,-90.318],['El Progreso (Guastatoya)',14.854,-90.069],['Zacapa',14.972,-89.531],['Chiquimula',14.8,-89.545],['Esquipulas',14.568,-89.351],['Jalapa',14.634,-89.989],['Jutiapa',14.291,-89.896],['Puerto Barrios',15.728,-88.594],['Flores, Petén',16.929,-89.892]].map(([n,lat,lon])=>({n,lat,lon}));
+let lugar=guardado('lugar');if(!lugar||!isFinite(lugar.lat)||!isFinite(lugar.lon))lugar=LUG[0];
+function ponerLugares(){const L=LUG.some(l=>l.n===lugar.n)?LUG:[lugar,...LUG];for(const s of document.querySelectorAll('.lugar')){s.innerHTML=L.map((l,i)=>`<option value="${i}">${esc(l.n)}</option>`).join('');s.value=L.indexOf(L.find(l=>l.n===lugar.n));s.onchange=()=>{lugar=L[s.value];guardado('lugar',lugar);ponerLugares();clima=null;hoyInicial();actualizar();if(!$('noches').hidden)verNoches()}}}
+$('gps').onclick=()=>{const no=()=>{$('fuente').textContent='No pude obtener tu ubicación aquí. Elige el lugar más cercano de la lista.'};if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{lugar={n:'Mi ubicación',lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2)};guardado('lugar',lugar);ponerLugares();clima=null;verNoches()},no,{timeout:9000,maximumAge:6e5})};
+
+/* --- Localizador --- */
+let cv=$('mapa'),cx=cv.getContext('2d');const V={az:90,alt:35,fov:85,M:null,vivo:false,cal:guardado('cal')||1,cAz:0,cAlt:0,fan:guardado('fan')??65,ve:new Set()},PRI=CO.filter(c=>c[2]<3||['Lep','Crv','Del','CrA'].includes(c[0]));
+let t0=Date.now(),sel=guardado('sel');if(!CO.some(c=>c[0]===sel))sel='Ori';const COL=[];for(let i=3;i<ES.length;i+=4){const c=colorBV(ES[i]/10).map(v=>Math.round(Math.min(255,150+105*Math.min(1.1,v))));COL.push(`rgb(${c})`)}
+const tiempo=()=>V.vivo?Date.now():t0+$('cuando').value*6e4,elegida=()=>CO.find(c=>c[0]===sel);
+/* centro de la figura: el promedio de sus líneas */
+for(const c of CO){let x=0,y=0,z=0;for(const s of c[5])for(let i=0;i<s.length;i+=2){x+=cs(s[i+1])*cs(s[i]);y+=cs(s[i+1])*sen(s[i]);z+=sen(s[i+1])}c.eq=x||y||z?[mod(Math.atan2(y,x)/G,360),Math.atan2(z,Math.hypot(x,y))/G]:[c[3],c[4]]}
+const alt0=(c,t)=>altura(c.eq,t,lugar);
+function oscuro(t){return altura(sol(t),t,lugar)[0]<-12}
+function hoyInicial(){t0=Math.floor(Date.now()/6e5)*6e5;let m=0;if(!oscuro(t0)){while(m<1440&&!oscuro(t0+m*6e4))m+=10;m+=120}$('cuando').value=Math.min(1440,m);const v=PRI.map(c=>[c,alt0(c,tiempo())[0]]).sort((a,b)=>b[1]-a[1]);if(alt0(elegida(),tiempo())[0]<15)sel=v[0][0][0];mirar()}
+function mirar(){const[a,z]=alt0(elegida(),tiempo());V.az=z;V.alt=Math.max(12,Math.min(88,a))}
+function base(){if(V.M)return V.M;const f=[cs(V.alt)*sen(V.az),cs(V.alt)*cs(V.az),sen(V.alt)],r=[cs(V.az),-sen(V.az),0],u=[-sen(V.alt)*sen(V.az),-sen(V.alt)*cs(V.az),cs(V.alt)];return[r,u,f]}
+const vid=$('video'),conVideo=()=>V.vivo&&!vid.hidden&&vid.videoWidth>0;
+/* píxeles por radián de la cámara principal (26 mm equivalentes), según cómo se recorta el video */
+function focal(W,H){const s=Math.max(W/vid.videoWidth,H/vid.videoHeight);return .75*Math.max(vid.videoWidth,vid.videoHeight)*s*V.cal}
+let pend=0;function pintarCielo(){if(!pend)pend=requestAnimationFrame(()=>{pend=0;dibujar()})}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function dibujar(){
+  if($('cielo').hidden)return;const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2.5,devicePixelRatio||1);if(!W)return;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+  const t=tiempo(),th=lst(t,lugar.lon),[r,u,f]=base(),cam=conVideo(),fp=cam?focal(W,H):0,esc2=Math.min(W,H)/2/(2*Math.tan(V.fov*G/4));V.gpp=cam?57.3/fp:V.fov/Math.min(W,H);
+  const pr=cam?v=>{const z=dot(v,f);return z<.12?null:[W/2+fp*dot(v,r)/z,H/2-fp*dot(v,u)/z]}:v=>{const z=dot(v,f);if(z<-.6)return null;const k=2*esc2/(1+z);return[W/2+k*dot(v,r),H/2-k*dot(v,u)]};
+  const pe=(ra,de)=>pr(enu(ra,de,th,lugar.lat)),fuera=p=>!p||p[0]<-60||p[1]<-60||p[0]>W+60||p[1]>H+60,ancho=cam?57.3*Math.min(W,H)/fp:V.fov;
+  cx.setTransform(d,0,0,d,0,0);cx.lineCap='round';cx.lineJoin='round';
+  const fa=cam?V.fan/100:1;
+  if(cam){cx.clearRect(0,0,W,H);cx.fillStyle=`rgba(5,5,8,${.45*fa})`;cx.fillRect(0,0,W,H);cx.globalAlpha=fa;cx.strokeStyle='rgba(241,233,230,.55)';cx.lineWidth=1.2;cx.setLineDash([2,7]);cx.beginPath();let on=false;for(let a=0;a<=360;a+=3){const p=pr([sen(a),cs(a),0]);if(!p){on=false;continue}on?cx.lineTo(...p):cx.moveTo(...p);on=true}cx.stroke();cx.setLineDash([])}
+  else{const as=altura(sol(t),t,lugar)[0];cx.fillStyle=as>-6?'#2b3145':as>-14?'#151723':'#07070b';cx.fillRect(0,0,W,H);
+    /* suelo: el horizonte es un círculo en esta proyección */
+    const nx=r[2],ny=u[2],nz=Math.abs(f[2])<1e-3?1e-3:f[2];cx.beginPath();if(nz>0)cx.rect(0,0,W,H);cx.arc(W/2+2*nx/nz*esc2,H/2-2*ny/nz*esc2,2/Math.abs(nz)*esc2,0,7);cx.fillStyle='#221e1f';cx.fill('evenodd')}
+  for(const c of CO){const s=c[0]===sel;if(cam)cx.globalAlpha=s?Math.max(.3,fa):fa;cx.strokeStyle=s?'#ff7d6b':cam?'rgba(225,218,215,.42)':'rgba(190,180,177,.26)';cx.lineWidth=s?(cam?3:2.2):1;cx.beginPath();for(const g of c[5]){let on=false;for(let i=0;i<g.length;i+=2){const p=pe(g[i],g[i+1]);if(!p){on=false;continue}on?cx.lineTo(...p):cx.moveTo(...p);on=true}}cx.stroke()}
+  const lim=cam?4.8:ancho>100?4.4:5.3,q=Math.min(1.7,Math.sqrt(85/ancho));
+  for(let i=0,j=0;i<ES.length;i+=4,j++){const m=ES[i+2]/10;if(m>lim)break;const v=enu(ES[i]/10,ES[i+1]/10,th,lugar.lat),p=pr(v);if(fuera(p))continue;if(cam){if(v[2]<0)continue;const z=Math.max(3.500,(19-3.300*m)*Math.min(1.4,q)),n=V.ve.has(j);cx.globalAlpha=fa*Math.min(1,1.15-.13*m);cx.drawImage(halo(ES[i+3]/10),p[0]-z,p[1]-z,2*z,2*z);if(n){cx.globalAlpha=Math.max(.75,fa);cx.strokeStyle='#8df0c0';cx.lineWidth=1.8;cx.beginPath();cx.arc(p[0],p[1],13,0,7);cx.stroke()}continue}
+    cx.globalAlpha=v[2]<0?.25:1;cx.fillStyle=COL[j];cx.beginPath();cx.arc(p[0],p[1],Math.max(.6,(4.6-.82*m)*.95*q),0,7);cx.fill()}
+  cx.globalAlpha=cam?fa:1;const cajas=[],tx=(s,p,c,z=13,w=500,ya)=>{if(fuera(p))return;cx.font=`${w} ${z}px Karla,sans-serif`;const a=cx.measureText(s).width/2+3,k=[p[0]-a,p[1]-z,p[0]+a,p[1]+4];if(!ya&&cajas.some(q=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]))return;cajas.push(k);cx.textAlign='center';cx.lineWidth=3;cx.strokeStyle='rgba(7,7,11,.85)';cx.strokeText(s,p[0],p[1]);cx.fillStyle=c;cx.fillText(s,p[0],p[1])};
+  for(const p of planetas(t)){const q=pe(...p.eq);if(!fuera(q)){cx.fillStyle='#fff3cf';cx.beginPath();cx.arc(q[0],q[1],5,0,7);cx.fill();tx(p.nombre,[q[0],q[1]-10],'#fff3cf',13,700)}}
+  const L=luna(t),lp=pe(...L.eq);if(!fuera(lp)){cx.fillStyle='#fffaec';cx.globalAlpha=(.35+.65*L.luz)*(cam?fa:1);cx.beginPath();cx.arc(lp[0],lp[1],9,0,7);if(cam){cx.strokeStyle='#fffaec';cx.lineWidth=1.5;cx.stroke()}else cx.fill();cx.globalAlpha=cam?fa:1;tx('Luna',[lp[0],lp[1]-14],'#fffaec',13,700)}
+  const S=elegida(),sp=pe(...S.eq),sv=enu(...S.eq,th,lugar.lat);if(sp&&!V.vivo){let y=1e9;for(const g of S[5])for(let i=0;i<g.length;i+=2){const p=pe(g[i],g[i+1]);if(p)y=Math.min(y,p[1])}tx(S[1],[sp[0],Math.max(24,Math.min(y,sp[1]+4)-16)],'#ff9586',19,700,true)}
+  ['N','NE','E','SE','S','SO','O','NO'].forEach((n,i)=>{const p=pr([sen(i*45),cs(i*45),0]);if(p)tx(n,[p[0],p[1]+18],'#f1e9e6',n.length>1?13:18,700)});
+  for(const i in EN)if(ancho<100||ES[i*4+2]<13){const p=pe(ES[i*4]/10,ES[i*4+1]/10);if(p)tx(EN[i],[p[0],p[1]-9],'#ddd3d0')}
+  for(const c of PRI)if(c[0]!==sel&&(c[2]===1||ancho<75)){const p=pe(...c.eq);if(p)tx(c[1],[p[0],p[1]+4],cam?'#d8cdc9':'rgba(190,180,177,.8)')}
+  cx.globalAlpha=1;
+  if(!sp||sp[0]<20||sp[1]<20||sp[0]>W-20||sp[1]>H-20){const a=Math.atan2(-dot(sv,u),dot(sv,r)),R=Math.min(W,H)/2-34,x=W/2+R*Math.cos(a),y=H/2+R*Math.sin(a);cx.save();cx.translate(x,y);cx.rotate(a);cx.fillStyle='#ff7d6b';cx.beginPath();cx.moveTo(20,0);cx.lineTo(-11,-14);cx.lineTo(-11,14);cx.fill();cx.restore();if(!V.vivo)tx(S[1],[x-34*Math.cos(a),y-30*Math.sin(a)+5],'#ff9586',15,700)}
+  if(V.vivo&&V.M){cx.strokeStyle='#f1e9e6';cx.lineWidth=1.5;cx.beginPath();cx.arc(W/2,H/2,18,0,7);cx.stroke();guiar(sv,f,r)}
+}
+/* Estrella fantasma: un brillo suave con su color real */
+const HAL={};function halo(bv){const k=Math.round(bv*5);if(HAL[k])return HAL[k];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=colorBV(bv).map(v=>Math.round(Math.min(255,120+135*Math.min(1,v)))),d=g.createRadialGradient(32,32,0,32,32,32);d.addColorStop(0,'#fff');d.addColorStop(.1,'#fff');d.addColorStop(.2,`rgba(${q},.85)`);d.addColorStop(.45,`rgba(${q},.22)`);d.addColorStop(1,`rgba(${q},0)`);g.fillStyle=d;g.fillRect(0,0,64,64);return HAL[k]=c}
+const poner=(i,s)=>{if($(i).textContent!==s)$(i).textContent=s};
+let halla=false;
+function guiar(v,f,r){
+  const S=elegida(),[at,zt]=altaz(v),[af,zf]=altaz(f),sep=Math.acos(Math.min(1,dot(v,f)))/G;
+  if(at<0){poner('vguia',`${S[1]} está bajo el horizonte ahora`);poner('vnota',mejorHora(S,Date.now()));$('vb').classList.remove('ya');return}
+  let h=af>65||at>75?Math.atan2(dot(v,r),dot(v,f))/G:mod(zt-zf+180,360)-180;const a=at-af,p=[];
+  if(sep<(halla?11:7)){if(!halla){halla=true;try{navigator.vibrate?.(70)}catch{}}poner('vguia',`Ahí está ${S[1]}`)}
+  else{halla=false;if(Math.abs(h)>6)p.push(`gira a la ${h>0?'derecha':'izquierda'} ${Math.round(Math.abs(h)/5)*5}°`);if(Math.abs(a)>5||!p.length)p.push(`${a>0?'sube':'baja'} ${Math.max(5,Math.round(Math.abs(a)/5)*5)}°`);const s=p.join(' y ');poner('vguia',s[0].toUpperCase()+s.slice(1))}
+  $('vb').classList.toggle('ya',halla);poner('vnota',V.nota||(V.ve.size?`La cámara confirma ${V.ve.size} de ${V.deb} estrellas del fantasma.`:'Si el fantasma no coincide con el cielo, arrastra la pantalla.'));
+}
+function mejorHora(c,t){let m=[-9,0];const ini=new Date(t);if(ini.getHours()<12)ini.setDate(ini.getDate()-1);ini.setHours(18,0,0,0);for(let i=0;i<=72;i++){const q=+ini+i*6e5,h=oscuro(q)?alt0(c,q)[0]:-9;if(h>m[0])m=[h,q]}return m[0]<12?'Esta noche no sube lo suficiente para una buena foto.':`Mejor hora: ${hora(m[1])}, a ${Math.round(m[0])}° de altura.`}
+function opciones(t){const v=CO.map(c=>[c,alt0(c,t)[0]]),op=x=>x.map(([c])=>`<option value="${c[0]}">${c[1]}</option>`).join(''),abc=(a,b)=>a[0][1].localeCompare(b[0][1],'es');return`<optgroup label="Visibles">${op(v.filter(x=>x[1]>12).sort(abc))}</optgroup><optgroup label="Muy bajas u ocultas">${op(v.filter(x=>x[1]<=12).sort(abc))}</optgroup>`}
+function textosCielo(){
+  const t=tiempo(),d=new Date(t),hoy=new Date().toDateString()===d.toDateString();$('cuandot').textContent=(hoy?'Hoy':'Mañana')+', '+hora(t)+(oscuro(t)?'':', con luz de día');
+  const c=elegida(),[a,z]=alt0(c,t),pu=Math.max(1,Math.round(a/10));$('todas').innerHTML=opciones(t);$('todas').value=sel;
+  $('cd').textContent=a<3?'A esa hora está bajo el horizonte.':a>75?`Casi directo hacia arriba, a ${Math.round(a)}° de altura.`:`Mira al ${rumbo(z)}, a ${Math.round(a)}° de altura. Son ${pu===1?'un puño':pu+' puños'} con el brazo estirado.`;
+  $('cm').textContent=mejorHora(c,t);
+  const v=PRI.map(c=>[c,alt0(c,t)[0]]).filter(x=>x[1]>12).sort((a,b)=>b[1]-a[1]);$('lista').innerHTML=v.map(([c])=>`<button data-c="${c[0]}" aria-pressed="${c[0]===sel}">${c[1]}</button>`).join('');
+  const s=$('lista').querySelector('[aria-pressed=true]');if(s)$('lista').scrollLeft=s.offsetLeft-90;
+}
+const actualizar=()=>{textosCielo();pintarCielo()},elegir=k=>{sel=k;guardado('sel',k);halla=false;if(!V.M)mirar();if(V.vivo)pintarCielo();else actualizar()};
+$('todas').onchange=e=>elegir(e.target.value);$('lista').onclick=e=>{const k=e.target.dataset.c;if(k)elegir(k)};
+$('cuando').oninput=()=>{mirar();actualizar()};$('ahora').onclick=()=>{t0=Date.now();$('cuando').value=0;mirar();actualizar()};
+const fov=k=>{if(conVideo()){V.cal=Math.max(.6,Math.min(2,V.cal/k));guardado('cal',V.cal)}else V.fov=Math.max(25,Math.min(190,V.fov*k));pintarCielo()};$('cerca').onclick=()=>fov(.72);$('lejos').onclick=()=>fov(1.4);
+for(const el of[$('mapa'),$('mapav')]){
+  const dedos=new Map();el.onpointerdown=e=>{dedos.set(e.pointerId,[e.clientX,e.clientY]);try{el.setPointerCapture(e.pointerId)}catch{}};el.onpointerup=el.onpointercancel=e=>dedos.delete(e.pointerId);
+  el.onpointermove=e=>{const p=dedos.get(e.pointerId);if(!p)return;const otro=[...dedos].find(([i])=>i!==e.pointerId)?.[1],dx=e.clientX-p[0],dy=e.clientY-p[1];
+    if(otro){const a=Math.hypot(p[0]-otro[0],p[1]-otro[1]),b=Math.hypot(e.clientX-otro[0],e.clientY-otro[1]);if(a&&b)fov(a/b)}
+    else if(V.vivo){if(V.M){correr(dx,dy);V.mano=performance.now();$('vcorr').hidden=false}}
+    else{V.az=mod(V.az-dx*V.gpp/Math.max(.25,cs(V.alt)),360);V.alt=Math.max(-20,Math.min(89.5,V.alt+dy*V.gpp));pintarCielo()}
+    dedos.set(e.pointerId,[e.clientX,e.clientY])};
+  el.addEventListener('wheel',e=>{e.preventDefault();fov(Math.exp(e.deltaY*.0012))},{passive:false});
+}
+$('mapa').onkeydown=e=>{const k={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];if(k){e.preventDefault();V.az=mod(V.az+k[0],360);V.alt=Math.max(-20,Math.min(89.5,V.alt+k[1]));pintarCielo()}if(e.key==='+')fov(.8);if(e.key==='-')fov(1.25)};
+new ResizeObserver(pintarCielo).observe($('mapa'));
+
+function correr(dx,dy){V.cAz-=dx*V.gpp/Math.max(.3,cs(altaz(V.M[2])[0]));V.cAlt+=dy*V.gpp}
+/* --- Comparación: busca en el video las estrellas que el fantasma dice que deben estar --- */
+const cvc=document.createElement('canvas'),cxc=cvc.getContext('2d',{willReadFrequently:true});let fAnt=null,previo=null,fallas=0;
+function comparar2(){
+  if(!conVideo()||!V.M||document.hidden)return;const f=V.M[2],quieto=fAnt&&dot(f,fAnt)>cs(1.2);fAnt=f;if(!quieto||performance.now()-(V.mano||0)<1500)return;
+  const t=Date.now();if(altura(sol(t),t,lugar)[0]>-8){V.ve.clear();return}
+  const W=cv.clientWidth,H=cv.clientHeight,k=Math.min(960/Math.max(W,H),1/Math.max(W/vid.videoWidth,H/vid.videoHeight)),w=Math.round(W*k),h=Math.round(H*k),s=Math.max(W/vid.videoWidth,H/vid.videoHeight)*k;cvc.width=w;cvc.height=h;
+  try{cxc.drawImage(vid,(w-vid.videoWidth*s)/2,(h-vid.videoHeight*s)/2,vid.videoWidth*s,vid.videoHeight*s)}catch{return}
+  const est=estrellas(luz(cxc.getImageData(0,0,w,h).data,w*h),w,h,22),[r,u]=V.M,fp=focal(W,H),th=lst(t,lugar.lon),deb=[];
+  for(let i=0,j=0;i<ES.length&&ES[i+2]<=36&&deb.length<26;i+=4,j++){const v=enu(ES[i]/10,ES[i+1]/10,th,lugar.lat),z=dot(v,f);if(z<.3||v[2]<.03)continue;const x=(W/2+fp*dot(v,r)/z)*k,y=(H/2-fp*dot(v,u)/z)*k;if(x>0&&y>0&&x<w&&y<h)deb.push([x,y,j])}
+  V.deb=deb.length;const gr=fp*G*k,tol=.75*gr,R=(V.ve.size?4:14)*gr;let mejor=[];
+  for(const e of deb)for(const d of est){const dx=d.x-e[0],dy=d.y-e[1];if(dx*dx+dy*dy>R*R)continue;const m=[],us=new Set();for(const q of deb){let b=null,bd=tol*tol;for(const p of est){if(us.has(p))continue;const a=(p.x-q[0]-dx)**2+(p.y-q[1]-dy)**2;if(a<bd){bd=a;b=p}}if(b){us.add(b);m.push([b.x-q[0],b.y-q[1],q[2]])}}if(m.length>mejor.length)mejor=m}
+  /* Cinco o más, y dos veces seguidas en el mismo lugar: así no se confunde con puntos de ruido */
+  const n=mejor.length,mx=med(mejor.map(m=>m[0])),my=med(mejor.map(m=>m[1])),vale=n>=5&&n>=.33*Math.min(est.length,deb.length),az=vale?[V.cAz-mx/k*V.gpp,V.cAlt+my/k*V.gpp]:null,igual=vale&&previo&&Math.abs(az[0]-previo[0])<2.5&&Math.abs(az[1]-previo[1])<2.5;previo=az;
+  if(igual){fallas=0;V.ve=new Set(mejor.map(m=>m[2]));correr(.7*mx/k,.7*my/k);previo=[V.cAz,V.cAlt]}else if(!vale&&++fallas>3)V.ve.clear();
+  pintarCielo();
+}
+setInterval(comparar2,650);
+
+/* --- Búsqueda en vivo: el giroscopio da el movimiento y la brújula corrige el norte poco a poco --- */
+let Rg=null,tg=0,psi=null,nb=0,sinNorte=false,flujo=null,quiereCam=true,sesion=0,candadoV=null;
+function matriz(e){const a=e.alpha,b=e.beta,g=e.gamma;return[cs(a)*cs(g)-sen(a)*sen(b)*sen(g),-cs(b)*sen(a),cs(a)*sen(g)+cs(g)*sen(a)*sen(b),cs(g)*sen(a)+cs(a)*sen(b)*sen(g),cs(a)*cs(b),sen(a)*sen(g)-cs(a)*cs(g)*sen(b),-cs(b)*sen(g),sen(b),cs(b)*cs(g)]}
+function componer(R,giroZ,k){
+  const c=Math.cos(giroZ-V.cAz*G),s=Math.sin(giroZ-V.cAz*G),z=v=>[c*v[0]-s*v[1],s*v[0]+c*v[1],v[2]],n=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+  const x=z([R[0],R[3],R[6]]),y=z([R[1],R[4],R[7]]),o=screen.orientation?.angle||0;let r=x.map((v,i)=>v*cs(o)-y[i]*sen(o)),u=x.map((v,i)=>v*sen(o)+y[i]*cs(o));
+  if(V.cAlt){const f=[u[1]*r[2]-u[2]*r[1],u[2]*r[0]-u[0]*r[2],u[0]*r[1]-u[1]*r[0]];u=u.map((v,i)=>v*cs(V.cAlt)-f[i]*sen(V.cAlt))}
+  if(V.M){r=r.map((v,i)=>V.M[0][i]*(1-k)+v*k);u=u.map((v,i)=>V.M[1][i]*(1-k)+v*k)}
+  r=n(r);const p=dot(r,u);u=n(u.map((v,i)=>v-p*r[i]));V.M=[r,u,[u[1]*r[2]-u[2]*r[1],u[2]*r[0]-u[0]*r[2],u[0]*r[1]-u[1]*r[0]]];pintarCielo();
+}
+function sensor(e){
+  if(e.alpha==null||e.beta==null)return;const R=matriz(e),abs=e.absolute||e.type==='deviceorientationabsolute',ya=performance.now();
+  if(!abs){Rg=R;tg=ya;if(psi==null){if(ya-V.ini<1500)return;psi=0;sinNorte=true;V.nota='No encuentro el norte. Arrastra hasta que el mapa coincida con el cielo.'}return componer(R,psi,.55)}
+  if(!Rg||ya-tg>400)return componer(R,0,.16);          /* solo hay brújula */
+  const M=(i,j)=>R[3*i]*Rg[3*j]+R[3*i+1]*Rg[3*j+1]+R[3*i+2]*Rg[3*j+2],p=Math.atan2(M(1,0)-M(0,1),M(0,0)+M(1,1));
+  if(psi==null||sinNorte){psi=p;sinNorte=false;V.nota=''}else psi+=Math.atan2(Math.sin(p-psi),Math.cos(p-psi))*(++nb<60?.12:.015);
+}
+async function camara(si){
+  const s=sesion;flujo?.getTracks().forEach(t=>t.stop());flujo=null;vid.srcObject=null;vid.hidden=true;$('vcam').setAttribute('aria-pressed',si);
+  V.ve.clear();$('vf').hidden=!si;if(!si)return pintarCielo();
+  try{const f=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:oscuro(Date.now())?12:30}}});if(s!==sesion||!V.vivo){f.getTracks().forEach(t=>t.stop());return}flujo=f;vid.srcObject=f;vid.hidden=false;vid.onloadedmetadata=vid.onresize=pintarCielo;await vid.play().catch(()=>{});
+    try{const p=f.getVideoTracks()[0],q=p.getCapabilities?.()||{},a={};if(q.focusMode?.includes('manual')&&q.focusDistance)Object.assign(a,{focusMode:'manual',focusDistance:q.focusDistance.max});if(oscuro(Date.now())&&q.exposureCompensation)a.exposureCompensation=q.exposureCompensation.max;if(Object.keys(a).length)await p.applyConstraints({advanced:[a]})}catch{}
+    return true}
+  catch{if(s===sesion){$('vcam').setAttribute('aria-pressed',false);$('vf').hidden=true;V.nota='La cámara no está disponible aquí. Sigo solo con el giroscopio.'}return false}
+}
+function decirB(t){$('avisob').hidden=!t;$('avisob').textContent=t||''}
+function cerrarVivo(msg){
+  if(!V.vivo)return;sesion++;for(const n of['deviceorientationabsolute','deviceorientation'])removeEventListener(n,sensor);flujo?.getTracks().forEach(t=>t.stop());flujo=null;vid.srcObject=null;vid.hidden=true;try{candadoV?.release()}catch{}candadoV=null;
+  V.vivo=false;V.M=null;V.nota='';$('vivo').hidden=true;$('todo').inert=false;cv=$('mapa');cx=cv.getContext('2d');decirB(msg);mirar();actualizar();$('brujula').focus();
+}
+$('brujula').onclick=async()=>{
+  decirB('');
+  if(window.claude?.use){try{const p=await claude.use('permissions');if(p){guardado('pide',Date.now());await p.request(['camera','motion'])}}catch{}}
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch{}
+  const s=++sesion;Object.assign(V,{vivo:true,M:null,nota:'',ini:performance.now(),cAz:0,cAlt:0,mano:0});V.ve.clear();previo=fAnt=null;Rg=null;psi=null;nb=0;sinNorte=false;halla=false;$('vcorr').hidden=true;
+  cv=$('mapav');cx=cv.getContext('2d');$('vcon').innerHTML=opciones(Date.now());$('vcon').value=sel;$('vivo').hidden=false;$('todo').inert=true;$('vb').classList.remove('ya');poner('vguia','Levanta el teléfono hacia el cielo');poner('vnota','');$('vcerrar').focus();try{history.pushState(null,'')}catch{}
+  for(const n of['deviceorientationabsolute','deviceorientation'])addEventListener(n,sensor);
+  try{candadoV=await navigator.wakeLock?.request('screen')}catch{}
+  if(quiereCam)camara(true);
+  setTimeout(()=>{if(s===sesion&&V.vivo&&!V.M)cerrarVivo(window.claude?.use?'Aquí no hay acceso al giroscopio. La app de Claude no lo permite: abre esta página en Chrome desde tu teléfono.':'Este dispositivo o navegador no da acceso al giroscopio. Ábrela en Chrome desde tu teléfono.')},3200);
+};
+$('vcerrar').onclick=()=>cerrarVivo();addEventListener('popstate',()=>cerrarVivo());addEventListener('keydown',e=>{if(e.key==='Escape')cerrarVivo()});
+$('vcam').onclick=()=>{quiereCam=vid.hidden;V.nota='';camara(quiereCam)};$('vcon').onchange=e=>elegir(e.target.value);
+$('fan').value=V.fan;$('fan').oninput=e=>{V.fan=+e.target.value;guardado('fan',V.fan);pintarCielo()};
+$('vcorr').onclick=()=>{V.cAz=V.cAlt=0;$('vcorr').hidden=true};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cerrarVivo()});
+
+/* --- Noches --- */
+let clima=null,cargando=null;
+async function traerClima(fuerza){
+  const k=`clima-${lugar.lat},${lugar.lon}`,g=guardado(k),usable=g&&Date.now()-g.t<864e5;if(usable&&!fuerza&&Date.now()-g.t<108e5)return g;
+  try{
+    const c=new AbortController(),x=setTimeout(()=>c.abort(),9000),r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lugar.lat}&longitude=${lugar.lon}&hourly=cloud_cover,relative_humidity_2m,wind_speed_10m,precipitation_probability&forecast_days=10&timeformat=unixtime`,{signal:c.signal});clearTimeout(x);
+    if(!r.ok)throw 0;const j=await r.json(),H=j.hourly,o={t:Date.now(),h:{}};H.time.forEach((s,i)=>{if(H.cloud_cover[i]!=null)o.h[s]=[H.cloud_cover[i],H.relative_humidity_2m?.[i]??0,H.wind_speed_10m?.[i]??0,H.precipitation_probability?.[i]??0]});if(!Object.keys(o.h).length)throw 0;guardado(k,o);return o;
+  }catch{return usable?g:null}
+}
+function calcNoches(cl){
+  const out=[],b=new Date();if(b.getHours()<6)b.setDate(b.getDate()-1);b.setHours(18,0,0,0);
+  for(let d=0;d<9;d++){
+    const ini=new Date(b);ini.setDate(ini.getDate()+d);const hs=[];
+    for(let i=0;i<12;i++){const t=+ini+i*36e5,m=t+18e5,L=luna(m),al=alturaLuna(m,lugar),D=cl?.h[Math.round(t/1000)],D2=cl?.h[Math.round(t/1000)+3600],n=D?(D[0]+(D2||D)[0])/200:null,osc=altura(sol(m),m,lugar)[0]<-13?1:0,mo=al>-1?L.luz*(.4+.6*Math.min(1,Math.max(0,al)/25)):0;
+      hs.push({t,n,osc,mo,D,p:osc*(1-(n??0))*(1-.85*mo),pas:t+36e5<Date.now()})}
+    const ventana=f=>{let m=null;for(let i=0;i<12;i++){let j=i;while(j<12&&f(hs[j])&&!hs[j].pas)j++;if(j>i&&(!m||j-i>m[1]-m[0]))m=[i,j];i=j}return m};
+    const v=ventana(h=>h.p>=.6),con=hs.some(h=>h.n!=null&&h.osc),sinN=ventana(h=>h.osc&&(h.n??0)<=.4),me=v?hs.slice(...v).reduce((s,h)=>s+h.p,0):0;
+    out.push({ini:+ini,hs,v,me,con,sinN,luna:luna(+ini+5*36e5)});
+  }
+  return out;
+}
+const corto=t=>{const d=new Date(t);return May(d.toLocaleDateString('es-GT',{weekday:'short'}).replace('.',''))+' '+d.getDate()},dia=t=>{const s=new Date(t).toLocaleDateString('es-GT',{weekday:'long',day:'numeric',month:'long'});return s},May=s=>s[0].toUpperCase()+s.slice(1);
+function lunaSVG(L){const k=L.luz,c=L.fase<180,x=14*(1-2*k),d=`M0-14A14 14 0 0 ${c?1:0} 0 14A${Math.abs(x).toFixed(1)} 14 0 0 ${(x>0)===c?0:1} 0-14Z`;return`<svg viewBox="-17 -17 34 34" role="img" aria-label="Luna al ${Math.round(k*100)} %"><circle r="14" fill="#3b3435"/><path d="${d}" fill="#fff3ea"/></svg>`}
+function fotogenicas(t){return CO.filter(c=>['Ori','Tau','Gem','Aur','Per','CMa','Leo','Sco','Sgr','Cyg','Lyr','Aql','Cas','UMa','Cru','Cen','And','Peg','Boo','Vir','CrB'].includes(c[0])).map(c=>[c[1],alt0(c,t)[0]]).filter(x=>x[1]>38).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0])}
+async function verNoches(fuerza){
+  pintarNoches();if(!clima||fuerza){$('fuente').textContent='Consultando el pronóstico de nubes';const q=lugar;cargando=traerClima(fuerza);const c=await cargando;if(q!==lugar)return;clima=c;pintarNoches();
+    $('fuente').textContent=clima?`Pronóstico de Open-Meteo, consultado ${new Date(clima.t).toDateString()===new Date().toDateString()?'hoy':'ayer'} a las ${hora(clima.t)}. Las nubes a más de 3 o 4 días son poco seguras.`:window.claude?.use?'El pronóstico de nubes no puede cargarse dentro de Claude. Lo de abajo es solo Luna y oscuridad, que sí es exacto; revisa las nubes por hora aquí: ':'No hay conexión con el pronóstico de nubes. Lo de abajo es solo Luna y oscuridad. Cuando tengas señal, revisa las nubes aquí: ';
+    if(!clima){const a=document.createElement('a');a.href=`https://clearoutside.com/forecast/${lugar.lat.toFixed(2)}/${lugar.lon.toFixed(2)}`;a.textContent='Clear Outside, '+lugar.n;$('fuente').append(a)}}
+}
+function pintarNoches(){
+  const N=calcNoches(clima),con=!!clima,best=N.filter(n=>n.v&&(!con||n.con)).sort((a,b)=>b.me-a.me)[0];
+  const rango=(n,v)=>`de ${hora(n.hs[v[0]].t)} a ${hora(n.hs[v[1]-1].t+36e5)}`;
+  if(best){$('mejort').textContent=con?'La mejor noche':'La noche con menos Luna';$('mejor').textContent=new Date(best.ini).toDateString()===new Date().toDateString()?'Hoy mismo':May(dia(best.ini));const m=(best.hs[best.v[0]].t+best.hs[best.v[1]-1].t+36e5)/2;$('mejord').textContent=`Sal ${rango(best,best.v)}. Estarán altas ${lista(fotogenicas(m))}.`}
+  else{$('mejort').textContent='';$('mejor').textContent=con?'No hay una noche buena a la vista':'Demasiada Luna estos días';$('mejord').textContent=con?'Las próximas noches tienen nubes o mucha Luna. Vuelve a revisar mañana.':''}
+  const ab=[...$('dias').children].map(d=>d.open);$('dias').innerHTML=N.map((n,i)=>{
+    const v=n.v,largo=v?v[1]-v[0]:0,H=v?n.hs.slice(...v):[],nub=n.con?n.hs.filter(h=>h.osc&&h.n!=null):[],mn=nub.length?nub.reduce((s,h)=>s+h.n,0)/nub.length:null;let tit,tx;
+    const pl=Math.round(n.luna.luz*100);
+    if(con&&!n.con){tit='Sin datos';tx='Todavía no hay datos de nubes para esa noche.'}
+    else if(largo>=2){tit=n.con?(n.me/largo>.8?'Muy buena':'Buena'):'Oscura';tx=May(rango(n,v))+': '+(n.con?`${Math.round(100*H.reduce((s,h)=>s+h.n,0)/largo)} % de nubes y `:'')+(H.every(h=>h.mo<.02)?'sin Luna.':'poca luz de Luna.')}
+    else if(n.con&&(mn>.55||!n.sinN)){tit='Nublada';tx=`${Math.round(mn*100)} % de nubes en promedio. Mejor otra noche.`}
+    else{tit='Con Luna';tx=(n.con&&mn<.3?`Cielo despejado, pero la Luna al ${pl} % lo aclara. `:`La Luna al ${pl} % aclara el cielo. `+(n.con?`Lo más despejado es ${rango(n,n.sinN)}. `:''))+'Sirve para practicar el enfoque con las estrellas más fuertes.'}
+    if(v&&n.con){const hu=Math.max(...H.map(h=>h.D?.[1]||0)),vi=Math.max(...H.map(h=>h.D?.[2]||0)),ll=Math.max(...H.map(h=>h.D?.[3]||0));if(hu>=92)tx+=' Humedad alta: limpia el lente entre fotos, se empaña.';if(vi>=22)tx+=` Viento de ${Math.round(vi)} km/h: asegura el trípode.`;if(ll>=35)tx+=` Lluvia posible (${ll} %).`}
+    const cel=n.hs.map(h=>{const q=h.osc?h.p:0;return`<i style="background:color-mix(in oklab,#ffe0d8 ${Math.round(q*100)}%,${h.osc?'#352d2e':'#211d1e'})" title="${hora(h.t)}${h.n!=null?`: ${Math.round(h.n*100)} % de nubes`:''}${h.mo>.02?', con Luna':''}${h.osc?'':', con luz de día'}"></i>`}).join('');
+    return`<details class="noche"${ab[i]?' open':''}><summary><b>${i?corto(n.ini):'Hoy'}</b>${lunaSVG(n.luna)}<span class="tira" role="img" aria-label="Horas de 6 pm a 6 am">${cel}</span><span class="q${largo>=2&&(n.con||!con)?' ok':''}">${tit}</span></summary><p>${esc(tx)}</p></details>`}).join('');
+}
+$('recarga').onclick=()=>verNoches(true);
+
+ponerLugares();hoyInicial();textosCielo();if(Date.now()-(guardado('pide')||0)<45e3&&location.hash==='#buscar')decirB('Listo el permiso. Toca otra vez el botón para empezar.');
+const deHash=()=>{const k=Object.keys(TABS).find(k=>RUTA[k]===location.hash.slice(1))||'t-fotos';ir(k)};addEventListener('hashchange',deHash);deHash();
+setTimeout(()=>{if(!fotos)procesar(ejemplo(),true)},60);
+
+}
+</script>
+
+</body>
+</html>
