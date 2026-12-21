@@ -73,6 +73,7 @@ body:not(.enmapa) .dock::before{content:'';position:fixed;z-index:-1;left:0;righ
 .et{position:absolute;bottom:12px;font-size:13.5px;line-height:1;padding:7px 11px;border-radius:14px;background:rgba(18,8,8,.72);pointer-events:none}.et.i{left:12px}.et.d{right:12px}
 .caja>.red{position:absolute;top:10px;right:10px}
 .prog{position:absolute;inset:auto 12px 12px;background:rgba(18,8,8,.94);border:1px solid var(--linea);border-radius:18px;padding:12px 16px;line-height:1.35}
+.fauto{width:100%}.fauto b{color:var(--ac)}.fauto .barra{display:block;height:4px;border-radius:2px;overflow:hidden}.fauto .barra i{width:100%;transform:scaleX(0);transform-origin:0 50%;transition:transform .13s linear}
 .barra{height:2px;background:var(--linea);margin-top:10px}.barra i{display:block;height:100%;width:0;background:var(--ac)}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tres>*{border:0;background:none;padding:0;display:grid;justify-items:center;gap:7px;font-size:15px;line-height:1.2;cursor:pointer;position:relative;align-content:start}
@@ -176,10 +177,10 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
       <div class="fila" style="justify-content:center;margin-top:10px"><button class="bt ch" id="lineas" aria-pressed="true" hidden>Constelaciones</button><button class="bt ch" id="paisaje" aria-pressed="true" hidden>Paisaje al natural</button></div></div>
     <div class="seg dosb" id="modos" role="group" aria-label="Qué hacer con las fotos" hidden><button data-m="nitido">Cielo nítido</button><button data-m="rastros">Rastros de estrellas</button></div>
     <div class="seg" id="estilos" role="group" aria-label="Estilo"></div>
-    <div id="mias" hidden><h3 class="tit">Mis fotos</h3><div class="desl" id="galeria"></div></div>
+    <div id="mias" hidden><h3 class="tit">Mis fotos</h3><p class="s p" style="margin:0 0 8px">Se guardan solas en este teléfono.</p><div class="desl" id="galeria"></div></div>
     <div>
       <details><summary>Ajustar a mano</summary><div><div class="desl" id="cuales" role="group" aria-label="Qué ajustar"></div><div class="val"><label for="ajuste" class="s p" id="ajd"></label><span class="ox" id="ajv"></span></div><input type="range" id="ajuste" min="0" max="100">
-        <div class="fila"><label for="res" class="s">Tamaño</label><select id="res"><option value="1600">Rápido, 1600 px</option><option value="2400" selected>Bueno, 2400 px</option><option value="4000">Máximo, 4000 px (lento)</option></select><button class="tx" id="otra" hidden>Procesar de nuevo</button></div></div></details>
+        <div class="fila"><label for="res" class="s">Tamaño</label><select id="res"><option value="1600">Rápido, 1600 px</option><option value="2400" selected>Bueno, 2400 px</option><option value="4000">Máximo, 4000 px (lento)</option></select></div></div></details>
       <details><summary>Ayuda</summary><div>
         <h3 style="margin-top:0">¿Una foto o varias?</h3><p>Varias distintas, siempre que puedas. El grano cambia en cada foto y las estrellas no: con 12, el grano baja unas 3.5 veces y salen estrellas que antes tapaba. Con una sola se separa la imagen en capas, se limpia el grano de cada una y se vuelven a sumar; no aparece nada que la foto no captó. Copiar la misma foto no suma, y si repites alguna la descarto.</p>
         <h3>Cómo tomarlas con tu A34</h3><ol><li>Apóyalo en una ventana grande, un trípode o algo firme, y no lo muevas.</li><li>Con «Tomar» lo haces desde aquí. La página ajusta sola la exposición, el ISO, el enfoque y el color hasta donde tu teléfono lo permite, y al final te dice qué usó.</li><li>Para el mejor resultado usa la cámara del teléfono: Más, Pro, ISO 800 a 1600, la velocidad más larga que te deje (hasta 10 segundos), enfoque en infinito y temporizador de 2 segundos. Toma 12 o más y tráelas con «Elegir».</li><li>Si tu modo Pro no muestra la velocidad, prueba con la app DeepSkyCamera.</li></ol>
@@ -209,13 +210,13 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
   <div class="vb" id="vb"><p id="vguia" role="status"></p><p class="p" id="vnota"></p><button class="tx" id="vcorr" hidden>Quitar corrección</button>
     <div class="vf" id="vf"><label for="fan">Cámara</label><input type="range" id="fan" min="0" max="100" aria-label="Intensidad del fantasma"><span>Fantasma</span></div>
     <div class="disp" id="disp"><button class="bt" id="vnum" aria-label="Cuántas fotos tomar"></button><button id="vtoma" aria-label="Tomar fotos"></button><span></span></div></div>
-  <div class="hoja" id="fijo" role="dialog" aria-label="Antes de tomar la foto" hidden><div><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="60" y="14" width="200" height="150" rx="6" fill="#200b0a" stroke="#c9735a" stroke-width="6"/><path d="M160 17v144M63 86h194" stroke="#c9735a" stroke-width="4"/><g fill="#ffe9dc"><circle cx="92" cy="40" r="2.400"/><circle cx="124" cy="62" r="1.800"/><circle cx="196" cy="36" r="2.800"/><circle cx="232" cy="62" r="1.800"/><circle cx="218" cy="112" r="2"/><circle cx="84" cy="122" r="1.800"/><circle cx="112" cy="106" r="2.200"/></g><path d="M40 164h240v12H40z" fill="#c9735a"/><path d="M40 176h240v5H40z" fill="#7d3527"/><path d="M126 163 150 74q2-7 9-5l34 9q7 2 5 9l-24 76z" fill="#ff8a58"/><path d="m134 163 22-82q1-4 5-3l27 7q4 1 3 5l-21 73z" fill="#3a130d"/><path d="M198 88q1-7-5-9l-6-2 0 0-24 86h11z" fill="#e2543a"/></svg><h2>Primero deja fijo el teléfono</h2><p>Apóyalo en una ventana grande, un trípode o algo firme, con la cámara hacia el cielo. <b>No lo toques ni lo muevas hasta que termine.</b></p><p class="s p">Si queda contra el vidrio, apaga la luz del cuarto para que no haya reflejos. Yo espero a que esté quieto, ajusto la cámara y tomo <span id="fn"></span>.</p><button class="gra" id="vempezar">Ya está fijo, empezar</button><button class="tx" id="vno">Todavía no</button></div></div>
+  <div class="hoja" id="fijo" role="dialog" aria-label="Antes de tomar la foto" hidden><div><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="60" y="14" width="200" height="150" rx="6" fill="#200b0a" stroke="#c9735a" stroke-width="6"/><path d="M160 17v144M63 86h194" stroke="#c9735a" stroke-width="4"/><g fill="#ffe9dc"><circle cx="92" cy="40" r="2.400"/><circle cx="124" cy="62" r="1.800"/><circle cx="196" cy="36" r="2.800"/><circle cx="232" cy="62" r="1.800"/><circle cx="218" cy="112" r="2"/><circle cx="84" cy="122" r="1.800"/><circle cx="112" cy="106" r="2.200"/></g><path d="M40 164h240v12H40z" fill="#c9735a"/><path d="M40 176h240v5H40z" fill="#7d3527"/><path d="M126 163 150 74q2-7 9-5l34 9q7 2 5 9l-24 76z" fill="#ff8a58"/><path d="m134 163 22-82q1-4 5-3l27 7q4 1 3 5l-21 73z" fill="#3a130d"/><path d="M198 88q1-7-5-9l-6-2 0 0-24 86h11z" fill="#e2543a"/></svg><h2>Primero deja fijo el teléfono</h2><p>Apóyalo en una ventana grande, un trípode o algo firme, con la cámara hacia el cielo. <b>No lo toques ni lo muevas hasta que termine.</b></p><p class="s p">Si queda contra el vidrio, apaga la luz del cuarto para que no haya reflejos. En cuanto lo dejes quieto empiezo solo: ajusto la cámara y tomo <span id="fn"></span>.</p><p class="fauto" role="status"><b id="fauto"></b><i class="barra"><i id="fbar"></i></i></p><button class="gra" id="vempezar">Empezar ya</button><button class="tx" id="vno">Todavía no</button></div></div>
 </div>
 <div class="hoja" id="tuto" role="dialog" aria-label="Cómo usar Cielo claro" hidden><div>
   <div class="pasos" id="pasos">
     <article><svg viewBox="0 0 320 186" aria-hidden="true"><g class="dib" stroke="#ff7a50" stroke-width="3" fill="none" stroke-linejoin="round"><path pathLength="1" d="m128 34 16 52-20 62M200 44l-34 48 28 56M144 86l11 3 11 3M128 34l72 10M124 148l70 0"/></g><g fill="#fff1e8"><circle cx="128" cy="34" r="6" fill="#ffb27a"/><circle cx="200" cy="44" r="4.500"/><circle cx="144" cy="86" r="4"/><circle cx="155" cy="89" r="4"/><circle cx="166" cy="92" r="4"/><circle cx="124" cy="148" r="4.500"/><circle cx="194" cy="148" r="6"/><circle cx="60" cy="40" r="2"/><circle cx="262" cy="120" r="2.200"/><circle cx="84" cy="122" r="1.800"/><circle cx="248" cy="38" r="1.800"/></g><path d="m44 78-14 14 14 14M276 78l14 14-14 14" stroke="#ffb196" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Elige qué buscar</h2><p>Toca cualquier estrella, planeta o figura del mapa, usa las flechas, o toca el nombre para ver la lista completa. Debajo dice hacia dónde mirar y a qué hora se ve mejor.</p></article>
     <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="112" y="6" width="96" height="174" rx="16" fill="#ff8a58"/><rect x="119" y="14" width="82" height="158" rx="10" fill="#1a0908"/><g stroke="#ff7a50" stroke-width="2.500" fill="none"><path d="m142 52 10 26-12 32M180 58l-18 23 14 32M152 78l10 3M142 52l38 6M140 110l36 3" opacity=".75"/></g><g fill="#fff1e8"><circle cx="142" cy="52" r="3.500"/><circle cx="180" cy="58" r="3"/><circle cx="152" cy="78" r="2.500"/><circle cx="162" cy="81" r="2.500"/><circle cx="140" cy="110" r="3"/><circle cx="176" cy="113" r="3.500"/></g><circle cx="142" cy="52" r="8" fill="none" stroke="#ffe08a" stroke-width="1.800"/><circle cx="176" cy="113" r="8" fill="none" stroke="#ffe08a" stroke-width="1.800"/><circle cx="160" cy="150" r="10" fill="none" stroke="#fff1e8" stroke-width="2.500"/><circle cx="160" cy="150" r="6" fill="#fff1e8"/><path class="flo" d="M228 94q34-4 44-40M272 54l-12 9M272 54l4 14" stroke="#ffb196" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Abre la cámara</h2><p>Levanta el teléfono y sigue la indicación hasta llegar. Encima verás, como un fantasma, el cielo que debería salir. Un círculo amarillo marca cada estrella que la cámara sí ve.</p></article>
-    <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="60" y="14" width="200" height="150" rx="6" fill="#200b0a" stroke="#c9735a" stroke-width="6"/><path d="M160 17v144M63 86h194" stroke="#c9735a" stroke-width="4"/><g fill="#ffe9dc"><circle cx="92" cy="40" r="2.400"/><circle cx="124" cy="62" r="1.800"/><circle cx="196" cy="36" r="2.800"/><circle cx="232" cy="62" r="1.800"/><circle cx="218" cy="112" r="2"/><circle cx="84" cy="122" r="1.800"/><circle cx="112" cy="106" r="2.200"/></g><path d="M40 164h240v12H40z" fill="#c9735a"/><path d="M40 176h240v5H40z" fill="#7d3527"/><path d="M126 163 150 74q2-7 9-5l34 9q7 2 5 9l-24 76z" fill="#ff8a58"/><path d="m134 163 22-82q1-4 5-3l27 7q4 1 3 5l-21 73z" fill="#3a130d"/><path d="M198 88q1-7-5-9l-6-2 0 0-24 86h11z" fill="#e2543a"/></svg><h2>Deja fijo el teléfono</h2><p>Para tomar fotos, apóyalo en una ventana grande, un trípode o algo firme y toca el botón blanco. No lo muevas: ajusto la cámara, tomo 12 fotos, las mejoro y suena una campana al terminar.</p></article>
+    <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="60" y="14" width="200" height="150" rx="6" fill="#200b0a" stroke="#c9735a" stroke-width="6"/><path d="M160 17v144M63 86h194" stroke="#c9735a" stroke-width="4"/><g fill="#ffe9dc"><circle cx="92" cy="40" r="2.400"/><circle cx="124" cy="62" r="1.800"/><circle cx="196" cy="36" r="2.800"/><circle cx="232" cy="62" r="1.800"/><circle cx="218" cy="112" r="2"/><circle cx="84" cy="122" r="1.800"/><circle cx="112" cy="106" r="2.200"/></g><path d="M40 164h240v12H40z" fill="#c9735a"/><path d="M40 176h240v5H40z" fill="#7d3527"/><path d="M126 163 150 74q2-7 9-5l34 9q7 2 5 9l-24 76z" fill="#ff8a58"/><path d="m134 163 22-82q1-4 5-3l27 7q4 1 3 5l-21 73z" fill="#3a130d"/><path d="M198 88q1-7-5-9l-6-2 0 0-24 86h11z" fill="#e2543a"/></svg><h2>Deja fijo el teléfono</h2><p>Para tomar fotos, apóyalo en una ventana grande, un trípode o algo firme y toca el botón blanco. Cuando quede quieto empiezo solo: ajusto la cámara, tomo 12 fotos, las mejoro y suena una campana al terminar.</p></article>
     <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="70" y="14" width="180" height="158" rx="12" fill="#1a0908" stroke="#c9735a" stroke-width="5"/><path d="M73 150q40-34 78-14t96-12v34q0 11-11 11H84q-11 0-11-11z" fill="#5a2418"/><g class="dib" stroke="#ff7a50" stroke-width="2.800" fill="none" stroke-linejoin="round"><path pathLength="1" d="m128 38 12 30-14 36M188 46l-24 24 18 38M140 68l24 2M128 38l60 8M126 104l56 4"/></g><g fill="#fff1e8"><circle cx="128" cy="38" r="4.500" fill="#ffb27a"/><circle cx="188" cy="46" r="3.500"/><circle cx="140" cy="68" r="3"/><circle cx="152" cy="69" r="3"/><circle cx="164" cy="70" r="3"/><circle cx="126" cy="104" r="3.500"/><circle cx="182" cy="108" r="4.500"/><circle cx="222" cy="78" r="1.800"/><circle cx="94" cy="60" r="1.800"/><circle cx="216" cy="34" r="1.600"/></g></svg><h2>Mira qué salió</h2><p>En Fotos trae las tuyas con Elegir. La app las limpia, reconoce la constelación y la dibuja encima. También hace rastros de estrellas, y todo queda en Mis fotos.</p></article>
     <article><svg viewBox="0 0 320 186" aria-hidden="true"><g fill="none" stroke-width="17"><path d="M50 158A110 110 0 0 1 64 104" stroke="#4a1d16"/><path d="M67 99A110 110 0 0 1 150 48.500" stroke="#ffd2ba"/><path d="M156 48A110 110 0 0 1 253 99" stroke="#8a4031"/><path d="M256 104A110 110 0 0 1 270 158" stroke="#4a1d16"/></g><circle cx="160" cy="130" r="26" fill="#4a1d16"/><path d="M160 104a26 26 0 0 0 0 52 20 26 0 0 1 0-52z" fill="#fff1e8"/></svg><h2>Escoge una buena noche</h2><p>Noches recomienda los mejores días del próximo mes para tu lugar, con nubes, Luna y horas oscuras. Agrégalos a tu calendario para no olvidarlos.</p></article>
   </div>
@@ -819,7 +820,9 @@ function fijarLugar(l,nota){
 let turnoG=0,relojG=0,cierre=0,halladoT=0;
 function terminarLugar(){clearTimeout(cierre);if(!abiertas.includes('donde'))return;cerrarHoja('donde');if(!guardado('tuto2'))abrirTuto()}
 function buscandoGps(si){clearTimeout(relojG);$('dgps').classList.toggle('bus',si);$('dgps').setAttribute('aria-busy',si);$('dgpst').textContent=si?'Buscando tu ubicación':'Usar mi ubicación';if(si)relojG=setTimeout(()=>poner('dgpst','Sigo buscando'),7e3)}
-function abrirLugar(){turnoG++;clearTimeout(cierre);buscandoGps(false);$('donde').classList.remove('hallado');$('dlisto').hidden=true;$('dseguir').hidden=!lugarListo;$('dseguir').textContent='Cerrar';$('dq').value='';$('derr').textContent='';remotos=[];pintarLugares('');abrirHoja('donde',lugarListo)}
+function abrirLugar(){turnoG++;clearTimeout(cierre);buscandoGps(false);$('donde').classList.remove('hallado');$('dlisto').hidden=true;$('dseguir').hidden=!lugarListo;$('dseguir').textContent='Cerrar';$('dq').value='';$('derr').textContent='';remotos=[];pintarLugares('');abrirHoja('donde',lugarListo);
+  /* si ya había dado permiso, la busca sin pedir otro toque */
+  if(!lugarListo)navigator.permissions?.query({name:'geolocation'}).then(p=>{if(p.state==='granted'&&!lugarListo&&!$('donde').hidden)$('dgps').click()}).catch(()=>{})}
 /* un toque adelanta la confirmación */
 $('donde').onclick=()=>{if($('donde').classList.contains('hallado')&&$('dseguir').hidden&&Date.now()-halladoT>350)terminarLugar()};
 let busq=0,relojL=0,remotos=[];
@@ -831,6 +834,7 @@ $('dq').oninput=()=>{
   const q=$('dq').value.trim(),id=++busq;clearTimeout(relojL);remotos=[];pintarLugares(q,q.length>2);if(q.length<3)return;
   relojL=setTimeout(async()=>{try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=12&language=es&format=json`),j=await r.json();if(id!==busq)return;
     remotos=(j.results||[]).filter(x=>isFinite(x.latitude)&&isFinite(x.longitude)).map(x=>({n:x.name,lat:x.latitude,lon:x.longitude,ele:x.elevation??null,gt:x.country_code==='GT',d:[x.admin2,x.admin1,x.country].filter((v,i,a)=>v&&v!==x.name&&a.indexOf(v)===i).slice(0,2).join(', ')||x.country||''})).sort((a,b)=>b.gt-a.gt);pintarLugares(q)}catch{if(id===busq)pintarLugares(q)}},350)};
+$('dq').onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();const T=$('dlista')._l||[],q=llano($('dq').value.trim()),x=q&&(T.find(l=>llano(l.n)===q)||(T.length===1?T[0]:null));x?fijarLugar(x):$('dq').blur()};
 $('dlista').onclick=e=>{const b=e.target.closest('[data-l]');if(b)fijarLugar($('dlista')._l[b.dataset.l])};
 $('dgps').onclick=()=>{
   if($('dgps').classList.contains('bus'))return;const id=++turnoG,t0=Date.now(),vale=()=>id===turnoG&&!$('donde').hidden,err=m=>{turnoG++;buscandoGps(false);$('derr').textContent=m};$('derr').textContent='';
@@ -1034,6 +1038,8 @@ const visibles=()=>[...PRI.map(c=>c[0]),...PLAN].map(k=>[k,alt0(objetivo(k),tiem
 function saltar(d){const v=visibles();if(!v.length)return;let i=v.indexOf(sel);if(i<0)i=d>0?-1:0;elegir(v[(i+d+v.length)%v.length],d)}
 $('ant').onclick=()=>saltar(-1);$('sig').onclick=()=>saltar(1);
 $('chora').onclick=()=>{const a=$('pcuando').hidden;$('pcuando').hidden=!a;$('chora').setAttribute('aria-expanded',a)};
+/* la hora se cierra sola al tocar fuera */
+document.addEventListener('pointerdown',e=>{if(!$('pcuando').hidden&&!e.target.closest('#pcuando,#chora')){$('pcuando').hidden=true;$('chora').setAttribute('aria-expanded',false)}});
 const actualizar=()=>{textosCielo();V.sucio=true};
 function elegir(k,d=0){
   if(!objetivo(k))return;const otro=k!==sel;sel=k;guardado('sel',k);halla=false;$('vconn').textContent=elegido().n;
@@ -1074,6 +1080,7 @@ function pintarBusca(q){
   $('blista').innerHTML=mej+gr('Planetas y Luna',PLAN)+gr('Constelaciones',CO.map(c=>c[0]),1)+gr('Cúmulos, nebulosas y galaxias',OBS.map(o=>o[0]),1)+gr('Estrellas',ESTN,1)||'<p class="s p" style="padding:18px 0">No encontré nada con ese nombre.</p>';$('blista').scrollTop=0;
 }
 $('bq').oninput=()=>pintarBusca($('bq').value);$('blista').onclick=e=>{const b=e.target.closest('[data-o]');if(b){cerrarHoja('busca');elegir(b.dataset.o)}};
+$('bq').onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();if($('bq').value.trim())$('blista').querySelector('[data-o]')?.click()};
 $('bcerrar').onclick=()=>cerrarHoja('busca');$('cnb').onclick=$('vcon').onclick=abrirBuscador;
 
 /* ---------- Cámara en vivo ---------- */
@@ -1164,8 +1171,17 @@ async function ajustarCamara(tr,q,sigue,esperar=espera){
   if(!bien){if(q.exposureCompensation&&await pon({exposureMode:'continuous',exposureCompensation:q.exposureCompensation.max}))hecho.unshift('exposición automática al máximo');else hecho.unshift('exposición automática, este teléfono no deja cambiarla')}
   return hecho.join(', ');
 }
-$('vno').onclick=()=>cerrarHoja('fijo');$('vempezar').onclick=()=>{cerrarHoja('fijo');try{AU||=new(window.AudioContext||window.webkitAudioContext)();AU.resume?.()}catch{}tomar()};
-$('vtoma').onclick=()=>{if(toma){toma=0;return}if(!flujo||!vid.videoWidth)return;$('fn').textContent=cuantas===1?'la foto':`las ${cuantas} fotos`;abrirHoja('fijo');$('vempezar').focus()};
+/* el aviso se cierra solo: en cuanto el teléfono lleva unos segundos quieto y apunta al cielo, empieza la toma */
+let relojF=0;
+function vigilaFijo(){
+  clearInterval(relojF);const t0=performance.now(),va=(t,k)=>{poner('fauto',t);$('fbar').style.transform=`scaleX(${k})`};va('Espero a que lo dejes quieto',0);
+  relojF=setInterval(()=>{if($('fijo').hidden||!V.vivo||toma)return clearInterval(relojF);const q=quieto();if(q==null)return va('Aquí no puedo sentir si se mueve. Toca el botón cuando esté fijo.',0);
+    if(V.M[2][2]<.08)return va('Apunta la cámara hacia el cielo',0);const s=Math.min(q-900,performance.now()-t0-2600);if(s<=0)return va('Espero a que lo dejes quieto',0);
+    if(s>=3000)return empezarToma();va('Está quieto. Empiezo en '+Math.ceil((3000-s)/1000),s/3000)},120);
+}
+function empezarToma(){clearInterval(relojF);cerrarHoja('fijo');tomar()}
+$('vno').onclick=()=>cerrarHoja('fijo');$('vempezar').onclick=empezarToma;
+$('vtoma').onclick=()=>{if(toma){toma=0;return}if(!flujo||!vid.videoWidth)return;$('fn').textContent=cuantas===1?'la foto':`las ${cuantas} fotos`;try{AU||=new(window.AudioContext||window.webkitAudioContext)();AU.resume?.()}catch{}abrirHoja('fijo');$('vempezar').focus({preventScroll:true});vigilaFijo()};
 async function tomar(){
   if(!flujo||!vid.videoWidth)return;const id=toma=Date.now(),sigue=()=>toma===id&&V.vivo,N=cuantas,tr=flujo.getVideoTracks()[0],q=tr.getCapabilities?.()||{},lista2=[];$('vivo').classList.add('tomando');$('vb').classList.remove('ya');avance(0);
   const di=(a,b)=>{$('vguia').textContent=a;$('vnota').textContent=b};
@@ -1198,7 +1214,7 @@ function cerrarVivo(msg){
 }
 async function abrirVivo(){
   decirB('');
-  if(window.claude?.use){try{const p=await claude.use('permissions');if(p){guardado('pide',Date.now());await p.request(['camera','motion'])}}catch{}}
+  if(window.claude?.use){try{const p=await claude.use('permissions');if(p){guardado('pide',Date.now());await p.request(['camera','motion']);guardado('pide',0)}}catch{}}
   try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch{}
   const s=++sesion;Object.assign(V,{vivo:true,exp:0,M:null,nota:'',ini:performance.now(),cAz:0,cAlt:0,mano:0});V.ve.clear();previo=fAnt=null;Rg=null;psi=null;nb=0;sinNorte=false;halla=false;$('vcorr').hidden=true;
   cv=$('mapav');cx=cv.getContext('2d');$('vconn').textContent=elegido().n;V.trazo=0;V.hallado=0;$('vivo').hidden=false;$('todo').inert=true;$('vb').classList.remove('ya');poner('vguia','Levanta el teléfono hacia el cielo');poner('vnota','');$('vcerrar').focus();try{history.pushState(null,'')}catch{}
@@ -1223,12 +1239,12 @@ $('cuales').innerHTML=CTRL.map(([k,n])=>`<button data-k="${k}">${n}</button>`).j
 $('estilos').innerHTML=Object.keys(EST).map(k=>`<button data-e="${k}">${k}</button>`).join('');
 function ponerP(){const c=CTRL.find(([k])=>k===cual);$('ajuste').value=P[cual];$('ajv').textContent=P[cual];$('ajd').textContent=c[2];for(const b of $('cuales').children)b.setAttribute('aria-pressed',b.dataset.k===cual);for(const b of $('estilos').children)b.setAttribute('aria-pressed',CTRL.every(([k])=>EST[b.dataset.e][k]===P[k]))}
 $('cuales').onclick=e=>{const k=e.target.dataset.k;if(k){cual=k;ponerP();e.target.scrollIntoView({block:'nearest',inline:'center'})}};
-$('ajuste').oninput=e=>{P[cual]=+e.target.value;ponerP();revelarYa()};
-$('estilos').onclick=e=>{const k=e.target.dataset.e;if(k){P={...P,...EST[k]};ponerP();revelarYa()}};ponerP();
+$('ajuste').oninput=e=>{P[cual]=+e.target.value;ponerP();revelarYa();autoGuardar(4e3)};
+$('estilos').onclick=e=>{const k=e.target.dataset.e;if(k){P={...P,...EST[k]};ponerP();revelarYa();autoGuardar(4e3)}};ponerP();
 function ponerModo(){for(const b of $('modos').children)b.setAttribute('aria-pressed',b.dataset.m===modo)}ponerModo();
 $('modos').onclick=e=>{const m=e.target.dataset.m;if(m&&m!==modo){modo=m;ponerModo();procesar(fotos||ejemplo(),!fotos)}};
-$('paisaje').onclick=()=>{P.paisaje=!P.paisaje;$('paisaje').setAttribute('aria-pressed',P.paisaje);revelarYa();pintarTrazo(1)};
-$('lineas').onclick=()=>{lineasSi=!lineasSi;guardado('lineas',lineasSi?1:0);$('lineas').setAttribute('aria-pressed',lineasSi);trazar(lineasSi)};
+$('paisaje').onclick=()=>{P.paisaje=!P.paisaje;$('paisaje').setAttribute('aria-pressed',P.paisaje);revelarYa();pintarTrazo(1);autoGuardar(4e3)};
+$('lineas').onclick=()=>{lineasSi=!lineasSi;guardado('lineas',lineasSi?1:0);$('lineas').setAttribute('aria-pressed',lineasSi);trazar(lineasSi);autoGuardar(4e3)};
 function avisar(f,t){$('prog').hidden=false;$('progt').textContent=t;$('progb').style.width=Math.round(100*f)+'%';$('escena').classList.add('trabaja')}
 function decir(t){$('aviso').hidden=!t;$('aviso').textContent=t||''}
 function encuadrar(){$('comp').hidden=$('eti').hidden=$('etd').hidden=!pila;if(!pila)return;$('comp').hidden=cerca;const{w,h}=pila.st,m=$('marco'),e=$('escena'),d=Math.min(2,devicePixelRatio||1);
@@ -1263,7 +1279,7 @@ function pintarTrazo(k){const c=$('trazo'),W=$('marco').clientWidth,H=$('marco')
 let altoT=null;function trazar(si){altoT?.();if(!RL||!si)return pintarTrazo(1);altoT=animar(1300,pintarTrazo)}
 
 async function procesar(ff,ej){
-  const t=++turno;rev++;clearTimeout(reloj);alto?.();decir('');rec=null;RL=null;pintarTrazo(1);if(!ej){poner('pie','Mejorando tus fotos');$('consejo').hidden=true}for(const k of['guardar','zoom','compartir','lineas','paisaje'])$(k).disabled=true;$('otra').hidden=true;$('reconoce').hidden=true;$('lineas').hidden=$('paisaje').hidden=true;
+  const t=++turno;rev++;clearTimeout(reloj);alto?.();decir('');rec=null;RL=null;pintarTrazo(1);if(!ej){poner('pie','Mejorando tus fotos');$('consejo').hidden=true}for(const k of['guardar','zoom','compartir','lineas','paisaje'])$(k).disabled=true;clearTimeout(relojA);final=null;$('reconoce').hidden=true;$('lineas').hidden=$('paisaje').hidden=true;
   const vivo=()=>t===turno,max=+$('res').value;let candado=null;try{candado=await navigator.wakeLock?.request('screen')}catch{}
   try{
     $('modos').hidden=ff.length<2;const ras=modo==='rastros'&&ff.length>1,q=ras?await rastros(ff,max,avisar,vivo):await combinar(ff,max,avisar,vivo);if(!q||!vivo())return;
@@ -1285,12 +1301,16 @@ async function procesar(ff,ej){
       if(rec){poner('reconoce',n.length?`Aquí sale${n.length>1?'n':''} ${lista(n)}.`:'Reconocí el cielo, pero ninguna constelación sale completa.');trazar(lineasSi)}
       else if(an.n<8)poner('reconoce','Hay muy pocas estrellas para reconocer la constelación.');else poner('reconoce','No pude reconocer la constelación. Ayuda que salga completa y sin recortar.');
     }
+    autoGuardar(2600);
   }catch(e){if(t===turno){decir(e.message&&!/undefined|null|not a/i.test(e.message)?e.message:'Algo falló al mejorar las fotos. Prueba con menos fotos o con el tamaño Rápido.');if(ff[0]?.nombre?.startsWith('Toma'))decir('La cámara de la página no captó suficientes estrellas. Prueba en un lugar más oscuro, o toma las fotos con el modo Pro del teléfono y tráelas con «Elegir».');if(!ej)poner('pie','No se pudo terminar.')}}
-  finally{if(t===turno){$('prog').hidden=true;$('escena').classList.remove('trabaja');$('otra').hidden=!fotos;if(pila&&$('guardar').disabled)for(const k of['guardar','zoom','compartir'])$(k).disabled=false}try{candado?.release()}catch{}}
+  finally{if(t===turno){$('prog').hidden=true;$('escena').classList.remove('trabaja');if(pila&&$('guardar').disabled)for(const k of['guardar','zoom','compartir'])$(k).disabled=false}try{candado?.release()}catch{}}
 }
 $('arch').onchange=e=>{const f=[...e.target.files];e.target.value='';if(!f.length)return;f.sort((a,b)=>a.name.localeCompare(b.name,'es',{numeric:true}));fotos=f.map(x=>({file:x,nombre:x.name}));if(f.length<2&&modo==='rastros'){modo='nitido';ponerModo()}procesar(fotos,false)};
-$('otra').onclick=()=>procesar(fotos,false);
+$('res').onchange=()=>procesar(fotos||ejemplo(),!fotos);
 $('zoom').onclick=()=>{cerca=!cerca;$('comp').hidden=cerca;$('zoom').setAttribute('aria-pressed',cerca);$('zoom').setAttribute('aria-label',cerca?'Ver completa':'Ver de cerca');const e=$('escena');e.style.height=cerca?Math.max(300,e.clientHeight)+'px':'';encuadrar();if(cerca)e.scrollTo((e.scrollWidth-e.clientWidth)/2,(e.scrollHeight-e.clientHeight)/2)};
+/* cada resultado se guarda solo en Mis fotos, y queda listo para compartir al instante */
+let relojA=0,final=null;
+function autoGuardar(ms){clearTimeout(relojA);final=null;if(esEj||!fotos||!pila)return;relojA=setTimeout(async()=>{const t=turno;if(!$('prog').hidden)return;try{const r=rev,i=await imagen();if(!i||t!==turno||r!==rev)return;final=i;await alGaleria(i.b,true)}catch{}},ms)}
 /* imagen final, con las líneas si están puestas */
 async function imagen(){
   clearTimeout(reloj);for(let k=0;k<4&&!await completa();k++)await espera(60);if(!full)return null;let c=$('despues');
@@ -1301,19 +1321,19 @@ async function bajar(b,n){
   if(enClaude()){const D=await claude.use('downloads');if(!D)return'Aquí no se puede guardar. Abre esta página en Chrome para hacerlo.';try{await D.save({filename:n,data:b});return'Imagen guardada.'}catch(e){return e.code==='declined'?'':e.code==='rate_limited'?'Espera un momento y vuelve a intentar.':'No se pudo guardar aquí. Abre esta página en Chrome para hacerlo.'}}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e4);return'Guardada en tus descargas.';
 }
-$('guardar').onclick=async()=>{const b=$('guardar');b.disabled=true;poner('tguardar','Preparando');try{const i=await imagen();if(!i)return decir('No se pudo preparar la imagen. Inténtalo otra vez.');const m=await bajar(i.b,i.n);if(!esEj)await alGaleria(i.b);decir(m)}catch{decir('No se pudo guardar la imagen.')}finally{b.disabled=false;poner('tguardar','Guardar')}};
+$('guardar').onclick=async()=>{const b=$('guardar');b.disabled=true;poner('tguardar','Preparando');try{const i=final||await imagen();if(!i)return decir('No se pudo preparar la imagen. Inténtalo otra vez.');const m=await bajar(i.b,i.n);if(!esEj)await alGaleria(i.b);decir(m)}catch{decir('No se pudo guardar la imagen.')}finally{b.disabled=false;poner('tguardar','Guardar')}};
 const puedeCompartir=()=>{try{return!enClaude()&&!!navigator.canShare?.({files:[new File(['a'],'a.jpg',{type:'image/jpeg'})]})}catch{return false}};
 $('compartir').hidden=!puedeCompartir();$('tres').classList.toggle('cuatro',!$('compartir').hidden);
 async function compartirArchivo(b,n){try{await navigator.share({files:[new File([b],n,{type:'image/jpeg'})]});return''}catch(e){return e.name==='AbortError'?'':'No se pudo compartir. Guárdala y compártela desde tu galería.'}}
-let listo2=null;$('compartir').onclick=async()=>{const b=$('compartir');if(listo2){const x=listo2;listo2=null;poner('tcompartir','Compartir');return decir(await compartirArchivo(x.b,x.n))}b.disabled=true;poner('tcompartir','Preparando');try{const i=await imagen();if(!i)return;if(!esEj)await alGaleria(i.b);if(navigator.userActivation&&!navigator.userActivation.isActive){listo2=i;poner('tcompartir','Tocar otra vez');return}decir(await compartirArchivo(i.b,i.n))}finally{b.disabled=false;if(!listo2)poner('tcompartir','Compartir')}};
+let listo2=null;$('compartir').onclick=async()=>{const b=$('compartir');if(listo2){const x=listo2;listo2=null;poner('tcompartir','Compartir');return decir(await compartirArchivo(x.b,x.n))}if(final)return decir(await compartirArchivo(final.b,final.n));b.disabled=true;poner('tcompartir','Preparando');try{const i=await imagen();if(!i)return;if(!esEj)await alGaleria(i.b);if(navigator.userActivation&&!navigator.userActivation.isActive){listo2=i;poner('tcompartir','Tocar otra vez');return}decir(await compartirArchivo(i.b,i.n))}finally{b.disabled=false;if(!listo2)poner('tcompartir','Compartir')}};
 
 /* --- Mis fotos: se guardan solo en este teléfono --- */
 let BD=null;const abrirBD=()=>BD||=new Promise((r,x)=>{const q=indexedDB.open('cielo-claro',1);q.onupgradeneeded=()=>q.result.createObjectStore('fotos',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>x(q.error);q.onblocked=()=>x(0)});
 const enBD=async(m,f)=>{const d=await abrirBD();return new Promise((r,x)=>{const t=d.transaction('fotos',m),q=f(t.objectStore('fotos'));t.oncomplete=()=>r(q?.result);t.onerror=t.onabort=()=>x(t.error)})};
 let ultGal=null,gal=[];
-async function alGaleria(b){
-  try{const im=await createImageBitmap(b),k=240/Math.min(im.width,im.height),c=document.createElement('canvas');c.width=240;c.height=240;c.getContext('2d').drawImage(im,(240-im.width*k)/2,(240-im.height*k)/2,im.width*k,im.height*k);im.close?.();const mi=await new Promise(r=>c.toBlob(r,'image/jpeg',.82)),n=RL?RL.F.filter(f=>f.parte>.55).sort((a,b)=>a.c[2]-b.c[2]||b.n-a.n).map(f=>f.c[1])[0]:null,id=ultGal?.t===turno?ultGal.id:Date.now();
-    ultGal={t:turno,id};await enBD('readwrite',s=>s.put({id,b,mi,n:n||(modo==='rastros'?'Rastros':'Mi cielo')}));const T=await enBD('readonly',s=>s.getAllKeys());for(const k of T.sort((a,b)=>a-b).slice(0,-40))await enBD('readwrite',s=>s.delete(k));navigator.storage?.persist?.().catch(()=>{});verGaleria()}catch{}
+async function alGaleria(b,sola){
+  try{const mismo=ultGal?.f===fotos&&ultGal.m===modo;if(sola&&mismo&&ultGal.borrada)return;const im=await createImageBitmap(b),k=240/Math.min(im.width,im.height),c=document.createElement('canvas');c.width=240;c.height=240;c.getContext('2d').drawImage(im,(240-im.width*k)/2,(240-im.height*k)/2,im.width*k,im.height*k);im.close?.();const mi=await new Promise(r=>c.toBlob(r,'image/jpeg',.82)),n=RL?RL.F.filter(f=>f.parte>.55).sort((a,b)=>a.c[2]-b.c[2]||b.n-a.n).map(f=>f.c[1])[0]:null,id=mismo?ultGal.id:Date.now();
+    ultGal={f:fotos,m:modo,id};await enBD('readwrite',s=>s.put({id,b,mi,n:n||(modo==='rastros'?'Rastros':'Mi cielo')}));const T=await enBD('readonly',s=>s.getAllKeys());for(const k of T.sort((a,b)=>a-b).slice(0,-40))await enBD('readwrite',s=>s.delete(k));navigator.storage?.persist?.().catch(()=>{});verGaleria()}catch{}
 }
 async function verGaleria(){
   let L=[];try{L=(await enBD('readonly',s=>s.getAll()))||[]}catch{}for(const g of gal)URL.revokeObjectURL(g.u);gal=L.sort((a,b)=>b.id-a.id).map(g=>({...g,u:URL.createObjectURL(g.mi)}));$('mias').hidden=!gal.length;
@@ -1321,7 +1341,7 @@ async function verGaleria(){
 }
 let verla=null;$('galeria').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;verla=gal[b.dataset.g];if($('gimg').src)URL.revokeObjectURL($('gimg').src);$('gimg').src=URL.createObjectURL(verla.b);$('gimg').alt=verla.n;poner('gn',verla.n);poner('gf',May(dia(verla.id))+', '+hora(verla.id));$('gsi').hidden=true;$('gborrar').hidden=false;$('gcompartir').hidden=!puedeCompartir();poner('gav','');abrirHoja('gver')};
 $('gbajar').onclick=async()=>poner('gav',await bajar(verla.b,`cielo-${verla.id}.jpg`));$('gcompartir').onclick=async()=>poner('gav',await compartirArchivo(verla.b,`cielo-${verla.id}.jpg`));$('gcerrar').onclick=()=>cerrarHoja('gver');
-$('gborrar').onclick=()=>{$('gborrar').hidden=true;$('gsi').hidden=false;$('gsi').focus()};$('gsi').onclick=async()=>{try{await enBD('readwrite',s=>s.delete(verla.id))}catch{}cerrarHoja('gver');verGaleria()};
+$('gborrar').onclick=()=>{$('gborrar').hidden=true;$('gsi').hidden=false;$('gsi').focus()};$('gsi').onclick=async()=>{if(ultGal?.id===verla.id)ultGal.borrada=true;try{await enBD('readwrite',s=>s.delete(verla.id))}catch{}cerrarHoja('gver');verGaleria()};
 
 /* ---------- Noches: cuándo conviene salir, según el lugar ---------- */
 const DIAS=31;let clima=null,noche=null,noches=[],orden=[];
@@ -1396,6 +1416,8 @@ function centrarDia(){const b=$('dias').children[noche];if(b)$('dias').scrollTo(
 $('dias').onclick=e=>{const b=e.target.closest('[data-i]');if(b)elegirNoche(+b.dataset.i,true)};
 $('mejores').onclick=e=>{const b=e.target.closest('[data-i]');if(b){elegirNoche(+b.dataset.i,true);scrollTo({top:0,behavior:sinAnim()?'auto':'smooth'})}};
 $('recarga').onclick=()=>verNoches(true);
+/* al volver a la página o recuperar la señal, el pronóstico se pone al día solo */
+const alDia=()=>{if(document.hidden||actual!=='t-noches'||clima&&Date.now()-clima.t<108e5)return;clima=null;verNoches()};addEventListener('online',alDia);document.addEventListener('visibilitychange',alDia);
 /* próxima lluvia de estrellas que se pueda ver desde aquí */
 function proxLluvia(){
   const hoy=Date.now()-6*36e5,L=[];for(const[n,m,d,ra,de,zh]of LLUVIAS)for(const y of[0,1]){const t=new Date(new Date().getFullYear()+y,m-1,d,18);if(+t+12*36e5<hoy+6*36e5)continue;let mj=[-9,0];for(let i=0;i<=72;i++){const q=+t+i*6e5;if(oscuro(q)){const a=altura([ra,de],q,lugar)[0];if(a>mj[0])mj=[a,q]}}if(mj[0]>12)L.push({n,t:+t,alt:mj[0],h:mj[1],zh,lu:luna(mj[1]),la:altura(luna(mj[1]).eq,mj[1],lugar)[0]});break}
@@ -1421,7 +1443,9 @@ rotularLugar();hoyInicial();
 const deHash=()=>{const k=ORD.find(k=>RUTA[k]===location.hash.slice(1))||'t-mapa';if(k!==actual)ir(k)};addEventListener('hashchange',deHash);deHash();
 /* entrada: el cielo se acerca hasta la constelación */
 if(!V.vivo&&actual==='t-mapa'){const o=elegido();V.fov=165;V.az=mod(V.az-38,360);V.alt=Math.max(20,V.alt-12);requestAnimationFrame(()=>mirar(1100));void o}
-if(Date.now()-(guardado('pide')||0)<45e3&&actual!=='t-noches')decirB('Listo el permiso. Toca otra vez el botón de la cámara para empezar.');
+/* dentro de Claude, dar permiso recarga la página: al volver, la cámara se abre sola */
+const pidio=Date.now()-(guardado('pide')||0)<45e3;guardado('pide',0);
+if(pidio&&actual!=='t-noches')(async()=>{let si=false;try{si=(await(await claude.use('permissions')).state('camera'))==='granted'}catch{}if(si)abrirVivo();else decirB('Toca otra vez el botón de la cámara para empezar.')})();
 else if(!lugarListo)abrirLugar();else if(!guardado('tuto2'))abrirTuto();
 setInterval(()=>{if(!document.hidden&&actual==='t-noches'&&!$('noches').hidden&&noche!=null){const n=noches[noche];if(n&&Date.now()>n.ini&&Date.now()<n.ini+432e5)pintarDial()}},6e4);
 
