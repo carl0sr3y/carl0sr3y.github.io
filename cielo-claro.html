@@ -213,7 +213,7 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
 <div class="vivo" id="vivo" role="dialog" aria-label="Cámara en vivo" hidden>
   <video id="video" playsinline muted autoplay hidden></video><canvas id="mapav" aria-hidden="true"></canvas><div class="destello" id="destello"></div>
   <div class="va"><button class="red" id="vcerrar" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><button class="bt" id="vcon" aria-haspopup="dialog" aria-label="Cambiar qué buscar"><span id="vconn"></span></button><button class="red" id="vcam" aria-label="Cámara" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button></div>
-  <div class="vb" id="vb"><p id="vguia" role="status"></p><p class="p" id="vnota"></p><button class="tx" id="vcorr" hidden>Quitar corrección</button>
+  <div class="vb" id="vb"><p id="vguia" role="status"></p><p class="p" id="vnota"></p><button class="tx" id="vcorr" hidden>Volver a la brújula</button>
     <div class="vf" id="vf"><label for="fan">Cámara</label><input type="range" id="fan" min="0" max="100" aria-label="Intensidad del fantasma"><span>Fantasma</span></div>
     <div class="disp" id="disp"><button class="bt" id="vnum" aria-label="Cuántas fotos tomar"></button><button id="vtoma" aria-label="Tomar fotos"></button><span></span></div></div>
   <div class="hoja" id="fijo" role="dialog" aria-label="Antes de tomar la foto" hidden><div><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="60" y="14" width="200" height="150" rx="6" fill="#200b0a" stroke="#c9735a" stroke-width="6"/><path d="M160 17v144M63 86h194" stroke="#c9735a" stroke-width="4"/><g fill="#ffe9dc"><circle cx="92" cy="40" r="2.400"/><circle cx="124" cy="62" r="1.800"/><circle cx="196" cy="36" r="2.800"/><circle cx="232" cy="62" r="1.800"/><circle cx="218" cy="112" r="2"/><circle cx="84" cy="122" r="1.800"/><circle cx="112" cy="106" r="2.200"/></g><path d="M40 164h240v12H40z" fill="#c9735a"/><path d="M40 176h240v5H40z" fill="#7d3527"/><path d="M126 163 150 74q2-7 9-5l34 9q7 2 5 9l-24 76z" fill="#ff8a58"/><path d="m134 163 22-82q1-4 5-3l27 7q4 1 3 5l-21 73z" fill="#3a130d"/><path d="M198 88q1-7-5-9l-6-2 0 0-24 86h11z" fill="#e2543a"/></svg><h2>Primero deja fijo el teléfono</h2><p>Apóyalo en una ventana grande, un trípode o algo firme, con la cámara hacia el cielo. <b>No lo toques ni lo muevas hasta que termine.</b></p><p class="s p">Si queda contra el vidrio, apaga la luz del cuarto para que no haya reflejos. En cuanto lo dejes quieto empiezo solo: ajusto la cámara y tomo <span id="fn"></span>.</p><p class="fauto" role="status"><b id="fauto"></b><i class="barra"><i id="fbar"></i></i></p><button class="gra" id="vempezar">Empezar ya</button><button class="tx" id="vno">Todavía no</button></div></div>
@@ -1591,11 +1591,74 @@ function puntuar(B,k,D,C,B0,z0,o,area,lf){
   return{B,k,p,par,n:par.length,err:Math.sqrt(err/par.length),lim,ya,ti,deb:N.filter(x=>x[2].m<=lim).length};
 }
 
+/* --- Norte: el giroscopio dice cuánto giró el teléfono; la brújula solo dice, poco a poco y con desconfianza, hacia dónde quedó el norte ---
+   Cada teléfono trae un imán propio (bocina, funda, cámara) que gira con él y desvía la brújula distinto en cada postura. Comparando varias posturas
+   se separan las dos cosas: lo que gira con el teléfono es su imán; lo que se queda quieto es el norte. */
+const vuelta1=a=>Math.atan2(Math.sin(a),Math.cos(a));
+/* giro alrededor de la vertical que lleva la postura B a la A */
+const girado=(A,B)=>{const M=(i,j)=>A[3*i]*B[3*j]+A[3*i+1]*B[3*j+1]+A[3*i+2]*B[3*j+2];return Math.atan2(M(1,0)-M(0,1),M(0,0)+M(1,1))};
+const entreG=(A,B)=>{let t=0;for(let i=0;i<9;i++)t+=A[i]*B[i];return Math.acos(Math.max(-1,Math.min(1,(t-1)/2)))};
+function crearNorte(){
+  const G1=Math.PI/180,N={psi:null,R:null,t:0,vel:0,n:0,meta:null,seg:0,cree:0,iman:0,peor:0,saltos:0,desf:0,fijo:false,pos:[]};let pU=null,hueco=false,tA=0,tS=0,vp=0,cree=0;
+  /* lo que la brújula debería marcar en esta postura, según lo aprendido */
+  const espero=R=>{if(!N.x)return null;const[a,b,x,y,z]=N.x;return Math.atan2(a+R[0]*x+R[1]*y+R[2]*z,b+R[3]*x+R[4]*y+R[5]*z)};
+  /* postura nueva del giroscopio; devuelve la matriz ya corregida */
+  N.gira=(R,t)=>{
+    if(N.desf)R=mm3(ejeGiro([0,0,1],N.desf),R);
+    if(N.R){const dt=t-N.t,an=entreG(R,N.R);
+      /* un salto imposible para una mano: el teléfono reinició su cuenta. Se continúa desde donde iba */
+      if(dt<700&&an>25*G1&&an/Math.max(16,dt)>1.5*G1){const x=-girado(R,N.R);N.desf+=x;N.saltos++;R=mm3(ejeGiro([0,0,1],x),R)}
+      else{const v=an/G1/Math.max(8,dt)*1000;N.vel+=(v-N.vel)*Math.min(1,dt/120);if(dt>=700)hueco=true}}
+    N.R=R;N.t=t;return R};
+  /* lectura de la brújula: postura absoluta */
+  N.brujula=(A,t)=>{
+    if(!N.R)return;let p=girado(A,N.R);
+    if(hueco){hueco=false;const pe=espero(N.R)??pU;if(pe!=null){const d=vuelta1(p-pe);if(Math.abs(d)>12*G1){N.desf+=d;N.R=mm3(ejeGiro([0,0,1],d),N.R);p=pU}}}
+    if(N.psi==null){N.psi=p;N.n=0;N.pos=[]}
+    const dt=Math.min(.1,Math.max(0,(t-(tA||t))/1000));tA=t;N.n++;
+    /* la brújula del teléfono llega tarde: solo cuenta de verdad cuando ya se asentó */
+    if(pU!=null&&dt>0)vp+=(vuelta1(p-pU)/G1/dt-vp)*Math.min(1,dt/.25);pU=p;
+    if(N.vel<150&&t-N.t<80)anotar(p,N.R,t,1/(1+(vp/7)**2));
+    if(N.n>=50&&t-tS>180){tS=t;resolverN(t)}
+    if(N.fijo)return;
+    if(N.n<50){N.psi+=vuelta1(p-N.psi)*.12;return}
+    /* se corrige mientras el teléfono se mueve, cuando no se nota; quieto, casi nada */
+    /* y solo cuando las posturas vistas no dejan duda: con dudas el mapa se queda donde está */
+    if(N.meta!=null&&N.seg>0){const e=vuelta1(N.meta-N.psi),li=N.seg*(N.vel>14?9+Math.min(12,.3*Math.abs(e)/G1):1.2)*G1*dt;N.psi+=Math.max(-li,Math.min(li,e*dt/1.2))}};
+  function anotar(p,R,t,q){
+    const c=Math.cos(p),s=Math.sin(p),a=[c,-s,c*R[0]-s*R[3],c*R[1]-s*R[4],c*R[2]-s*R[5]],d=[s,c,R[0]*s+R[3]*c,R[1]*s+R[4]*c,R[2]*s+R[5]*c];
+    let b=null,m=14*G1;for(const o of N.pos){const z=entreG(o.R,R);if(z<m){m=z;b=o}}
+    if(!b){b={R,a,d,n:0,t,t0:t};N.pos.push(b);if(N.pos.length>48){let v=0;N.pos.forEach((o,i)=>{if(o.t<N.pos[v].t)v=i});N.pos.splice(v,1)}}
+    b.n=Math.min(60,b.n+q);b.t=t;const k=q/Math.max(q,b.n);for(let i=0;i<5;i++){b.a[i]+=(a[i]-b.a[i])*k;b.d[i]+=(d[i]-b.d[i])*k}}
+  /* incógnitas: norte (2) e imán del teléfono (3). El imán se supone pequeño salvo que las posturas digan lo contrario */
+  function ajusta(P,w0,x0){
+    const cp=Math.cos(N.psi),sp=Math.sin(N.psi);let x=x0,w=w0.slice(),con=0;const mira=(q)=>{let r=0,m=0;for(let i=0;i<5;i++){r+=q.a[i]*x[i];m+=q.d[i]*x[i]}return[r,m]},pesa=()=>{w=P.map((q,k)=>{const[r,m]=mira(q),f=Math.max(1,Math.abs(m)),e=m>0?r/f:1;return w0[k]/f**2/(1+(e/.22)**2)})};if(x0)pesa();
+    for(let v=0;v<4;v++){
+      const M=Array.from({length:5},()=>[0,0,0,0,0]);P.forEach((q,k)=>{for(let i=0;i<5;i++)for(let j=0;j<5;j++)M[i][j]+=w[k]*q.a[i]*q.a[j]});
+      const L=.03,X=[0,1].map(c=>resolver([2,3,4].map(i=>[2,3,4].map(j=>M[i][j]+(i===j?L:0))),[M[2][c],M[3][c],M[4][c]]));if(!X[0]||!X[1])return null;
+      /* lo ya aprendido pesa: el giroscopio no olvida dónde estaba el norte aunque la brújula cambie de opinión */
+      const S0=(i,j)=>M[i][j]-(M[i][2]*X[j][0]+M[i][3]*X[j][1]+M[i][4]*X[j][2]),S=(i,j)=>S0(i,j)+cree*(i?-sp:cp)*(j?-sp:cp),h=.5*Math.atan2(2*S(0,1),S(0,0)-S(1,1))+Math.PI/2;let n=[Math.cos(h),Math.sin(h)],b=[0,1,2].map(i=>-(X[0][i]*n[0]+X[1][i]*n[1]));
+      let g=0;P.forEach((q,k)=>{g+=w[k]*(q.d[0]*n[0]+q.d[1]*n[1]+q.d[2]*b[0]+q.d[3]*b[1]+q.d[4]*b[2])});if(g<0){n=n.map(v=>-v);b=b.map(v=>-v)}x=[...n,...b];con=Math.hypot(S0(0,0)-S0(1,1),2*S0(0,1));
+      pesa()}
+    let co=0,e2=0,wt=1e-9;P.forEach((q,k)=>{/* donde el imán casi anula el campo, la aguja baila: ahí se le exige menos */const[r,m]=mira(q),e=Math.atan2(r,m)*Math.max(.12,Math.min(1,Math.hypot(r,m)));co+=w0[k]*6*Math.log(1+(e/.22)**2);e2+=w0[k]*Math.min(.5,e*e);wt+=w0[k]});
+    return{x,con,costo:co+x[2]**2+x[3]**2+x[4]**2+cree*4*Math.sin((Math.atan2(x[0],x[1])-N.psi)/2)**2,res:Math.sqrt(e2/wt)/G1}}
+  function resolverN(t){
+    const P=N.pos;if(!P.length)return;P.sort((a,b)=>a.t0-b.t0);const w0=P.map(q=>Math.min(1,q.n/25)*Math.exp(-(t-q.t)/18e4));let m=null;
+    /* Android recalibra la brújula cuando quiere: si las posturas viejas contradicen a las nuevas, se prueba explicarlo todo olvidando las primeras */
+    for(let c=0;c<P.length;c=c<4?c+1:Math.ceil(c*1.3)){let p=0;for(let i=0;i<c;i++)p+=w0[i]*10;if(m&&p>m.costo)break;for(const x0 of N.x?[null,N.x]:[null]){const r=ajusta(P.slice(c),w0.slice(c),x0);if(r&&(!m||r.costo+p<m.costo)){r.costo+=p;r.c=c;m=r}}}
+    if(!m)return;const x=m.x;if(m.c&&m.c===N.corte?++N.veces>10:(N.corte=m.c,N.veces=0,false)){N.pos=P.slice(m.c);N.veces=0;N.corte=0}
+    N.x=x;N.meta=Math.atan2(x[0],x[1]);N.iman=Math.hypot(x[2],x[3],x[4]);N.res=m.res;N.con=m.con;const sg=Math.max(0,Math.min(1,(m.con-.045)/.05))*Math.max(0,Math.min(1,(13-m.res)/5));N.seg=sg>N.seg?N.seg+(sg-N.seg)*.25:sg;
+    const c=Math.min(6,m.con/(1+(m.res/6)**2))*Math.max(0,1-Math.abs(vuelta1(N.meta-N.psi))/(20*G1));cree+=(c-cree)*(c>cree?.02:.004);N.cree=cree;
+    let y=0;for(const q of P)y=Math.max(y,Math.abs(vuelta1(Math.atan2(q.d[0],q.d[1])-N.meta))*Math.min(1,q.n/25));N.peor=y/G1}
+  return N;
+}
+
 /* ---------- Cámara en vivo ---------- */
 /* arrastrar con el dedo: mueve el fantasma, esté o no ajustado con estrellas */
 function correr(dx,dy){
   const a=dx*V.gpp/Math.max(.3,cs(altaz(V.M[2])[0])),b=dy*V.gpp;
   if(V.Q){V.Q=mm3(ejeGiro(V.M[0],b*G),mm3(ejeGiro([0,0,1],a*G),V.Q));V.fij=null;V.ve.clear();cand=null}else{V.cAz-=a;V.cAlt+=b}
+  V.anclado=true
 }
 /* --- Ajuste con las estrellas que ve la cámara --- */
 const cvc=document.createElement('canvas'),cxc=cvc.getContext('2d',{willReadFrequently:true}),POSES=[],CUAD=[],DEF=[];let ojo=null,cand=null,psiL=0,idC=0,vez=0,resolviendo=false;
@@ -1643,7 +1706,7 @@ async function decidir(D,Bg,ty,tx,tyy,s){
   if(dg>2.6){/* algo nuevo o distinto: hay que verlo varias veces en el mismo lugar antes de creerlo */
     if(cand&&Math.hypot(...difGiro(cand.Q,Q))/G<(m.n>2?1.4:2.4)&&cand.ty===ty)cand.c++;else cand={c:1};Object.assign(cand,{Q,ty,t:performance.now()});if(cand.c<(m.n>=5?2:m.n>=3?3:4))return;
   }
-  const primera=!fijo||dg>2.6;cand=null;V.Q=primera?Q:mm3(expGiro(difGiro(Q0,Q).map(v=>v*(m.n>=4?.5:.22))),Q0);V.Qt=ty;psiL=psi??0;V.cAz=V.cAlt=0;V.mano=0;$('vcorr').hidden=true;
+  const primera=!fijo||dg>2.6;cand=null;V.Q=primera?Q:mm3(expGiro(difGiro(Q0,Q).map(v=>v*(m.n>=4?.5:.22))),Q0);V.Qt=ty;psiL=psi??0;V.cAz=V.cAlt=0;V.mano=0;V.anclado=false;$('vcorr').hidden=true;
   V.fij={n:m.n,luna,t:performance.now(),t0:primera?performance.now():V.fij.t0,err:m.err};V.ve=new Set(m.par.map(p=>p[1].j));
   if(primera){V.desl=performance.now();try{navigator.vibrate?.([18,40,30])}catch{}}
   /* zoom real de la lente: se aprende poco a poco y queda guardado */
@@ -1651,15 +1714,25 @@ async function decidir(D,Bg,ty,tx,tyy,s){
   pintarCielo();
 }
 /* qué se le dice a la persona */
+function notaBrujula(){
+  if(!Rg||sinNorte||V.fij)return null;if(V.anclado)return'Norte fijado por ti. La brújula ya no lo mueve.';const m=NO.pos.length,a=performance.now(),s=(a-V.ini)/1000,dudo=NO.peor>18&&NO.seg<.3;
+  if(m>7&&NO.iman>.9&&dudo)return'Hay un imán o metal muy cerca. Quita la funda si es magnética y mueve el teléfono en forma de 8.';
+  if(m<5&&s>2.5&&s<20||dudo)return'Mueve el teléfono despacio en forma de 8 para afinar el norte.';
+  if(NO.peor>18&&Math.abs(vuelta1(NO.meta-NO.psi))>5*G)return'Afinando el norte. Sigue moviendo el teléfono despacio.';
+  if(NO.peor>18){V.corr||=a;if(a-V.corr<9e3)return`Tu brújula se desviaba hasta ${Math.round(NO.peor/5)*5}°. Ya la corregí.`}return null;
+}
+/* datos de los sensores, para revisar un teléfono en particular: se ven al tocar el texto de abajo */
+const datosN=()=>`Giroscopio ${Rg?'sí':'no'}, brújula ${NO.n?'sí':'no'}. Imán ${NO.iman.toFixed(1)}, desvío ${Math.round(NO.peor)}°, posturas ${NO.pos.length}, certeza ${NO.seg.toFixed(1)}, saltos ${NO.saltos}, pantalla ${screen.orientation?.angle??0}°.`;
+$('vnota').onclick=()=>{V.datos=!V.datos;pintarCielo()};
 function notaFijo(){
-  if(V.nota)return[V.nota,''];if(!conVideo())return['Si el fantasma no coincide con el cielo, arrastra la pantalla.',''];if(V.dia)return['Cuando oscurezca, el fantasma se ajustará solo con las estrellas.',''];
+  if(V.datos)return[datosN(),''];if(V.nota)return[V.nota,''];const nb1=notaBrujula();if(nb1&&(!conVideo()||V.dia||(V.nv||0)<2&&!V.anclado))return[nb1,''];if(!conVideo())return['Si el mapa no coincide con el cielo, arrastra la pantalla.',''];if(V.dia)return['Cuando oscurezca, el fantasma se ajustará solo con las estrellas.',''];
   const f=V.fij,a=performance.now();if(f){const v=a-f.t<9e3;return[f.luna&&f.n===1?'Fantasma ajustado con la Luna.':f.n===2?'Fantasma ajustado con 2 estrellas. Con más queda mejor.':f.n===3?'Fantasma ajustado con 3 estrellas. Con más queda mejor.':`Fantasma ajustado con ${f.n} estrellas.`,v?'fijo':'']}
   if(a-(V.mueve||0)<500)return['Muévelo más despacio para reconocer las estrellas.','busca'];if((V.nv||0)<2)return[a-V.busco>14e3?'Casi no veo estrellas. Apunta a las más brillantes o arrastra el fantasma.':'Buscando estrellas para ajustar el fantasma.','busca'];
   return[a-V.busco>16e3?`Veo ${V.nv} puntos, pero aún no sé cuáles son. Apunta a otra parte o arrastra.`:`Veo ${V.nv} puntos. Reconociendo cuáles son.`,'busca'];
 }
 
 /* --- Búsqueda en vivo: el giroscopio da el movimiento y la brújula corrige el norte poco a poco --- */
-let Rg=null,tg=0,psi=null,nb=0,sinNorte=false,flujo=null,quiereCam=true,sesion=0,candadoV=null;
+let NO=crearNorte(),Rg=null,tg=0,psi=null,nb=0,sinNorte=false,flujo=null,quiereCam=true,sesion=0,candadoV=null;
 function matriz(e){const a=e.alpha,b=e.beta,g=e.gamma;return[cs(a)*cs(g)-sen(a)*sen(b)*sen(g),-cs(b)*sen(a),cs(a)*sen(g)+cs(g)*sen(a)*sen(b),cs(g)*sen(a)+cs(a)*sen(b)*sen(g),cs(a)*cs(b),sen(a)*sen(g)-cs(a)*cs(g)*sen(b),-cs(b)*sen(g),sen(b),cs(b)*cs(g)]}
 function componer(R,giroZ,k,ty){
   const fijoQ=V.Q&&V.Qt===ty?giroQ():null;if(V.Q&&!fijoQ)olvidar();
@@ -1672,11 +1745,13 @@ function componer(R,giroZ,k,ty){
   r=n(r);const p=dot(r,u);u=n(u.map((v,i)=>v-p*r[i]));V.M=[r,u,[u[1]*r[2]-u[2]*r[1],u[2]*r[0]-u[0]*r[2],u[0]*r[1]-u[1]*r[0]]];pintarCielo();
 }
 function sensor(e){
-  if(e.alpha==null||e.beta==null)return;const R=matriz(e),abs=e.absolute||e.type==='deviceorientationabsolute',ya=performance.now(),apunta=ty=>{POSES.push({t:ya,R,ty});while(POSES.length>120)POSES.shift()};
-  if(!abs){vigilar(R,.3);Rg=R;tg=ya;apunta('g');if(psi==null){if(ya-V.ini<1500)return;psi=0;sinNorte=true;V.nota='No encuentro el norte. Arrastra hasta que el mapa coincida con el cielo.'}return componer(R,psi,.55,'g')}
-  if(!Rg||ya-tg>400){vigilar(R,1.3);apunta('a');return componer(R,0,.16,'a')}          /* solo hay brújula */
-  const M=(i,j)=>R[3*i]*Rg[3*j]+R[3*i+1]*Rg[3*j+1]+R[3*i+2]*Rg[3*j+2],p=Math.atan2(M(1,0)-M(0,1),M(0,0)+M(1,1));
-  if(psi==null||sinNorte){psi=p;sinNorte=false;V.nota=''}else psi+=Math.atan2(Math.sin(p-psi),Math.cos(p-psi))*(++nb<60?.12:.015);
+  if(e.alpha==null||e.beta==null)return;let R=matriz(e);const abs=e.absolute||e.type==='deviceorientationabsolute',ya=performance.now(),te=e.timeStamp||ya,apunta=ty=>{POSES.push({t:ya,R,ty});while(POSES.length>120)POSES.shift()};
+  if(!abs){Rg=R=NO.gira(R,te);tg=ya;vigilar(R,.3);apunta('g');if(psi==null){if(ya-V.ini<1500)return;psi=NO.psi=0;sinNorte=true;V.nota='No encuentro el norte. Arrastra hasta que el mapa coincida con el cielo.'}return componer(R,psi,.55,'g')}
+  if(Rg&&ya-tg>3000){NO=crearNorte();Rg=psi=null}
+  if(!Rg){vigilar(R,1.3);apunta('a');return componer(R,0,.16,'a')}          /* solo hay brújula */
+  if(sinNorte){sinNorte=false;NO.psi=null;V.nota=''}
+  /* con estrellas reconocidas, o si la persona ya acomodó el mapa, la brújula no lo mueve más */
+  NO.fijo=!!V.Q||V.anclado;NO.brujula(R,te);psi=NO.psi;nb=NO.n;
 }
 async function camara(si){
   const s=sesion;flujo?.getTracks().forEach(t=>t.stop());flujo=null;vid.srcObject=null;vid.hidden=true;$('vcam').setAttribute('aria-pressed',si);
@@ -1775,7 +1850,7 @@ async function abrirVivo(){
   decirB('');
   if(window.claude?.use){try{const p=await claude.use('permissions');if(p){guardado('pide',Date.now());await p.request(['camera','motion']);guardado('pide',0)}}catch{}}
   try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch{}
-  const s=++sesion;Object.assign(V,{vivo:true,exp:0,M:null,nota:'',ini:performance.now(),cAz:0,cAlt:0,mano:0});olvidar();POSES.length=0;V.nv=0;V.desl=0;V.dia=false;Rg=null;psi=null;nb=0;sinNorte=false;halla=false;$('vcorr').hidden=true;
+  const s=++sesion;Object.assign(V,{vivo:true,exp:0,M:null,nota:'',ini:performance.now(),cAz:0,cAlt:0,mano:0,anclado:false,corr:0});olvidar();NO=crearNorte();POSES.length=0;V.nv=0;V.desl=0;V.dia=false;Rg=null;psi=null;nb=0;sinNorte=false;halla=false;$('vcorr').hidden=true;
   cv=$('mapav');cx=cv.getContext('2d');$('vconn').textContent=elegido().n;V.trazo=0;V.hallado=0;$('vivo').hidden=false;$('todo').inert=true;$('vb').classList.remove('ya');poner('vguia','Levanta el teléfono hacia el cielo');poner('vnota','');$('vcerrar').focus();try{history.pushState(null,'')}catch{}
   for(const n of['deviceorientationabsolute','deviceorientation'])addEventListener(n,sensor);
   try{candadoV=await navigator.wakeLock?.request('screen')}catch{}
@@ -1786,7 +1861,7 @@ $('brujula').onclick=$('tomarf').onclick=abrirVivo;
 $('vcerrar').onclick=()=>cerrarVivo();addEventListener('popstate',()=>cerrarVivo());
 $('vcam').onclick=()=>{quiereCam=vid.hidden;V.nota='';camara(quiereCam)};
 $('fan').value=V.fan;$('fan').oninput=e=>{V.fan=+e.target.value;guardado('fan',V.fan);pintarCielo()};
-$('vcorr').onclick=()=>{V.cAz=V.cAlt=0;V.mano=0;olvidar();V.busco=performance.now();$('vcorr').hidden=true};
+$('vcorr').onclick=()=>{V.cAz=V.cAlt=0;V.mano=0;V.anclado=false;olvidar();V.busco=performance.now();$('vcorr').hidden=true};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cerrarHoja('busca');cerrarVivo()}else V.sucio=true});
 
 
