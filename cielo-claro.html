@@ -73,6 +73,9 @@ body:not(.enmapa) .dock::before{content:'';position:fixed;z-index:-1;left:0;righ
 .et{position:absolute;bottom:12px;font-size:13.5px;line-height:1;padding:7px 11px;border-radius:14px;background:rgba(18,8,8,.72);pointer-events:none}.et.i{left:12px}.et.d{right:12px}
 .caja>.red{position:absolute;top:10px;right:10px}
 .prog{position:absolute;inset:auto 12px 12px;background:rgba(18,8,8,.94);border:1px solid var(--linea);border-radius:18px;padding:12px 16px;line-height:1.35}
+/* estado del ajuste con estrellas */
+#vnota[data-e=busca]::before,#vnota[data-e=fijo]::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px;background:#ffe08a}#vnota[data-e=busca]::before{background:none;border:1.500px solid #ffe08a}#vnota[data-e=fijo]{color:#ffe9b8}
+@media(prefers-reduced-motion:no-preference){#vnota[data-e=busca]::before{animation:busca 1.1s ease-in-out infinite}@keyframes busca{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.25);opacity:1}}#vnota[data-e=fijo]::before{animation:late .5s cubic-bezier(.3,1.7,.5,1)}}
 /* marca de agua */
 .firma{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 0 0;font-size:13px;line-height:1.2;letter-spacing:.02em;color:var(--ink);opacity:.5}.firma i{width:1px;height:15px;background:currentColor}#inf .firma{margin:12px 0 -8px;pointer-events:none}
 .fauto{width:100%}.fauto b{color:var(--ac)}.fauto .barra{display:block;height:4px;border-radius:2px;overflow:hidden}.fauto .barra i{width:100%;transform:scaleX(0);transform-origin:0 50%;transition:transform .13s linear}
@@ -176,16 +179,17 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
   <div class="col">
     <div class="tres" id="tres"><button id="tomarf" class="pr"><span class="c"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></span>Tomar</button><label class="arch" id="larch"><span class="c"><svg class="i" viewBox="0 0 24 24"><path d="M12 4 3 9l9 5 9-5zM4.500 13 12 17.200 19.500 13M4.500 16.800 12 21l7.500-4.200"/></svg></span>Elegir<input type="file" id="arch" accept="image/*" multiple aria-label="Elegir fotos"></label><button id="guardar" disabled><span class="c"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg></span><span id="tguardar">Guardar</span></button><button id="compartir" disabled hidden><span class="c"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500 12 3.500l4 4M6 11v9h12v-9"/></svg></span><span id="tcompartir">Compartir</span></button></div>
     <div class="cent"><p id="pie">Ejemplo simulado de Orión, no es una foto real.</p><p id="reconoce" class="reco" role="status" hidden></p><p class="s p" id="consejo"></p><p class="p" id="aviso" role="status" hidden></p>
-      <div class="fila" style="justify-content:center;margin-top:10px"><button class="bt ch" id="lineas" aria-pressed="true" hidden>Constelaciones</button><button class="bt ch" id="paisaje" aria-pressed="true" hidden>Paisaje al natural</button></div></div>
+      <div class="fila" style="justify-content:center;flex-wrap:wrap;margin-top:10px"><button class="bt ch" id="lineas" aria-pressed="true" hidden>Constelaciones</button><button class="bt ch" id="paisaje" aria-pressed="true" hidden>Paisaje al natural</button><button class="bt" id="masd" hidden>Más detalle con drizzle</button></div></div>
     <div class="seg dosb" id="modos" role="group" aria-label="Qué hacer con las fotos" hidden><button data-m="nitido">Cielo nítido</button><button data-m="rastros">Rastros de estrellas</button></div>
     <div class="seg" id="estilos" role="group" aria-label="Estilo"></div>
     <div id="mias" hidden><h3 class="tit">Mis fotos</h3><p class="s p" style="margin:0 0 8px">Se guardan solas en este teléfono.</p><div class="desl" id="galeria"></div></div>
     <div>
       <details><summary>Ajustar a mano</summary><div><div class="desl" id="cuales" role="group" aria-label="Qué ajustar"></div><div class="val"><label for="ajuste" class="s p" id="ajd"></label><span class="ox" id="ajv"></span></div><input type="range" id="ajuste" min="0" max="100">
-        <div class="fila"><label for="res" class="s">Tamaño</label><select id="res"><option value="1600">Rápido, 1600 px</option><option value="2400" selected>Bueno, 2400 px</option><option value="4000">Máximo, 4000 px (lento)</option></select></div></div></details>
+        <div class="fila"><label for="res" class="s">Tamaño</label><select id="res"><option value="1600">Rápido, 1600 px</option><option value="2400" selected>Bueno, 2400 px</option><option value="4000">Máximo, con drizzle (lento)</option></select></div></div></details>
       <details id="que" hidden><summary>Qué hice con tus fotos</summary><div><ul id="quel"></ul></div></details>
       <details><summary>Ayuda</summary><div>
         <h3 style="margin-top:0">¿Una foto o varias?</h3><p>Varias distintas, siempre que puedas. El grano cambia en cada foto y las estrellas no: con 12, el grano baja unas 3.5 veces y salen estrellas que antes tapaba. Con una sola se limpia el grano y quedan las estrellas con señal clara; no aparece nada que la foto no captó. Copiar la misma foto no suma, y si repites alguna la descarto.</p>
+        <h3>Drizzle: más detalle</h3><p>El cielo gira, así que en cada foto las estrellas caen en otra fracción de pixel. El drizzle usa eso para armar una imagen con más pixeles y separar estrellas muy juntas. Necesita 6 fotos o más. Si tus fotos son pequeñas se usa solo; si son grandes, toca «Más detalle con drizzle»: tarda como el doble.</p>
         <h3>Rastros de estrellas</h3><p>Con las mismas fotos seguidas, sin mover el teléfono, se dibuja el camino de cada estrella mientras gira el cielo. Hacen falta muchas: con 60 ya se nota.</p>
         <h3>Reconocer el cielo</h3><p>Compara la posición de las estrellas de tu foto con un catálogo de más de 2 000 estrellas. No usa la fecha ni tu ubicación, y si no está seguro no dibuja nada.</p>
         <h3>Cómo las mejora</h3><p>Todo sale de tus fotos: no usa IA ni agrega estrellas. Mide el centro de cada estrella en fracciones de pixel, corrige el lente, aparta los defectos del sensor, descarta satélites y aviones, y combina cada pixel según qué tan buena es cada foto. Luego mide la forma real de tus estrellas para redondearlas, y solo conserva lo que supera con claridad al grano medido en tu propia foto. El color se calibra con el que tienen esas estrellas en el catálogo. Los únicos efectos añadidos son «Destacar» y las líneas de las constelaciones, y los dos se pueden quitar. Tus fotos no salen del teléfono.</p></div></details>
@@ -217,7 +221,7 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
 <div class="hoja" id="tuto" role="dialog" aria-label="Cómo usar Cielo claro" hidden><div>
   <div class="pasos" id="pasos">
     <article><svg viewBox="0 0 320 186" aria-hidden="true"><g class="dib" stroke="#ff7a50" stroke-width="3" fill="none" stroke-linejoin="round"><path pathLength="1" d="m128 34 16 52-20 62M200 44l-34 48 28 56M144 86l11 3 11 3M128 34l72 10M124 148l70 0"/></g><g fill="#fff1e8"><circle cx="128" cy="34" r="6" fill="#ffb27a"/><circle cx="200" cy="44" r="4.500"/><circle cx="144" cy="86" r="4"/><circle cx="155" cy="89" r="4"/><circle cx="166" cy="92" r="4"/><circle cx="124" cy="148" r="4.500"/><circle cx="194" cy="148" r="6"/><circle cx="60" cy="40" r="2"/><circle cx="262" cy="120" r="2.200"/><circle cx="84" cy="122" r="1.800"/><circle cx="248" cy="38" r="1.800"/></g><path d="m44 78-14 14 14 14M276 78l14 14-14 14" stroke="#ffb196" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Elige qué buscar</h2><p>Toca cualquier estrella, planeta o figura del mapa, usa las flechas, o toca el nombre para ver la lista completa. Debajo dice hacia dónde mirar y a qué hora se ve mejor.</p></article>
-    <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="112" y="6" width="96" height="174" rx="16" fill="#ff8a58"/><rect x="119" y="14" width="82" height="158" rx="10" fill="#1a0908"/><g stroke="#ff7a50" stroke-width="2.500" fill="none"><path d="m142 52 10 26-12 32M180 58l-18 23 14 32M152 78l10 3M142 52l38 6M140 110l36 3" opacity=".75"/></g><g fill="#fff1e8"><circle cx="142" cy="52" r="3.500"/><circle cx="180" cy="58" r="3"/><circle cx="152" cy="78" r="2.500"/><circle cx="162" cy="81" r="2.500"/><circle cx="140" cy="110" r="3"/><circle cx="176" cy="113" r="3.500"/></g><circle cx="142" cy="52" r="8" fill="none" stroke="#ffe08a" stroke-width="1.800"/><circle cx="176" cy="113" r="8" fill="none" stroke="#ffe08a" stroke-width="1.800"/><circle cx="160" cy="150" r="10" fill="none" stroke="#fff1e8" stroke-width="2.500"/><circle cx="160" cy="150" r="6" fill="#fff1e8"/><path class="flo" d="M228 94q34-4 44-40M272 54l-12 9M272 54l4 14" stroke="#ffb196" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Abre la cámara</h2><p>Levanta el teléfono y sigue la indicación hasta llegar. Encima verás, como un fantasma, el cielo que debería salir. Un círculo amarillo marca cada estrella que la cámara sí ve.</p></article>
+    <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="112" y="6" width="96" height="174" rx="16" fill="#ff8a58"/><rect x="119" y="14" width="82" height="158" rx="10" fill="#1a0908"/><g stroke="#ff7a50" stroke-width="2.500" fill="none"><path d="m142 52 10 26-12 32M180 58l-18 23 14 32M152 78l10 3M142 52l38 6M140 110l36 3" opacity=".75"/></g><g fill="#fff1e8"><circle cx="142" cy="52" r="3.500"/><circle cx="180" cy="58" r="3"/><circle cx="152" cy="78" r="2.500"/><circle cx="162" cy="81" r="2.500"/><circle cx="140" cy="110" r="3"/><circle cx="176" cy="113" r="3.500"/></g><circle cx="142" cy="52" r="8" fill="none" stroke="#ffe08a" stroke-width="1.800"/><circle cx="176" cy="113" r="8" fill="none" stroke="#ffe08a" stroke-width="1.800"/><circle cx="160" cy="150" r="10" fill="none" stroke="#fff1e8" stroke-width="2.500"/><circle cx="160" cy="150" r="6" fill="#fff1e8"/><path class="flo" d="M228 94q34-4 44-40M272 54l-12 9M272 54l4 14" stroke="#ffb196" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Abre la cámara</h2><p>Levanta el teléfono y sigue la indicación hasta llegar. Encima verás, como un fantasma, el cielo que debería salir. En cuanto la cámara distingue dos estrellas brillantes o la Luna, el fantasma se acomoda solo justo encima de ellas.</p></article>
     <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="60" y="14" width="200" height="150" rx="6" fill="#200b0a" stroke="#c9735a" stroke-width="6"/><path d="M160 17v144M63 86h194" stroke="#c9735a" stroke-width="4"/><g fill="#ffe9dc"><circle cx="92" cy="40" r="2.400"/><circle cx="124" cy="62" r="1.800"/><circle cx="196" cy="36" r="2.800"/><circle cx="232" cy="62" r="1.800"/><circle cx="218" cy="112" r="2"/><circle cx="84" cy="122" r="1.800"/><circle cx="112" cy="106" r="2.200"/></g><path d="M40 164h240v12H40z" fill="#c9735a"/><path d="M40 176h240v5H40z" fill="#7d3527"/><path d="M126 163 150 74q2-7 9-5l34 9q7 2 5 9l-24 76z" fill="#ff8a58"/><path d="m134 163 22-82q1-4 5-3l27 7q4 1 3 5l-21 73z" fill="#3a130d"/><path d="M198 88q1-7-5-9l-6-2 0 0-24 86h11z" fill="#e2543a"/></svg><h2>Deja fijo el teléfono</h2><p>Para tomar fotos, apóyalo en una ventana grande, un trípode o algo firme y toca el botón blanco. Cuando quede quieto empiezo solo: ajusto la cámara, tomo 12 fotos, las mejoro y suena una campana al terminar.</p></article>
     <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="70" y="14" width="180" height="158" rx="12" fill="#1a0908" stroke="#c9735a" stroke-width="5"/><path d="M73 150q40-34 78-14t96-12v34q0 11-11 11H84q-11 0-11-11z" fill="#5a2418"/><g class="dib" stroke="#ff7a50" stroke-width="2.800" fill="none" stroke-linejoin="round"><path pathLength="1" d="m128 38 12 30-14 36M188 46l-24 24 18 38M140 68l24 2M128 38l60 8M126 104l56 4"/></g><g fill="#fff1e8"><circle cx="128" cy="38" r="4.500" fill="#ffb27a"/><circle cx="188" cy="46" r="3.500"/><circle cx="140" cy="68" r="3"/><circle cx="152" cy="69" r="3"/><circle cx="164" cy="70" r="3"/><circle cx="126" cy="104" r="3.500"/><circle cx="182" cy="108" r="4.500"/><circle cx="222" cy="78" r="1.800"/><circle cx="94" cy="60" r="1.800"/><circle cx="216" cy="34" r="1.600"/></g></svg><h2>Mira qué salió</h2><p>En Fotos trae las tuyas con Elegir. La app las limpia, reconoce la constelación y la dibuja encima. También hace rastros de estrellas, y todo queda en Mis fotos.</p></article>
     <article><svg viewBox="0 0 320 186" aria-hidden="true"><g fill="none" stroke-width="17"><path d="M50 158A110 110 0 0 1 64 104" stroke="#4a1d16"/><path d="M67 99A110 110 0 0 1 150 48.500" stroke="#ffd2ba"/><path d="M156 48A110 110 0 0 1 253 99" stroke="#8a4031"/><path d="M256 104A110 110 0 0 1 270 158" stroke="#4a1d16"/></g><circle cx="160" cy="130" r="26" fill="#4a1d16"/><path d="M160 104a26 26 0 0 0 0 52 20 26 0 0 1 0-52z" fill="#fff1e8"/></svg><h2>Escoge una buena noche</h2><p>Noches recomienda los mejores días del próximo mes para tu lugar, con nubes, Luna y horas oscuras. Agrégalos a tu calendario para no olvidarlos.</p></article>
@@ -444,15 +448,50 @@ function pasadaB(q){
   if(!E.ml)refB();const{ml,mv}=E,m=[];for(let i=0;i<n;i+=Math.max(1,n/12000|0))if(D[i]===0&&Math.abs(ml[i])<4*q.sl)m.push(Math.abs(VR[i]+VG[i]+VB[i]-ml[i]));
   const s=Math.max(1e-6,1.4826*med(m)),s2=s*s,sb=s2/Math.max(3e-3,q.niv);
   for(let i=0;i<n;i++)if(D[i]===0){const l=ml[i];D[i]=(VR[i]+VG[i]+VB[i]-l)/Math.sqrt(s2+(l>0?sb*l:0)+mv[i])}
-  let qu=0,to=0;
+  let qu=0,to=0;const rz=q.marca?new Uint8Array((n>>3)+1):null;if(rz)(E.rz||=new Map()).set(q.k,rz);
   for(let y=0,i=0;y<y1-y0;y++)for(let x=0;x<w;x++,i++){const d=D[i];if(d!==d)continue;let v=0,c=0;if(x&&x<w-1&&y&&y<y1-y0-1){for(let e=-w;e<=w;e+=w)for(let k=-1;k<=1;k++){const u=D[i+e+k];if(u===u){v+=u;c++}}v=c>5?1.75*v/c:0}
-    const a=Math.max(Math.abs(d),Math.abs(v)),z=a<=2.8?1:a>=4.6?0:1-ss(2.8,4.6,a),u=p*z;to++;if(z<.5)qu++;SR[i]+=u*VR[i];SG[i]+=u*VG[i];SB[i]+=u*VB[i];WW[i]+=u}
+    const a=Math.max(Math.abs(d),Math.abs(v)),z=a<=2.8?1:a>=4.6?0:1-ss(2.8,4.6,a),u=p*z;to++;if(z<.5){qu++;if(rz){rz[i>>3]|=1<<(i&7);if(a>4.6){if(x)rz[i-1>>3]|=1<<(i-1&7);if(x<w-1)rz[i+1>>3]|=1<<(i+1&7);if(y)rz[i-w>>3]|=1<<(i-w&7);if(i+w<n)rz[i+w>>3]|=1<<(i+w&7)}}}SR[i]+=u*VR[i];SG[i]+=u*VG[i];SB[i]+=u*VB[i];WW[i]+=u}
   Z.q+=qu;Z.t+=to;return s;
 }
-function finB({tot}){const{n}=E,{S:[R,G,B],W,V,q,t}=E.B,C=new Uint8Array(n),Y=new Uint8Array(n);for(let i=0;i<n;i++){const p=W[i];C[i]=Math.min(255,255*V[i]/tot+.5);if(p>1e-6*tot){R[i]/=p;G[i]/=p;B[i]/=p;Y[i]=1}else{const j=i+(E.y0-E.mu.y0)*E.w;R[i]=E.mu.R[j]||0;G[i]=E.mu.G[j]||0;B[i]=E.mu.B[j]||0}}
+function finB({tot,sigue}){const{n}=E,{S:[R,G,B],W,V,q,t}=E.B,C=new Uint8Array(n),Y=new Uint8Array(n);for(let i=0;i<n;i++){const p=W[i];C[i]=Math.min(255,255*V[i]/tot+.5);if(p>1e-6*tot){R[i]/=p;G[i]/=p;B[i]/=p;Y[i]=1}else{const j=i+(E.y0-E.mu.y0)*E.w;R[i]=E.mu.R[j]||0;G[i]=E.mu.G[j]||0;B[i]=E.mu.B[j]||0}}
   /* alrededor de una estrella quemada la interpolación fina deja rizos: ahí no puede salirse del rango del promedio simple, que no los tiene */
   {const m=E.mu,W=E.w,H=m.h,N=W*H;let Q=new Float32Array(N),hay=false;for(let i=0;i<N;i++)if(m.R[i]>.55||m.G[i]>.55||m.B[i]>.55){Q[i]=1;hay=true}if(hay){const K=6,T=new Float32Array(N);for(let y=0;y<H;y++){let u=-99;for(let x=0;x<W;x++){if(Q[y*W+x])u=x;if(x-u<=K)T[y*W+x]=1}u=1e9;for(let x=W-1;x>=0;x--){if(Q[y*W+x])u=x;if(u-x<=K)T[y*W+x]=1}}Q=T.slice();for(let q=1;q<=K;q++)for(let y=0;y<H;y++)for(const z of[y-q,y+q])if(z>=0&&z<H)for(let x=0,i=y*W,j=z*W;x<W;x++,i++,j++)if(T[j])Q[i]=1;Q=suavePaso(Q,W,H,1);const mo=(E.y0-m.y0)*W;const A3=[[R,m.R],[G,m.G],[B,m.B]];for(let i=0;i<n;i++){const j=i+mo;if(Q[j]<.01||!Y[i]||j<W+1||j>=N-W-1)continue;for(const[o,q]of A3){let a=1e9,b=-1e9;for(let e=-W;e<=W;e+=W)for(let k=-1;k<=1;k++){const v=q[j+e+k];if(v<a)a=v;if(v>b)b=v}const t=.06*(b-a)+.0008;if(o[i]<a-t)o[i]=a-t;else if(o[i]>b+t)o[i]=b+t}}}}
-  E=null;return{R,G,B,C,Y,quita:t?q/t:0}}
+  if(sigue){E.B=E.bp=E.bv=E.mu=E.ml=E.mv=null;E.fr.clear()}else E=null;return{R,G,B,C,Y,quita:t?q/t:0}}
+/* ---------- Drizzle iterativo: parte de la combinación normal llevada a una malla más fina y le pregunta a cada pixel original
+   cuánto se equivoca ahí. Esa diferencia, encogida a su lugar exacto, se deja caer sobre la malla y la corrige. Como el cielo gira, cada foto
+   cae en otra fracción de pixel y entre todas aparece un detalle que ninguna tiene sola. No se inventa nada: solo se corrige con pixeles reales ---------- */
+const MD=10;
+function iniD({W,H,Y0,Y1,z,p,X}){const n=W*(Y1-Y0),a=Math.max(0,Y0-MD),b=Math.min(H,Y1+MD);let hot=null;if(E.fijo&&E.fijo.idx.length){hot=new Uint8Array((E.w*E.h>>3)+1);for(const i of E.fijo.idx)hot[i>>3]|=1<<(i&7)}
+  const C=X.map(A=>{const c=A.slice();spline(c,W,b-a);return c});E.Z={W,H,Y0,Y1,z,p,a,b,X,C,S:[0,1,2].map(()=>new Float32Array(n)),T:new Float32Array(n),hot};return n}
+function pasadaD(q){
+  const{w,h,y0,n}=E,{W,Y0,Y1,z,p,a:XA,b:XB,C:[CR,CG,CB],S:[SR,SG,SB],T,hot}=E.Z,XH=XB-XA,{px,w2,h2,s0,s1,gw,gh,ix:MX,iy:MY,mp}=q,e=w2/w,ie=1/e,ia=1/q.a,J=E.fijo,rz=E.rz?.get(q.k),mk=mp?1/mp.k:0,hs=.5*p*z*ie,b=[0,1,2].map(()=>new Float32Array(w2)),pe=q.peso/(4*hs*hs);
+  for(let yy=s0;yy<s1;yy++){
+    const yw=(yy+.5)*ie-.5,yr=Math.max(0,Math.min(h-1,yw+.5|0)),v=Math.max(0,yw)/PASO,j=Math.min(gh-2,v|0),f=yw/PASO-j;for(let c=0;c<3;c++)filaFondo(q.fondo,c,yy,w2,h2,b[c]);
+    const f0=J?J.fi[0][yr]:0,f1=J?J.fi[1][yr]:0,f2=J?J.fi[2][yr]:0;
+    for(let g=0;g<gw-1;g++){
+      const a=j*gw+g,X0=MX[a]*(1-f)+MX[a+gw]*f,X1=MX[a+1]*(1-f)+MX[a+gw+1]*f,V0=MY[a]*(1-f)+MY[a+gw]*f,V1=MY[a+1]*(1-f)+MY[a+gw+1]*f,x0=g?Math.ceil((g*PASO+.5)*e-.5):0,x1=Math.min(w2,g===gw-2?w2:Math.ceil(((g+1)*PASO+.5)*e-.5));
+      /* si esta celda no cae en mi franja, se salta entera */
+      const la=(Math.min(V0,V1)+.5)*z-3,lb=(Math.max(V0,V1)+.5)*z+3;if(lb<Y0||la>Y1)continue;
+      for(let xx=x0,i4=4*((yy-s0)*w2+x0);xx<x1;xx++,i4+=4){
+        const xw=(xx+.5)*ie-.5,t=xw/PASO-g,rx=X0+(X1-X0)*t,ry=V0+(V1-V0)*t,X=(rx+.5)*z-.5,Y=(ry+.5)*z-.5;if(Y+hs<Y0-.5||Y-hs>Y1-.5||X<1||X>W-2.01)continue;
+        const xr=Math.max(0,Math.min(w-1,xw+.5|0));if(hot){const k=yr*w+xr;if(hot[k>>3]>>(k&7)&1)continue}
+        if(mp&&mp.m[Math.max(0,Math.min(mp.h-1,yw*mk|0))*mp.w+Math.max(0,Math.min(mp.w-1,xw*mk|0))])continue;
+        if(rz){const qx=rx+.5|0,qy=(ry+.5|0)-y0;if(qx>=0&&qx<w&&qy>=0){const k=qy*w+qx;if(k<n&&rz[k>>3]>>(k&7)&1)continue}}
+        /* lo que la imagen actual predice en ese punto exacto */
+        const Yb=Y-XA;if(Yb<1||Yb>XH-2.01)continue;const ix=X|0,iy=Yb|0,fx=X-ix,gy=Yb-iy,ax=1-fx,by=1-gy,c0=ax*ax*ax/6,c3=fx*fx*fx/6,c1=2/3-fx*fx*(2-fx)/2,c2=1-c0-c1-c3,d0=by*by*by/6,d3=gy*gy*gy/6,d1=2/3-gy*gy*(2-gy)/2,d2=1-d0-d1-d3,k0=(iy-1)*W+ix-1,k1=k0+W,k2=k1+W,k3=k2+W;
+        const r=(LIN[px[i4]]-b[0][xx]-f0-(J?J.co[0][xr]:0))*ia-(d0*(c0*CR[k0]+c1*CR[k0+1]+c2*CR[k0+2]+c3*CR[k0+3])+d1*(c0*CR[k1]+c1*CR[k1+1]+c2*CR[k1+2]+c3*CR[k1+3])+d2*(c0*CR[k2]+c1*CR[k2+1]+c2*CR[k2+2]+c3*CR[k2+3])+d3*(c0*CR[k3]+c1*CR[k3+1]+c2*CR[k3+2]+c3*CR[k3+3])),
+          gg=(LIN[px[i4+1]]-b[1][xx]-f1-(J?J.co[1][xr]:0))*ia-(d0*(c0*CG[k0]+c1*CG[k0+1]+c2*CG[k0+2]+c3*CG[k0+3])+d1*(c0*CG[k1]+c1*CG[k1+1]+c2*CG[k1+2]+c3*CG[k1+3])+d2*(c0*CG[k2]+c1*CG[k2+1]+c2*CG[k2+2]+c3*CG[k2+3])+d3*(c0*CG[k3]+c1*CG[k3+1]+c2*CG[k3+2]+c3*CG[k3+3])),
+          bb=(LIN[px[i4+2]]-b[2][xx]-f2-(J?J.co[2][xr]:0))*ia-(d0*(c0*CB[k0]+c1*CB[k0+1]+c2*CB[k0+2]+c3*CB[k0+3])+d1*(c0*CB[k1]+c1*CB[k1+1]+c2*CB[k1+2]+c3*CB[k1+3])+d2*(c0*CB[k2]+c1*CB[k2+1]+c2*CB[k2+2]+c3*CB[k2+3])+d3*(c0*CB[k3]+c1*CB[k3+1]+c2*CB[k3+2]+c3*CB[k3+3]));
+        const xa=X-hs,xb=X+hs,ya=Y-hs,yb=Y+hs,i0=Math.max(0,Math.round(xa)),i1=Math.min(W-1,Math.round(xb)),j0=Math.max(Y0,Math.round(ya)),j1=Math.min(Y1-1,Math.round(yb));
+        for(let jj=j0;jj<=j1;jj++){const oy=Math.min(yb,jj+.5)-Math.max(ya,jj-.5);if(oy<=0)continue;for(let ii=i0;ii<=i1;ii++){const ox=Math.min(xb,ii+.5)-Math.max(xa,ii-.5);if(ox<=0)continue;const k=(jj-Y0)*W+ii,u=pe*ox*oy;SR[k]+=u*r;SG[k]+=u*gg;SB[k]+=u*bb;T[k]+=u}}
+      }
+    }
+  }
+  return 1;
+}
+/* suma la corrección; donde cayeron muy pocos pixeles la corrección se apaga y queda la combinación normal */
+function finD({piso}){const{W,Y0,Y1,a,X,S,T}=E.Z,n=T.length,o=(Y0-a)*W,out=X.map((A,c)=>{const s=S[c],r=new Float32Array(n);for(let i=0;i<n;i++){const p=T[i];r[i]=A[i+o]+(p>0?s[i]/p*ss(0,piso,p):0)}return r});E=null;return{R:out[0],G:out[1],B:out[2]}}
+
 
 /* ---------- Transformada wavelet «à trous»: separa la imagen por tamaño de detalle ---------- */
 function suavePaso(A,w,h,s){
@@ -477,37 +516,37 @@ function marcar(L,{R,G,B},w,h,est){
 /* con pocas fotos no se puede ver qué se repite, pero un pixel caliente se delata: es más angosto que cualquier estrella y de un solo color. Se rellena con sus vecinos */
 function curar({R,G,B},w,h,est){let c=0;for(const e of est){if(!e.cal)continue;const ix=Math.round(e.x),iy=Math.round(e.y);if(ix<6||iy<6||ix>=w-6||iy>=h-6)continue;c++;for(const A of[R,G,B]){const a=[];for(let q=-5;q<=5;q++)for(let p=-5;p<=5;p++){const d=p*p+q*q;if(d>=12&&d<=26)a.push(A[(iy+q)*w+ix+p])}const b=med(a);for(let q=-3;q<=3;q++)for(let p=-3;p<=3;p++)if(p*p+q*q<=10){const i=(iy+q)*w+ix+p,f=1-ss(2.3,3.3,Math.hypot(p,q));A[i]+=f*(b-A[i])}}}return c}
 /* ---------- Forma real de las estrellas, medida en la propia foto por zonas y por color ---------- */
-const NF=32;
+/* tamaño de la ventana de medida: crece con la foto, para que a cualquier tamaño se vea la misma porción de cielo */
+let EF=1,RF=8,MF=17,NF=32;const escalaForma=u=>{EF=Math.max(1,u);RF=Math.round(8*EF);MF=2*RF+1;NF=EF>1.05?48:32};
 function fur(re,im,inv){const n=NF,c=[],s=[];for(let i=0;i<n;i++){c.push(Math.cos(2*Math.PI*i/n));s.push((inv?1:-1)*Math.sin(2*Math.PI*i/n))}const pasa=()=>{const a=new Float64Array(n*n),b=new Float64Array(n*n);for(let y=0;y<n;y++)for(let k=0;k<n;k++){let p=0,q=0;for(let x=0;x<n;x++){const t=x*k%n,u=re[y*n+x],v=im[y*n+x];p+=u*c[t]-v*s[t];q+=u*s[t]+v*c[t]}a[k*n+y]=p;b[k*n+y]=q}re=a;im=b};pasa();pasa();if(inv)for(let i=0;i<n*n;i++){re[i]/=n*n;im[i]/=n*n}return[re,im]}
 const catm=f=>[-.5*f+f*f-.5*f*f*f,1-2.5*f*f+1.5*f*f*f,.5*f+2*f*f-1.5*f*f*f,-.5*f*f+.5*f*f*f];
 function recorte(A,w,x,y,R){const n=2*R+1,o=new Float32Array(n*n),ix=Math.floor(x),iy=Math.floor(y),a=catm(x-ix),b=catm(y-iy);for(let q=-R;q<=R;q++)for(let p=-R;p<=R;p++){let v=0;for(let j=0;j<4;j++){let s=0;const k=(iy+q+j-1)*w+ix+p-1;for(let i=0;i<4;i++)s+=a[i]*A[k+i];v+=b[j]*s}o[(q+R)*n+p+R]=v}return o}
-const RF=8,MF=2*RF+1;
 /* aísla estrellas limpias, las centra y las promedia descartando las raras */
 function medirForma(P,L,w,h,est,sg){
   const lim=.62*Math.max(.05,Math.min(1,Math.max(...est.slice(0,8).map(e=>e.pk)))),B=[];
-  for(const e of est){if(B.length>=260)break;if(!e.fino||!e.an||e.cal||e.ra||e.pk>lim||e.a<10*sg)continue;if(e.x<RF+4||e.y<RF+4||e.x>w-RF-5||e.y>h-RF-5)continue;let libre=true;for(const q of est)if(q!==e&&q.a>.07*e.a&&(q.x-e.x)**2+(q.y-e.y)**2<196){libre=false;break}if(libre)B.push(e)}
+  for(const e of est){if(B.length>=260)break;if(!e.fino||!e.an||e.cal||e.ra||e.pk>lim||e.a<10*sg)continue;if(e.x<RF+4||e.y<RF+4||e.x>w-RF-5||e.y>h-RF-5)continue;let libre=true;for(const q of est)if(q!==e&&q.a>.07*e.a&&(q.x-e.x)**2+(q.y-e.y)**2<196*EF*EF){libre=false;break}if(libre)B.push(e)}
   if(B.length<6)return null;
-  const S=B.map(e=>{const c=P.map(A=>recorte(A,w,e.x,e.y,RF)),v=c.map(K=>{const a=[];for(let i=0;i<MF*MF;i++){const p=i%MF-RF,q=(i/MF|0)-RF;if(p*p+q*q>=(RF-1.2)**2)a.push(K[i])}const b=med(a);let f=0;for(let i=0;i<MF*MF;i++){K[i]-=b;const p=i%MF-RF,q=(i/MF|0)-RF;if(p*p+q*q<=(RF-2)**2)f+=K[i]}return f});for(let k=0;k<3;k++)for(let i=0;i<MF*MF;i++)c[k][i]/=Math.max(1e-6,v[k]);return{c,v,X:e.x/w,Y:e.y/h,p:Math.min(1,e.a/(70*sg))**1.5,ok:v.every(z=>z>0)}}).filter(s=>s.ok);
+  const S=B.map(e=>{const c=P.map(A=>recorte(A,w,e.x,e.y,RF)),v=c.map(K=>{const a=[];for(let i=0;i<MF*MF;i++){const p=i%MF-RF,q=(i/MF|0)-RF;if(p*p+q*q>=(RF-1.2*EF)**2)a.push(K[i])}const b=med(a);let f=0;for(let i=0;i<MF*MF;i++){K[i]-=b;const p=i%MF-RF,q=(i/MF|0)-RF;if(p*p+q*q<=(RF-2*EF)**2)f+=K[i]}return f});for(let k=0;k<3;k++)for(let i=0;i<MF*MF;i++)c[k][i]/=Math.max(1e-6,v[k]);return{c,v,X:e.x/w,Y:e.y/h,p:Math.min(1,e.a/(70*sg))**1.5,ok:v.every(z=>z>0)}}).filter(s=>s.ok);
   if(S.length<6)return null;
   const media=(cx,cy,an,prev,k0)=>{let pes=S.map(s=>s.p*(an?Math.exp(-((s.X-cx)**2+(s.Y-cy)**2)/2/an/an):1)),M=null;for(let v=0;v<3;v++){M=[0,1,2].map(()=>new Float64Array(MF*MF));let t=k0;if(prev)for(let k=0;k<3;k++)for(let i=0;i<MF*MF;i++)M[k][i]=k0*prev[k][i];S.forEach((s,j)=>{if(!pes[j])return;t+=pes[j];for(let k=0;k<3;k++)for(let i=0;i<MF*MF;i++)M[k][i]+=pes[j]*s.c[k][i]});for(const A of M)for(let i=0;i<MF*MF;i++)A[i]/=t;if(v<2){const re=S.map(s=>{let e=0;for(let k=0;k<3;k++)for(let i=0;i<MF*MF;i++)e+=(s.c[k][i]-M[k][i])**2;return e*s.p}),l=3*med(re.slice());pes=pes.map((p,j)=>re[j]>l?0:p)}}return M};
   const G=media(0,0,0,null,0),Z=[];if(S.length>=24)for(let q=0;q<3;q++)for(let p=0;p<3;p++)Z.push(media(p/2,q/2,.2,G,.35));else for(let i=0;i<9;i++)Z.push(G);
   return{Z,n:S.length};
 }
 /* filtro que lleva la forma medida a una estrella redonda y pequeña, igual en los tres colores; el límite evita inflar el grano */
-function filtroForma(P,sd,tope){
-  const n=NF,r=new Float64Array(n*n),t=new Float64Array(n*n);let sp=0;for(let q=-RF;q<=RF;q++)for(let p=-RF;p<=RF;p++){const d=Math.hypot(p,q),v=P[(q+RF)*MF+p+RF]*(d<=4.5?1:d>=RF?0:.5+.5*Math.cos(Math.PI*(d-4.5)/(RF-4.5)));r[((q+n)%n)*n+(p+n)%n]=v;sp+=v}
+function filtroForma(P,sd,tope,lo0=1e-5){
+  const n=NF,r=new Float64Array(n*n),t=new Float64Array(n*n);let sp=0;for(let q=-RF;q<=RF;q++)for(let p=-RF;p<=RF;p++){const d=Math.hypot(p,q),v=P[(q+RF)*MF+p+RF]*(d<=4.5*EF?1:d>=RF?0:.5+.5*Math.cos(Math.PI*(d-4.5*EF)/(RF-4.5*EF)));r[((q+n)%n)*n+(p+n)%n]=v;sp+=v}
   let st=0;for(let q=-n/2;q<n/2;q++)for(let p=-n/2;p<n/2;p++){const v=Math.exp(-(p*p+q*q)/2/sd/sd);t[((q+n)%n)*n+(p+n)%n]=v;st+=v}for(let i=0;i<n*n;i++){r[i]/=sp;t[i]/=st}
-  const[a,b]=fur(r,new Float64Array(n*n)),[c]=fur(t,new Float64Array(n*n));let lo=1e-5,hi=1,la=0;const energia=l=>{let s=0;for(let i=0;i<n*n;i++){const m=a[i]*a[i]+b[i]*b[i];s+=c[i]*c[i]*m/(m+l)**2}return s/n/n};
+  const[a,b]=fur(r,new Float64Array(n*n)),[c]=fur(t,new Float64Array(n*n));let lo=lo0,hi=1,la=0;const energia=l=>{let s=0;for(let i=0;i<n*n;i++){const m=a[i]*a[i]+b[i]*b[i];s+=c[i]*c[i]*m/(m+l)**2}return s/n/n};
   if(energia(lo)>tope){for(let k=0;k<30;k++){la=Math.sqrt(lo*hi);energia(la)>tope?lo=la:hi=la}la=hi}else la=lo;
   const x=new Float64Array(n*n),y=new Float64Array(n*n);for(let i=0;i<n*n;i++){const m=a[i]*a[i]+b[i]*b[i]+la;x[i]=c[i]*a[i]/m;y[i]=-c[i]*b[i]/m}
-  const[k]=fur(x,y,true),R=RF,o=new Float32Array(MF*MF);let s=0;for(let q=-R;q<=R;q++)for(let p=-R;p<=R;p++){const d=Math.hypot(p,q),v=k[((q+n)%n)*n+(p+n)%n]*(d<=5.5?1:d>=R+.5?0:.5+.5*Math.cos(Math.PI*(d-5.5)/(R-5)));o[(q+R)*MF+p+R]=v;s+=v}for(let i=0;i<o.length;i++)o[i]/=s;return o;
+  const[k]=fur(x,y,true),R=RF,o=new Float32Array(MF*MF);let s=0;for(let q=-R;q<=R;q++)for(let p=-R;p<=R;p++){const d=Math.hypot(p,q),v=k[((q+n)%n)*n+(p+n)%n]*(d<=5.5*EF?1:d>=R+.5?0:.5+.5*Math.cos(Math.PI*(d-5.5*EF)/(R+.5-5.5*EF)));o[(q+R)*MF+p+R]=v;s+=v}for(let i=0;i<o.length;i++)o[i]/=s;return o;
 }
-const anchoF=M=>{let s=0,x=0,y=0,r=0;for(let i=0;i<MF*MF;i++){const p=i%MF-RF,q=(i/MF|0)-RF,g=Math.exp(-(p*p+q*q)/8)*Math.max(0,M[i]);s+=g;x+=g*p;y+=g*q;r+=g*(p*p+q*q)}const v=(r/s-(x*x+y*y)/s/s)/2;return Math.sqrt(Math.max(.2,1/(1/v-1/4)))};
+const anchoF=M=>{let s=0,x=0,y=0,r=0;for(let i=0;i<MF*MF;i++){const p=i%MF-RF,q=(i/MF|0)-RF,g=Math.exp(-(p*p+q*q)/8/EF/EF)*Math.max(0,M[i]);s+=g;x+=g*p;y+=g*q;r+=g*(p*p+q*q)}const v=(r/s-(x*x+y*y)/s/s)/2;return Math.sqrt(Math.max(.2*EF*EF,1/(1/v-1/4/EF/EF)))};
 /* el lente enfoca cada color en un punto algo distinto: mide ese corrimiento en las estrellas y lleva el rojo y el azul sobre el verde */
 function resolver2(A,b){const n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];if(Math.abs(A[i][i])<1e-14)return null;for(let r=i+1;r<n;r++){const k=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=k*A[i][c];b[r]-=k*b[i]}}for(let i=n-1;i>=0;i--){for(let c=i+1;c<n;c++)b[i]-=A[i][c]*b[c];b[i]/=A[i][i]}return b}
 function alinearColores({P,w,h,est,sg}){
   const D=Math.hypot(w,h)/2,B=est.filter(e=>e.fino&&e.an&&!e.cal&&!e.ra&&e.a>12*sg&&e.pk<.93).slice(0,400);if(B.length<8)return{P,c:null};
-  const co=P.map(A=>{const l=B.map(e=>({x:e.x,y:e.y,t:3.4}));afinarCentros(A,w,h,l,1.5);return l}),rad=(X,Y)=>{const q=X*X+Y*Y;return[[1,0,X,X*q],[0,1,Y,Y*q]]},sal=[];
+  const co=P.map(A=>{const l=B.map(e=>({x:e.x,y:e.y,t:3.4}));afinarCentros(A,w,h,l,1.5*EF);return l}),rad=(X,Y)=>{const q=X*X+Y*Y;return[[1,0,X,X*q],[0,1,Y,Y*q]]},sal=[];
   for(const c of[0,2]){
     const O=[];B.forEach((e,i)=>{const a=co[c][i],b=co[1][i];if(a.fino&&b.fino)O.push([(e.x-w/2)/D,(e.y-h/2)/D,a.x-b.x,a.y-b.y,Math.min(1,e.a/(60*sg))])});if(O.length<8){sal.push(null);continue}
     let k=[0,0,0,0],pe=O.map(o=>o[4]);for(let v=0;v<8;v++){const A=Array.from({length:4},()=>[0,0,0,0]),b=[0,0,0,0];O.forEach((o,i)=>rad(o[0],o[1]).forEach((f,z)=>{for(let p=0;p<4;p++){b[p]+=pe[i]*f[p]*o[2+z];for(let q=0;q<4;q++)A[p][q]+=pe[i]*f[p]*f[q]}}));for(let p=0;p<4;p++)A[p][p]+=[.02,.02,.02,.15][p];k=resolver2(A,b)||k;const re=O.map(o=>{const[f,g]=rad(o[0],o[1]);return Math.hypot(o[2]-f.reduce((s,z,i)=>s+z*k[i],0),o[3]-g.reduce((s,z,i)=>s+z*k[i],0))}),s=Math.max(.03,med(re.slice()));pe=O.map((o,i)=>o[4]/(1+(re[i]/2/s)**2))}
@@ -518,37 +557,40 @@ function alinearColores({P,w,h,est,sg}){
   return{P:Q,c:sal.map(k=>k&&k.map(v=>+v.toFixed(3)))};
 }
 /* aplica el filtro solo donde hay estrellas con señal suficiente; el cielo vacío no se toca */
-function redondear({R,G,B,w,h,L,est,sg,u}){
-  const ca=alinearColores({P:[R,G,B],w,h,est,sg}),P=ca.P,am=med(est.filter(e=>e.fino&&e.an&&!e.ra&&!e.cal).slice(0,80).map(e=>e.an))||1.2,f=am<2.7?medirForma(P,L,w,h,est,sg):null;if(!f)return{R:P[0],G:P[1],B:P[2],n:0,ca:ca.c,sd:Math.min(4,am)};
+function redondear({R,G,B,w,h,L,est,sg:sg0,u}){
+  escalaForma(u);const E2=EF*EF,sg=sg0/EF;/* en una malla más fina el grano por pixel sube, pero cada estrella ocupa más pixeles: lo que cuenta es la señal total */
+  const ca=alinearColores({P:[R,G,B],w,h,est,sg}),P=ca.P,am=med(est.filter(e=>e.fino&&e.an&&!e.ra&&!e.cal).slice(0,80).map(e=>e.an))||1.2,f=am<2.7*EF?medirForma(P,L,w,h,est,sg):null;if(!f)return{R:P[0],G:P[1],B:P[2],n:0,ca:ca.c,sd:Math.min(4*EF,am)};
   const an=f.Z[4].map(anchoF);
   /* cuánto infla el grano este filtro, medido en pedazos de cielo vacío de esta misma foto; si es demasiado, se suaviza el filtro */
-  const cielo=[];{const oc=new Set();for(const e of est)for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++)oc.add((Math.floor(e.x/24)+p)+','+(Math.floor(e.y/24)+q));for(let k=0;k<4000&&cielo.length<900;k++){const x=20+(k*7919)%(w-40),y=20+(k*104729)%(Math.max(1,h*.75-40)|0);if(!oc.has((x/24|0)+','+(y/24|0)))cielo.push(y*w+x)}}
+  const cielo=[];{const oc=new Set();for(const e of est)for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++)oc.add((Math.floor(e.x/24/EF)+p)+','+(Math.floor(e.y/24/EF)+q));for(let k=0;k<4000&&cielo.length<900;k++){const b0=RF+Math.ceil(6*EF)+6,x=b0+(k*7919)%(w-2*b0),y=b0+(k*104729)%(Math.max(1,h*.75-2*b0)|0);if(!oc.has((x/24/EF|0)+','+(y/24/EF|0)))cielo.push(y*w+x)}}
   /* prueba tamaños de menor a mayor y se queda con el primero que no deja aros ni infla el grano */
-  const aro=(M,K,z)=>{let mx=0,pk=0;const C=(x,y)=>{let s=0;for(let q=-RF;q<=RF;q++)for(let p=-RF;p<=RF;p++){const a=x-p,b=y-q;if(Math.abs(a)<=RF&&Math.abs(b)<=RF)s+=K[(q+RF)*MF+p+RF]*M[(b+RF)*MF+a+RF]}return s};pk=C(0,0);for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++){const d=Math.hypot(x,y);if(d<2.6*z||d>7.2)continue;const e=Math.abs(C(x,y)-pk*Math.exp(-d*d/2/z/z));if(e>mx)mx=e}return mx/pk},
-    infla=K=>{if(cielo.length<150)return 1;const a=[],b=[];for(const i of cielo){let s=0,k=0;for(let e=-RF;e<=RF;e++){let j=i-e*w+RF;for(let g=0;g<MF;g++,k++,j--)s+=K[k]*P[1][j]}let m=0;for(let q=-6;q<=6;q+=3)for(let p=-6;p<=6;p+=3)m+=P[1][i+q*w+p];m/=25;a.push(Math.abs(s-m));b.push(Math.abs(P[1][i]-m))}return med(a)/Math.max(1e-9,med(b))};
-  const am2=Math.min(...an);let sd=0;for(const k of[.8,.86,.92,.98,1.04,1.12]){const z=Math.max(.82,k*am2),K=[0,1,2].map(c=>filtroForma(f.Z[4][c],z,5));sd=z;if(Math.max(...K.map((q,c)=>aro(f.Z[4][c],q,z)))<.02&&infla(K[1])<=1.9)break}
-  const tope=5;
-  const FB=P.map(A=>mapaGrano(A,w,h,true)),KA=f.Z.map(Z=>Z.map(M=>filtroForma(M,sd,tope))),KB=f.Z.map(Z=>Z.map(M=>filtroForma(M,Math.max(.95,sd,1.04*am2),1.6)));
+  const aro=(M,K,z)=>{let mx=0,pk=0;const C=(x,y)=>{let s=0;for(let q=-RF;q<=RF;q++)for(let p=-RF;p<=RF;p++){const a=x-p,b=y-q;if(Math.abs(a)<=RF&&Math.abs(b)<=RF)s+=K[(q+RF)*MF+p+RF]*M[(b+RF)*MF+a+RF]}return s};pk=C(0,0);const q7=Math.round(7*EF);for(let y=-q7;y<=q7;y++)for(let x=-q7;x<=q7;x++){const d=Math.hypot(x,y);if(d<2.6*z||d>7.2*EF)continue;const e=Math.abs(C(x,y)-pk*Math.exp(-d*d/2/z/z));if(e>mx)mx=e}return mx/pk},
+    /* el grano se compara a igual tamaño de cielo: en una malla fina se promedia primero lo que ocupaba un pixel normal */
+    cj=[(EF-1)/2,1,(EF-1)/2],caja=K=>{if(EF<=1.05)return K;const M2=MF+2,o=new Float32Array(M2*M2);for(let y=0;y<MF;y++)for(let x=0;x<MF;x++)for(let b=0;b<3;b++)for(let a=0;a<3;a++)o[(y+b)*M2+x+a]+=K[y*MF+x]*cj[a]*cj[b]/E2;return o},
+    infla=K0=>{if(cielo.length<150)return 1;const uno=new Float32Array(MF*MF);uno[RF*MF+RF]=1;const K=caja(K0),U=caja(uno),R1=EF<=1.05?RF:RF+1,s3=Math.round(3*EF),a=[],b=[];for(const i of cielo){let s=0,s0=0,k=0;for(let e=-R1;e<=R1;e++){let j=i-e*w+R1;for(let g=-R1;g<=R1;g++,k++,j--){s+=K[k]*P[1][j];s0+=U[k]*P[1][j]}}let m=0;for(let q=-2;q<=2;q++)for(let p=-2;p<=2;p++)m+=P[1][i+s3*(q*w+p)];m/=25;a.push(Math.abs(s-m));b.push(Math.abs(s0-m))}return med(a)/Math.max(1e-9,med(b))};
+  const am2=Math.min(...an);let sd=0,zi=0,la0=2e-4;busca:for(const k of[.8,.86,.92,.98,1.04,1.12]){const z=Math.max(.82,k*am2);for(const la of[2e-4,1e-5]){const K=[0,1,2].map(c=>filtroForma(f.Z[4][c],z,5/E2,la));sd=z;la0=la;if(Math.max(...K.map((q,c)=>aro(f.Z[4][c],q,z)))<.02&&(zi=infla(K[1]))<=1.9)break busca}}
+  const tope=5/E2;
+  const FB=P.map(A=>mapaGrano(A,w,h,true)),KA=f.Z.map(Z=>Z.map(M=>filtroForma(M,sd,tope,la0))),KB=f.Z.map(Z=>Z.map(M=>filtroForma(M,Math.max(.95,sd,1.04*am2),1.6/E2,la0)));
   /* nivel de corrección por estrella */
   const M=new Uint8Array(w*h),MA=new Uint8Array(w*h);
-  for(const e of est){if(e.cal||e.ra&&e.a<40*sg)continue;const sn=e.a/sg;if(sn<7)continue;const r=Math.min(26*Math.max(1,u),3.4+1.9*Math.log2(sn/6)*.62*Math.max(1,u*1.2)),v=ss(6,13,sn)*(1-.9*ss(.75,.95,e.pk)),va=v*ss(9,22,sn)*(1-ss(.62,.9,e.pk)),ix=Math.round(e.x),iy=Math.round(e.y),z=Math.ceil(r+2.5);for(let y=Math.max(0,iy-z);y<=Math.min(h-1,iy+z);y++)for(let x=Math.max(0,ix-z);x<=Math.min(w-1,ix+z);x++){const d=Math.hypot(x-e.x,y-e.y);if(d>r+2.5)continue;const q=(1-ss(r-.5,r+2.5,d)),i=y*w+x,m=255*v*q,a=255*va*q;if(m>M[i])M[i]=m;if(a>MA[i])MA[i]=a}}
+  for(const e of est){if(e.cal||e.ra&&e.a<40*sg)continue;const sn=e.a/sg;if(sn<7)continue;const r=Math.min(26*EF,3.4*EF+1.9*Math.log2(sn/6)*.62*Math.max(1,u*1.2)),v=ss(6,13,sn)*(1-.9*ss(.75,.95,e.pk)),va=v*ss(9,22,sn)*(1-ss(.62,.9,e.pk)),ix=Math.round(e.x),iy=Math.round(e.y),z=Math.ceil(r+2.5);for(let y=Math.max(0,iy-z);y<=Math.min(h-1,iy+z);y++)for(let x=Math.max(0,ix-z);x<=Math.min(w-1,ix+z);x++){const d=Math.hypot(x-e.x,y-e.y);if(d>r+2.5)continue;const q=(1-ss(r-.5,r+2.5,d)),i=y*w+x,m=255*v*q,a=255*va*q;if(m>M[i])M[i]=m;if(a>MA[i])MA[i]=a}}
   const O=P.map(A=>A.slice()),BL=24;let toc=0;
   for(let by=0;by<h;by+=BL)for(let bx=0;bx<w;bx+=BL){let hay=false;const y1=Math.min(h,by+BL),x1=Math.min(w,bx+BL);for(let y=by;y<y1&&!hay;y++)for(let i=y*w+bx,e=y*w+x1;i<e;i++)if(M[i]){hay=true;break}if(!hay)continue;
     const zx=Math.min(1.999,(bx+BL/2)/w*2),zy=Math.min(1.999,(by+BL/2)/h*2),a=zx|0,b=zy|0,p=zx-a,q=zy-b,pe=[[b*3+a,(1-p)*(1-q)],[b*3+a+1,p*(1-q)],[(b+1)*3+a,(1-p)*q],[(b+1)*3+a+1,p*q]];
     for(let c=0;c<3;c++){const ka=new Float32Array(MF*MF),kb=new Float32Array(MF*MF);for(const[z,g]of pe)for(let i=0;i<ka.length;i++){ka[i]+=g*KA[z][c][i];kb[i]+=g*KB[z][c][i]}const A=P[c],Q=O[c];
-      for(let y=Math.max(RF,by);y<Math.min(h-RF,y1);y++)for(let x=Math.max(RF,bx);x<Math.min(w-RF,x1);x++){const i=y*w+x,m=M[i];if(!m)continue;let va=0,vb=0,k=0;for(let e=-RF;e<=RF;e++){let j=i-e*w+RF;for(let g=0;g<MF;g++,k++,j--){va+=ka[k]*A[j];vb+=kb[k]*A[j]}}const t=m/255,g=MA[i]/255;let z=A[i]*(1-t)+vb*(t-g)+va*g;/* ningún anillo más oscuro que el cielo de esa zona */const fo=Math.min(FB[c](x,y)-.6*sg,A[i]);Q[i]=z<fo?fo:z;toc++}}}
+      for(let y=Math.max(RF,by);y<Math.min(h-RF,y1);y++)for(let x=Math.max(RF,bx);x<Math.min(w-RF,x1);x++){const i=y*w+x,m=M[i];if(!m)continue;let va=0,vb=0,k=0;for(let e=-RF;e<=RF;e++){let j=i-e*w+RF;for(let g=0;g<MF;g++,k++,j--){va+=ka[k]*A[j];vb+=kb[k]*A[j]}}const t=m/255,g=MA[i]/255;let z=A[i]*(1-t)+vb*(t-g)+va*g;/* ningún anillo más oscuro que el cielo de esa zona */const fo=Math.min(FB[c](x,y)-.6*sg0,A[i]);Q[i]=z<fo?fo:z;toc++}}}
   /* estrellas quemadas: el centro perdió su color, pero la orilla no. Se ajusta la forma medida a los pixeles sin quemar de cada canal y de ahí sale el color */
   /* el color recuperado no puede salirse del rango de colores medido en las demás estrellas de la misma foto */
-  const cr=[],cb=[];for(const e of est){if(e.cal||e.ra||e.pk>.5||e.a<22*sg)continue;const ix=Math.round(e.x),iy=Math.round(e.y);if(ix<9||iy<9||ix>=w-9||iy>=h-9)continue;const f3=P.map(A=>{let s=0,k=0;const v=[];for(let q=-8;q<=8;q++)for(let p=-8;p<=8;p++){const d=p*p+q*q,z=A[(iy+q)*w+ix+p];if(d<=20){s+=z;k++}else if(d>=49&&d<=64)v.push(z)}return s-k*med(v)});if(Math.min(...f3)>0){cr.push(Math.log(f3[0]/f3[1]));cb.push(Math.log(f3[2]/f3[1]))}}
+  const cr=[],cb=[];for(const e of est){if(e.cal||e.ra||e.pk>.5||e.a<22*sg)continue;const ix=Math.round(e.x),iy=Math.round(e.y);const q8=Math.ceil(8*EF);if(ix<q8+1||iy<q8+1||ix>=w-q8-1||iy>=h-q8-1)continue;const f3=P.map(A=>{let s=0,k=0;const v=[];for(let q=-q8;q<=q8;q++)for(let p=-q8;p<=q8;p++){const d=(p*p+q*q)/E2,z=A[(iy+q)*w+ix+p];if(d<=20){s+=z;k++}else if(d>=49&&d<=64)v.push(z)}return s-k*med(v)});if(Math.min(...f3)>0){cr.push(Math.log(f3[0]/f3[1]));cb.push(Math.log(f3[2]/f3[1]))}}
   /* en las estrellas de verdad, a más rojo menos azul: esa recta, medida aquí mismo, delata y quita el error común del canal verde */
   let be=-1.3,al=NaN;if(cr.length>9){const x=cr.slice(0,45),y=cb.slice(0,45),X=med(x),Y=med(y);let pe=x.map(()=>1);for(let v=0;v<4;v++){let a=0,b=0,c=0;x.forEach((q,i)=>{const u=q-X,z=y[i]-Y;a+=pe[i]*u*u;b+=pe[i]*u*z;c+=pe[i]*z*z});const t=.5*Math.atan2(2*b,a-c),m=Math.tan(t);if(a+c>.02*x.length&&m<0)be=Math.max(-2.2,Math.min(-.8,m));const re=x.map((q,i)=>Math.abs(y[i]-Y-be*(q-X))/Math.hypot(1,be)),s=Math.max(.03,med(re));pe=re.map(q=>1/(1+(q/2/s)**2))}al=Y-be*X}
   cr.sort((a,b)=>a-b);cb.sort((a,b)=>a-b);const pc=(a,p)=>a[Math.min(a.length-1,Math.max(0,Math.round(p*(a.length-1))))],lr=cr.length>7?[pc(cr,.04)-.12,pc(cr,.96)+.12]:[-.45,.65],lb=cb.length>7?[pc(cb,.04)-.3,pc(cb,.96)+.1]:[-.9,.5];
-  let fu=0;for(const e of est){if(e.cal||e.pk<.55||e.a<25*sg||e.an>3.5*Math.max(...an))continue;const ix=Math.round(e.x),iy=Math.round(e.y),Q=11;if(ix<Q||iy<Q||ix>=w-Q||iy>=h-Q)continue;
-    const Zc=f.Z[Math.round(e.y/h*2)*3+Math.round(e.x/w*2)],b=[0,0,0],A=[0,0,0];let vale=true;for(let c=0;c<3;c++){const v=[];for(let q=-Q;q<=Q;q++)for(let p=-Q;p<=Q;p++){const d=p*p+q*q;if(d>=81&&d<=121)v.push(P[c][(iy+q)*w+ix+p])}b[c]=med(v)}
-    for(let c=0;c<3;c++){let u1=0,u2=0,k=0;for(let q=-6;q<=6;q++)for(let p=-6;p<=6;p++){const d=Math.hypot(p-(e.x-ix),q-(e.y-iy)),i=(iy+q)*w+ix+p;if(d>6||P[c][i]>.72)continue;const m=Zc[c][(q+RF)*MF+p+RF];if(m<2e-4)continue;u1+=m*(P[c][i]-b[c]);u2+=m*m;k++}if(k<12||!(u1>0)){vale=false;break}A[c]=u1/u2}
+  let fu=0;for(const e of est){if(e.cal||e.pk<.55||e.a<25*sg||e.an>3.5*Math.max(...an))continue;const ix=Math.round(e.x),iy=Math.round(e.y),Q=Math.ceil(11*EF);if(ix<Q||iy<Q||ix>=w-Q||iy>=h-Q)continue;
+    const Zc=f.Z[Math.round(e.y/h*2)*3+Math.round(e.x/w*2)],b=[0,0,0],A=[0,0,0];let vale=true;for(let c=0;c<3;c++){const v=[];for(let q=-Q;q<=Q;q++)for(let p=-Q;p<=Q;p++){const d=(p*p+q*q)/E2;if(d>=81&&d<=121)v.push(P[c][(iy+q)*w+ix+p])}b[c]=med(v)}
+    for(let c=0;c<3;c++){let u1=0,u2=0,k=0;const q6=Math.ceil(6*EF);for(let q=-q6;q<=q6;q++)for(let p=-q6;p<=q6;p++){const d=Math.hypot(p-(e.x-ix),q-(e.y-iy))/EF,i=(iy+q)*w+ix+p;if(d>6||P[c][i]>.72)continue;const m=Zc[c][(q+RF)*MF+p+RF];if(m<2e-4/E2)continue;u1+=m*(P[c][i]-b[c]);u2+=m*m;k++}if(k<12||!(u1>0)){vale=false;break}A[c]=u1/u2}
     if(!vale)continue;if(al===al){const x=Math.log(A[0]/A[1]),y=Math.log(A[2]/A[1]),de=(y-al-be*x)/(1-be);A[1]*=Math.exp(de)}A[0]=A[1]*Math.exp(Math.max(lr[0],Math.min(lr[1],Math.log(A[0]/A[1]))));A[2]=A[1]*Math.exp(Math.max(lb[0],Math.min(lb[1],Math.log(A[2]/A[1]))));const t=(A[0]+A[1]+A[2])/3,ra=A.map(v=>Math.max(.3,Math.min(2.4,v/t))),R0=5+1.5*Math.log2(Math.max(1,e.a/(25*sg)));fu++;
-    for(let q=-Q;q<=Q;q++)for(let p=-Q;p<=Q;p++){const d=Math.hypot(p-(e.x-ix),q-(e.y-iy)),v=1-ss(Math.min(7,R0),Math.min(10.5,R0+3),d);if(v<=0)continue;const i=(iy+q)*w+ix+p,l=(O[0][i]-b[0]+O[1][i]-b[1]+O[2][i]-b[2])/3;if(l<=0)continue;for(let c=0;c<3;c++)O[c][i]+=v*(b[c]+l*ra[c]-O[c][i])}}
-  return{fu,R:O[0],G:O[1],B:O[2],n:f.n,ca:ca.c,ancho:an,tope,sd,toc:toc/3/w/h};
+    for(let q=-Q;q<=Q;q++)for(let p=-Q;p<=Q;p++){const d=Math.hypot(p-(e.x-ix),q-(e.y-iy))/EF,v=1-ss(Math.min(7,R0),Math.min(10.5,R0+3),d);if(v<=0)continue;const i=(iy+q)*w+ix+p,l=(O[0][i]-b[0]+O[1][i]-b[1]+O[2][i]-b[2])/3;if(l<=0)continue;for(let c=0;c<3;c++)O[c][i]+=v*(b[c]+l*ra[c]-O[c][i])}}
+  return{fu,zi,R:O[0],G:O[1],B:O[2],n:f.n,ca:ca.c,ancho:an,tope,sd,toc:toc/3/w/h};
 }
 /* ---------- Limpieza: el filtro óptimo para hallar puntos decide qué es estrella; lo demás se separa por tamaños y solo queda lo que supera al grano ---------- */
 function mapaGrano(D,w,h,fondo,min=0,T=null){
@@ -580,7 +622,7 @@ function emparejar(EL,F,w,h,u,k,PA){
   for(let i=0;i<m;i++){d[i]=c.A[i]-S[i]/N[i];if(!pa||pa[i]<.02)v.push(Math.abs(d[i]))}const s=1.4826*med(v)+1e-9,q=new Float32Array(m);for(let i=0;i<m;i++)q[i]=ss(k*s,1.7*k*s,d[i]);const Q=gauss(q,W,H,2);for(let i=0;i<m;i++)d[i]*=Q[i]-1;const D=grande({A:d,W,H},w,h,z);for(let i=0;i<n;i++)EL[i]+=D[i];
 }
 function limpiar({R,G,B,w,h,u,sd,esc,umbral,sg,pocas,T:P0}){
-  const n=w*h,/* la orilla de techos y cerros mezcla cielo y paisaje: se trata como desconocida y se completa con el cielo de al lado */PA=P0?(g=>{for(let i=0;i<g.length;i++)g[i]=ss(.004,.05,g[i]);return g})(gaussR(P0,w,h,Math.max(3,4*u))):null,L=new Float32Array(n);for(let i=0;i<n;i++)L[i]=(R[i]+G[i]+B[i])/3;
+  const n=w*h,sG=sg/Math.max(1,u),/* la orilla de techos y cerros mezcla cielo y paisaje: se trata como desconocida y se completa con el cielo de al lado */PA=P0?(g=>{for(let i=0;i<g.length;i++)g[i]=ss(.004,.05,g[i]);return g})(gaussR(P0,w,h,Math.max(3,4*u))):null,L=new Float32Array(n);for(let i=0;i<n;i++)L[i]=(R[i]+G[i]+B[i])/3;
   const F=mapaGrano(L,w,h,true,0,PA),Z=new Float32Array(n);for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++)Z[i]=(L[i]-F(x,y))*(PA?1-PA[i]:1);
   /* señal frente a ruido para un punto con la forma medida, con el ruido tomado de la misma foto y por zonas */
   const g1=gauss(Z,w,h,sd),g2=gaussR(Z,w,h,4*sd),K=new Float32Array(n);for(let i=0;i<n;i++)K[i]=g1[i]-g2[i];
@@ -601,15 +643,31 @@ function limpiar({R,G,B,w,h,u,sd,esc,umbral,sg,pocas,T:P0}){
     for(let j=J-1;j>=0;j--){const d=D[j],g=mapaGrano(d,W,H,false,min/(8<<j),chY.A),q=new Float32Array(m);for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){const v=pocas?(luzE?d[i]:.6*Math.abs(d[i])):Math.abs(d[i]),s=g(x,y);/* con pocas fotos, las manchas oscuras son del propio teléfono: solo se conserva lo que brilla */q[i]=v>k*s?ss(k*s,1.6*k*s,v):0}const Q=suavePaso(suavePaso(q,W,H,1),W,H,Math.max(1,1<<(j-1)));for(let i=0;i<m;i++)A[i]+=d[i]*Q[i]}
     c.A=A;return grande(c,w,h,ZC)};
   const EL=capas(Z,pocas?6.5:3.6,esc,true);emparejar(EL,F,w,h,u,pocas?5:3.2,PA);const T=new Float32Array(n),gS=gauss(Z,w,h,Math.max(.5,.62*sd));
-  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){const m=X[i];let v=Z[i];if(m>.001){/* orilla y estrella débil: se suaviza menos que el tamaño de la propia estrella; el centro fuerte queda intacto */const q=ss(7*sg,34*sg,gS[i]),e=EL[i],k=gS[i]+(Z[i]-gS[i])*q;/* junto a una estrella nunca queda más oscuro que el cielo */v=(k>e?k:e)*m+e*(1-m)}else v=EL[i];T[i]=v+F(x,y)}
+  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){const m=X[i];let v=Z[i];if(m>.001){/* orilla y estrella débil: se suaviza menos que el tamaño de la propia estrella; el centro fuerte queda intacto */const q=ss(7*sG,34*sG,gS[i]),e=EL[i],k=gS[i]+(Z[i]-gS[i])*q;/* junto a una estrella nunca queda más oscuro que el cielo */v=(k>e?k:e)*m+e*(1-m)}else v=EL[i];T[i]=v+F(x,y)}
   /* color: fuera de las estrellas solo queda el tono general del cielo */
-  const C=[R,B].map(A=>{const c=new Float32Array(n);for(let i=0;i<n;i++)c[i]=A[i]-L[i];const e=capas(c,pocas?6.5:4.2,esc,false),S=gauss(c,w,h,Math.max(.6,.85*sd));for(let i=0;i<n;i++)if(X[i]>.001){const q=ss(12*sg,60*sg,gS[i]);e[i]=(S[i]+(c[i]-S[i])*q)*X[i]+e[i]*(1-X[i])}return e});
+  const C=[R,B].map(A=>{const c=new Float32Array(n);for(let i=0;i<n;i++)c[i]=A[i]-L[i];const e=capas(c,pocas?6.5:4.2,esc,false),S=gauss(c,w,h,Math.max(.6,.85*sd));for(let i=0;i<n;i++)if(X[i]>.001){const q=ss(12*sG,60*sG,gS[i]);e[i]=(S[i]+(c[i]-S[i])*q)*X[i]+e[i]*(1-X[i])}return e});
   const oR=new Float32Array(n),oG=new Float32Array(n),oB=new Float32Array(n);for(let i=0;i<n;i++){const l=T[i],a=C[0][i],z=C[1][i];oR[i]=Math.max(0,l+a);oB[i]=Math.max(0,l+z);oG[i]=Math.max(0,l-a-z)}
   if(P0)for(let i=0;i<n;i++){const t=P0[i];if(t>.001){oR[i]+=t*(R[i]-oR[i]);oG[i]+=t*(G[i]-oG[i]);oB[i]+=t*(B[i]-oB[i])}}
   return{R:oR,G:oG,B:oB,n:picos.length,picos:Float32Array.from(picos.flat())};
 }
-const OPS={mirarFoto,ini,guardar,pasadaA,finA,ponerMu,pasadaFija,finFija,ponerFijo,pasadaB,finB,redondear,limpiar};
-return{mapaGrano,marcar,curar,LIN,ss,med,luz,huella,ruido,estrellas,afinarCentros,casillas,filaFondo,mirarFoto,spline,medirForma,redondear,suavePaso,gauss,PASO,OPS};
+/* ---------- Video: suma los últimos cuadros siguiendo el movimiento del teléfono, para ver estrellas que en un solo cuadro no se notan ---------- */
+const AN=new Map();
+function verCielo({px,w,h,id,usar}){
+  const n=w*h,L=luz(px,n),ids=new Set(usar.map(u=>u[0]));for(const k of AN.keys())if(!ids.has(k)||AN.get(k).length!==n)AN.delete(k);
+  let br=0;for(let i=0;i<n;i+=37)br+=L[i];br/=Math.ceil(n/37);
+  const S=L.slice(),X=L.slice(),C=new Uint8Array(n).fill(1);let N=1;
+  for(const[k,H]of usar){const A=AN.get(k);if(!A)continue;N++;for(let y=0,i=0;y<h;y++){let u=H[1]*y+H[2],v=H[4]*y+H[5],q=H[7]*y+H[8];for(let x=0;x<w;x++,i++,u+=H[0],v+=H[3],q+=H[6]){const a=u/q,b=v/q;if(!(a>=0&&b>=0&&a<w-1.001&&b<h-1.001))continue;const ix=a|0,iy=b|0,f=a-ix,g=b-iy,j=iy*w+ix,z=(A[j]*(1-f)+A[j+1]*f)*(1-g)+(A[j+w]*(1-f)+A[j+w+1]*f)*g;S[i]+=z;C[i]++;if(z>X[i])X[i]=z}}}
+  /* con varios cuadros se aparta el más alto: así un destello suelto no parece estrella */
+  for(let i=0;i<n;i++){const c=C[i];S[i]=c>=4?(S[i]-X[i])/(c-1):S[i]/c}
+  AN.set(id,L);
+  /* la Luna es lo único grande, redondo y quemado del cielo */
+  let lu=null;{const M=new Uint8Array(n),pila=[];let mejor=0;for(let i=0;i<n;i+=2){if(M[i]||L[i]<.62)continue;let a=0,sx=0,sy=0,sxx=0,syy=0;pila.push(i);M[i]=1;while(pila.length){const j=pila.pop(),x=j%w,y=j/w|0;a++;sx+=x;sy+=y;sxx+=x*x;syy+=y*y;if(x&&!M[j-1]&&L[j-1]>.62){M[j-1]=1;pila.push(j-1)}if(x<w-1&&!M[j+1]&&L[j+1]>.62){M[j+1]=1;pila.push(j+1)}if(j>=w&&!M[j-w]&&L[j-w]>.62){M[j-w]=1;pila.push(j-w)}if(j<n-w&&!M[j+w]&&L[j+w]>.62){M[j+w]=1;pila.push(j+w)}}
+      if(a<14||a>n*.02)continue;const cx=sx/a,cy=sy/a,vx=sxx/a-cx*cx,vy=syy/a-cy*cy,re=(vx+vy)*2*Math.PI/a;if(re>1.5||Math.max(vx,vy)>2.4*Math.min(vx,vy))continue;if(a>mejor){mejor=a;lu={x:cx,y:cy,a}}}}
+  let est=estrellas(S,w,h,30);afinarCentros(S,w,h,est);est=est.filter(e=>(e.al??1)<3.2&&!(lu&&Math.hypot(e.x-lu.x,e.y-lu.y)<Math.sqrt(lu.a)*2.2+8));
+  return{est:est.slice(0,22).map(e=>[e.x,e.y,e.s,e.e]),lu,br,N};
+}
+const OPS={verCielo,iniD,pasadaD,finD,mirarFoto,ini,guardar,pasadaA,finA,ponerMu,pasadaFija,finFija,ponerFijo,pasadaB,finB,redondear,limpiar};
+return{mapaGrano,marcar,curar,LIN,ss,med,luz,huella,ruido,estrellas,afinarCentros,casillas,filaFondo,mirarFoto,spline,medirForma,redondear,suavePaso,gauss,PASO,MD,OPS};
 };
 
 /* ---------- Motor: alinear y combinar fotos de estrellas ---------- */
@@ -620,9 +678,14 @@ const lienzoAux=document.createElement('canvas'),cxA=lienzoAux.getContext('2d',{
 async function decodificar(f,max){
   if(f.px)return f;
   const b=await createImageBitmap(f.file),k=Math.min(1,max/Math.max(b.width,b.height));
-  const w=Math.round(b.width*k),h=Math.round(b.height*k);
+  const ow=b.width,oh=b.height,w=Math.round(ow*k),h=Math.round(oh*k);
   lienzoAux.width=w;lienzoAux.height=h;cxA.imageSmoothingQuality='high';cxA.drawImage(b,0,0,w,h);b.close();
-  return{w,h,px:cxA.getImageData(0,0,w,h).data};
+  return{w,h,ow,oh,px:cxA.getImageData(0,0,w,h).data};
+}
+/* la misma foto llevada a un tamaño exacto, aunque sea mayor que el original */
+async function decodificarA(f,w,h){
+  if(f.px&&f.w===w&&f.h===h)return f;let o;if(f.px){o=document.createElement('canvas');o.width=f.w;o.height=f.h;o.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(f.px),f.w,f.h),0,0)}else o=await createImageBitmap(f.file);
+  lienzoAux.width=w;lienzoAux.height=h;cxA.imageSmoothingEnabled=true;cxA.imageSmoothingQuality='high';cxA.drawImage(o,0,0,w,h);o.close?.();return{w,h,px:cxA.getImageData(0,0,w,h).data};
 }
 /* ---------- Alineación: la cámara solo gira respecto al cielo, así que basta una rotación 3D ---------- */
 const mul=(A,B)=>{const C=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)C.push(A[3*i]*B[j]+A[3*i+1]*B[3+j]+A[3*i+2]*B[6+j]);return C};
@@ -818,8 +881,8 @@ function ejemplo(){
 }
 
 /* ---------- Equipo: reparte el cálculo entre los núcleos del teléfono; si no se puede, lo hace aquí mismo por partes ---------- */
-async function armarEquipo(solo){
-  const hc=navigator.hardwareConcurrency||2,n=Math.max(1,Math.min(4,hc>2?hc-1:hc)),aqui=()=>{const U=Array.from({length:6},()=>nucleo());return{n:6,solo:true,async pedir(i,op,a){await tick();return U[i].OPS[op](a)},fin(){}}};
+async function armarEquipo(solo,max=4){
+  const hc=navigator.hardwareConcurrency||2,n=Math.max(1,Math.min(max,hc>2?hc-1:hc)),aqui=()=>{const U=Array.from({length:6},()=>nucleo());return{n:6,solo:true,async pedir(i,op,a){await tick();return U[i].OPS[op](a)},fin(){}}};
   if(solo||typeof Worker==='undefined'||typeof Blob==='undefined')return aqui();
   try{
     const src=`const N=(${nucleo})();onmessage=e=>{const{id,op,a}=e.data;try{const r=op==='hola'?1:N.OPS[op](a),t=[];const v=o=>{if(o&&typeof o==='object'){if(o.buffer instanceof ArrayBuffer){if(!t.includes(o.buffer))t.push(o.buffer)}else for(const k in o)v(o[k])}};v(r);postMessage({id,r},t)}catch(x){postMessage({id,mal:String(x&&x.message||x)})}}`,url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
@@ -848,9 +911,11 @@ function pulir(ref,f,g,u){
   return{par,rms};
 }
 /* ---------- Combinar varias fotos ---------- */
-async function combinar(fotos,max,avisar,vivo){
+async function combinar(fotos,max,avisar,vivo,fino=false){
+  /* «Máximo»: con 6 fotos o más y el cielo en movimiento, el drizzle da el mismo detalle con menos memoria; si no se puede, se combinan a tamaño completo */
+  if(max>2400&&!fino&&fotos.length>=6){const r=await combinar(fotos,2400,avisar,vivo,true);if(!r||r.info.ex.drizzle||r.info.ex.sinDrizzle==='memoria'||r.info.nat<=2880)return r}
   const eq=await armarEquipo();
-  try{return await combinarCon(eq,fotos,max,avisar,vivo)}
+  try{return await combinarCon(eq,fotos,max,avisar,vivo,fino)}
   catch(e){
     if(!vivo())return null;const memoria=e instanceof RangeError||/alloc|memory|clon/i.test(e?.message||'');if(!memoria&&!e?.equipo)throw e;
     /* si un núcleo se quedó sin memoria o falló, se intenta otra vez sin repartir */
@@ -859,15 +924,15 @@ async function combinar(fotos,max,avisar,vivo){
   }
 }
 const espera0=ms=>new Promise(r=>setTimeout(r,ms));
-async function combinarCon(eq,fotos,max,avisar,vivo){
-  const N=fotos.length,inf=[];let w=0,h=0;
+async function combinarCon(eq,fotos,max,avisar,vivo,fino){
+  const N=fotos.length,inf=[];let w=0,h=0,nat=0;
   try{
     /* 1. mira cada foto: estrellas con centro fino, fondo, grano y puntos calientes */
     const mem=new Map(),tope=((navigator.deviceMemory||4)>=6?4.2e8:2.4e8);let usado=0;const pide=async k=>mem.get(k)||(await decodificar(fotos[k],max)).px,espera2=[];
     for(let k=0;k<N;k++){
       avisar(.22*k/N,`Midiendo las estrellas: foto ${k+1} de ${N}`);await tick();if(!vivo())return null;
       let d;try{d=await decodificar(fotos[k],max)}catch{inf[k]={mal:'no se pudo abrir'};continue}
-      if(!w){w=d.w;h=d.h}
+      if(!w){w=d.w;h=d.h;nat=Math.max(d.ow||w,d.oh||h)}
       if(d.w!==w||d.h!==h){inf[k]={mal:'tiene otro tamaño u orientación'};continue}
       if(usado+d.px.length<tope){mem.set(k,d.px);usado+=d.px.length}
       const i=k%eq.n;if(espera2.length>=eq.n)await espera2.shift();
@@ -875,7 +940,7 @@ async function combinarCon(eq,fotos,max,avisar,vivo){
     }
     await Promise.all(espera2);if(!vivo())return null;
     for(let k=0;k<N;k++){const f=inf[k];if(f.est)for(let j=0;j<k;j++)if(inf[j].hu===f.hu&&inf[j].est&&!inf[j].mal){inf[k]={mal:'es copia de otra'};break}}
-    const u=Math.max(w,h)/2400,ok=inf.map((f,i)=>i).filter(i=>inf[i].est);
+    let u=Math.max(w,h)/2400;const ok=inf.map((f,i)=>i).filter(i=>inf[i].est);
     if(!ok.length)throw Error('No pude abrir ninguna de las fotos. Usa JPG o PNG.');
     for(const i of ok){const f=inf[i];f.todas=f.est;f.rayas=f.est.slice(0,60).filter(e=>e.ra).length/Math.min(60,f.est.length||1);f.est=f.est.filter(e=>!e.cal&&!e.ra).slice(0,260);const v=f.est.filter(e=>e.fino&&e.an).slice(0,60);f.an=med(v.map(e=>e.an))||1.3;f.al2=med(v.map(e=>e.al))||1;f.luzE=med(f.est.slice(0,30).map(e=>e.s))}
     const tip=med(ok.map(i=>inf[i].est.length));if(ok.length>1)for(const i of ok)if(inf[i].est.length<Math.max(4,.3*tip))inf[i].mal=inf[i].rayas>.5?'salió movida':'tiene muy pocas estrellas: nube o foto movida';
@@ -906,7 +971,7 @@ async function combinarCon(eq,fotos,max,avisar,vivo){
     const uso=val.filter(i=>!inf[i].mal),nU=uso.length,n=w*h;let maxmov=0;for(const i of uso)maxmov=Math.max(maxmov,mov(inf[i]));
     /* peso de cada foto: más estrellas, menos grano y mejor foco valen más */
     for(const i of uso){const f=inf[i];f.w=(f.tr/f.r/f.an)**2}const wm=Math.max(...uso.map(i=>inf[i].w));let tot=0;for(const i of uso){inf[i].w/=wm;tot+=inf[i].w}
-    const refpx=new Uint8ClampedArray(await pide(ref)),B0=F0.fondo,niv=3*med([...B0.G[1]]);let R,G,B,C=null,Cy=null,quit=0,ex={};
+    let refpx=new Uint8ClampedArray(await pide(ref));const B0=F0.fondo,niv=3*med([...B0.G[1]]);let R,G,B,C=null,Cy=null,quit=0,ex={};
     if(nU===1){R=new Float32Array(n);G=new Float32Array(n);B=new Float32Array(n);for(let i=0,j=0;i<n;i++,j+=4){R[i]=LIN[refpx[j]];G[i]=LIN[refpx[j+1]];B[i]=LIN[refpx[j+2]]}}
     else{
       /* 4. mapa de cada foto a la referencia, en una malla */
@@ -928,9 +993,24 @@ async function combinarCon(eq,fotos,max,avisar,vivo){
         const d=await unir('finFija',{min:Math.max(3,Math.ceil(.5*nU))}),fj=defectos(d,w,h,med(uso.map(i=>inf[i].r)),nU);ex.malos=fj.claros;ex.dudosos=fj.idx.length;if(!vivo())return null;
         await todos(i=>eq.pedir(i,'ponerFijo',fj));
       }
-      await ponMu(9);if(!await vuelta('pasadaB',{rech:nU>=3},.58,.88,'Combinando'))return null;const r=await unir('finB',{tot});R=r.R;G=r.G;B=r.B;C=r.C;Cy=r.Y;quit=r.quita;
-      const b=new Float32Array(w);[R,G,B].forEach((A,c)=>{for(let y=0;y<h;y++){filaFondo(B0,c,y,w,h,b);for(let x=0,i=y*w;x<w;x++,i++)A[i]=Math.max(0,A[i]+b[x])}});
+      /* drizzle: solo sirve con 6 fotos o más y si el cielo se movió entre ellas; el tamaño lo limitan los pixeles originales y la memoria */
+      const lado=Math.max(w,h),cabe=Math.sqrt(((navigator.deviceMemory||4)>=8?12.1e6:10.4e6)/(w*h)),zD=fino==='no'||!(fino||nat<=2200)?1:Math.min(nat>1.2*lado?nat/lado:1.5,cabe),driz=zD>1.15&&nU>=6&&maxmov>1.2;if(fino===true&&!driz)ex.sinDrizzle=nU<6?'fotos':zD<=1.15?'tamaño':'quieto';
+      await ponMu(9);if(!await vuelta('pasadaB',{rech:nU>=3,marca:driz},.58,driz?.72:.88,'Combinando'))return null;const r=await unir('finB',{tot,sigue:driz});R=r.R;G=r.G;B=r.B;C=r.C;Cy=r.Y;quit=r.quita;
+      if(driz)try{
+        const W2=Math.round(w*zD),H2=Math.round(h*zD),n2=W2*H2,zx=W2/w,co2=cor.map((c,i)=>i===nf?H2:Math.round(c*zx)),Lf=Math.min(nat,4000),dens=nU*(Lf/lado/zx)**2,pf=dens>11?.6:dens>7?.7:.8;
+        /* punto de partida: la combinación normal, interpolada con la misma curva fina */
+        let O=[R,G,B].map(A=>{const o=new Float32Array(n2),c=A.slice();NU.spline(c,w,h);const ex=new Float64Array(4*W2),jx=new Int32Array(W2),pe=(s,a,k)=>{const i=s|0,f=s-i,g=1-f;a[k]=g*g*g/6;a[k+3]=f*f*f/6;a[k+1]=2/3-f*f*(2-f)/2;a[k+2]=1-a[k]-a[k+1]-a[k+3];return i},ey=new Float64Array(4);for(let x=0;x<W2;x++)jx[x]=pe(Math.max(1,Math.min(w-2.01,(x+.5)/zx-.5)),ex,4*x)-1;
+          for(let y=0,i=0;y<H2;y++){const j=(pe(Math.max(1,Math.min(h-2.01,(y+.5)/zx-.5)),ey,0)-1)*w;for(let x=0;x<W2;x++,i++){const k=j+jx[x],q=4*x;let v=0;for(let r=0;r<4;r++){const z=k+r*w;v+=ey[r]*(ex[q]*c[z]+ex[q+1]*c[z+1]+ex[q+2]*c[z+2]+ex[q+3]*c[z+3])}o[i]=v}}return o});
+        const piso=.4*tot*(Lf/lado/zx)**2;
+        await todos(i=>{const a=Math.max(0,co2[i]-NU.MD)*W2,z=Math.min(H2,co2[i+1]+NU.MD)*W2,X=O.map(A=>A.slice(a,z));return eq.pedir(i,'iniD',{W:W2,H:H2,Y0:co2[i],Y1:co2[i+1],z:zx,p:pf,X},X.map(A=>A.buffer))});O=null;
+        for(let q=0;q<nU;q++){avisar(.72+.16*q/nU,`Drizzle: foto ${q+1} de ${nU}`);if(!vivo())return null;const k=uso[q],d=await decodificar(fotos[k],Lf),e=d.w/w,f=inf[k];await todos(i=>{const[a,b2]=filas(f,i),s0=Math.max(0,Math.floor(a*e)),s1=Math.min(d.h,Math.ceil(b2*e)),t=d.px.slice(4*d.w*s0,4*d.w*s1);return eq.pedir(i,'pasadaD',{...par(k),px:t,w2:d.w,h2:d.h,s0,s1},[t.buffer])})}
+        {const P=await todos(i=>eq.pedir(i,'finD',{piso}));O=['R','G','B'].map(c=>{const A=new Float32Array(n2);P.forEach((p,i)=>{A.set(p[c],co2[i]*W2);p[c]=null});return A})}
+        const crece=A=>{const o=new A.constructor(n2);for(let y=0,i=0;y<H2;y++){const v=Math.min(h-1,y/zx|0)*w;for(let x=0;x<W2;x++,i++)o[i]=A[v+Math.min(w-1,x/zx|0)]}return o};
+        C=crece(C);Cy=crece(Cy);[R,G,B]=O;refpx=new Uint8ClampedArray((await decodificarA(fotos[ref],W2,H2)).px);ex.drizzle={z:+zx.toFixed(2),pf,de:Lf,a:Math.max(W2,H2),dens:+dens.toFixed(1)};w=W2;h=H2;u*=zx;g.f*=zx;
+      }catch(e){if(!vivo())return null;console.warn(e);ex.sinDrizzle='memoria'}
+      {const b=new Float32Array(w);[R,G,B].forEach((A,c)=>{for(let y=0;y<h;y++){filaFondo(B0,c,y,w,h,b);for(let x=0,i=y*w;x<w;x++,i++)A[i]=Math.max(0,A[i]+b[x])}})}
     }
+    const DD=Math.hypot(w,h),abrir=ex.drizzle?f=>decodificarA(f,w,h):null;
     /* recorta los bordes donde hubo pocas fotos */
     let x0=0,y0=0,x1=w,y1=h;
     if(C){const min=255*.6,falta=(ax,ay,bx,by)=>{let f=0,t=0;for(let y=ay;y<by;y+=ay+1===by?1:7)for(let x=ax;x<bx;x+=ax+1===bx?1:7){t++;if(C[y*w+x]<min)f++}return f/t};
@@ -939,8 +1019,8 @@ async function combinarCon(eq,fotos,max,avisar,vivo){
     const antes=new ImageData(W,Hh);for(let y=0;y<Hh;y++)antes.data.set(refpx.subarray(4*((y+y0)*w+x0),4*((y+y0)*w+x1)),4*y*W);
     const L1=luz(antes.data,W*Hh),r1=ruido(L1,W,Hh),e1=estrellas(L1,W,Hh,4000).length;
     let st={w:W,h:Hh,u,R:corte(R),G:corte(G),B:corte(B),fotos:nU,r1};R=G=B=null;if(Cy&&inf[ref].mp){const o=new Uint8Array(W*Hh);for(let y=0;y<Hh;y++)o.set(Cy.subarray((y+y0)*w+x0,(y+y0)*w+x1),y*W);st.cielo=o}
-    st=await acabar(st,eq,avisar,vivo,ex,async(m)=>nU===1?[st.R.slice(),st.G.slice(),st.B.slice()]:paisajeFijo(fotos.map((f,i)=>mem.has(i)?{w,h,px:mem.get(i)}:f),{st,info:{geo:{x0,y0,uso,ref,W:w}}},max,m,avisar,vivo));if(!st||!vivo())return null;
-    return{st,antes,info:{det:inf.map((f,i)=>[i,f.est?.length,f.par?.length,f.err&&+f.err.toFixed(3),f.tr&&+f.tr.toFixed(2),f.an&&+f.an.toFixed(2),f.al2&&+f.al2.toFixed(2),f.w&&+f.w.toFixed(2)].join(' ')),f:g.f/D,x0,y0,ref,ex,geo:{x0,y0,uso,ref,W:w,H:h,f:lejos?g.f:0},total:N,usadas:nU,fuera:inf.map((f,i)=>f.mal?{i,nombre:fotos[i].nombre,por:f.mal}:null).filter(Boolean),mov:maxmov,quitados:quit,r1,e1}};
+    st=await acabar(st,eq,avisar,vivo,ex,async(m)=>nU===1?[st.R.slice(),st.G.slice(),st.B.slice()]:paisajeFijo(abrir?fotos:fotos.map((f,i)=>mem.has(i)?{w,h,px:mem.get(i)}:f),{st,abrir,info:{geo:{x0,y0,uso,ref,W:w}}},max,m,avisar,vivo));if(!st||!vivo())return null;
+    return{st,antes,info:{nat,det:inf.map((f,i)=>[i,f.est?.length,f.par?.length,f.err&&+f.err.toFixed(3),f.tr&&+f.tr.toFixed(2),f.an&&+f.an.toFixed(2),f.al2&&+f.al2.toFixed(2),f.w&&+f.w.toFixed(2)].join(' ')),f:g.f/DD,x0,y0,ref,ex,geo:{x0,y0,uso,ref,W:w,H:h,f:lejos?g.f:0},total:N,usadas:nU,fuera:inf.map((f,i)=>f.mal?{i,nombre:fotos[i].nombre,por:f.mal}:null).filter(Boolean),mov:maxmov,quitados:quit,r1,e1}};
   }finally{eq.fin()}
 }
 /* separa bandas fijas y pixeles dañados del grano normal; lo dudoso se encoge hacia cero en vez de restarse a ciegas */
@@ -959,7 +1039,7 @@ async function acabar(st,eq,avisar,vivo,ex,fijar){
   const{w,h,u}=st,n=w*h;avisar(.89,'Midiendo la forma de las estrellas');await tick();if(!vivo())return null;
   let L=media(st),sg=ruido(L,w,h),est=estrellas(L,w,h,3000);NU.marcar(L,st,w,h,est);
   if(ex.malos==null){const c=NU.curar(st,w,h,est);if(c){ex.curados=c;L=media(st);est=est.filter(e=>!e.cal)}}
-  avisar(.91,'Redondeando las estrellas');const r=await eq.pedir(0,'redondear',{R:st.R,G:st.G,B:st.B,w,h,L,est,sg,u},[st.R.buffer,st.G.buffer,st.B.buffer,L.buffer]);st.R=r.R;st.G=r.G;st.B=r.B;ex.forma={n:r.n,ca:r.ca,ancho:r.ancho?.map(v=>+(v*2.355).toFixed(2)),meta:r.sd&&+(r.sd*2.355).toFixed(2),toca:r.toc,tope:r.tope,quemadas:r.fu};if(!vivo())return null;
+  avisar(.91,'Redondeando las estrellas');const r=await eq.pedir(0,'redondear',{R:st.R,G:st.G,B:st.B,w,h,L,est,sg,u},[st.R.buffer,st.G.buffer,st.B.buffer,L.buffer]);st.R=r.R;st.G=r.G;st.B=r.B;ex.forma={n:r.n,ca:r.ca,ancho:r.ancho?.map(v=>+(v*2.355).toFixed(2)),meta:r.sd&&+(r.sd*2.355).toFixed(2),toca:r.toc,infla:r.zi&&+r.zi.toFixed(2),tope:r.tope,quemadas:r.fu};if(!vivo())return null;
   avisar(.93,'Buscando el paisaje');await tick();
   /* el paisaje se recorta en el promedio sin alinear, donde sus bordes son nítidos; donde ninguna foto vio cielo se usa ese promedio */
   let gru=null;if(st.fotos>1){if(st.cielo){gru=new Float32Array(n);for(let i=0;i<n;i++)gru[i]=1-st.cielo[i]}}else gru=buscarPaisaje(st,analizar(st));
@@ -997,7 +1077,7 @@ async function paisajeFijo(fotos,q,max,masc,avisar,vivo){
   let tope=0;const dif=[];
   for(let k=0;k<orden.length;k++){
     avisar(.9+.08*k/orden.length,'Dejando nítido el paisaje');await tick();if(!vivo())return null;
-    const{px}=await decodificar(fotos[orden[k]],max),m=muestra(px);
+    const{px}=await(q.abrir||decodificar)(fotos[orden[k]],max),m=muestra(px);
     if(!base)base=m;else{let s=0;for(let i=0;i<m.length;i++)s+=Math.abs(m[i]-base[i]);s/=m.length||1;dif.push(s);tope=1.5*Math.min(...dif)+1e-5;if(s>tope)continue}
     for(let y=0,i=0;y<h;y++)for(let x=0,j=4*((y+y0)*W+x0);x<w;x++,i++,j+=4){S[0][i]+=LIN[px[j]];S[1][i]+=LIN[px[j+1]];S[2][i]+=LIN[px[j+2]]}c++;
   }
@@ -1253,13 +1333,13 @@ function escena(x,p){
   const V3=CAT.V,m=CAT.m,lim=cam?4.8:p.ancho>110?4.3:p.ancho>70?5:5.3,q=Math.min(1.8,Math.sqrt(85/p.ancho)),apaga=cam?1:enTre(1.1-(as+16)/14,.12,1);
   for(let j=0;j<CAT.n&&m[j]<=lim;j++){
     const X=V3[3*j],Y=V3[3*j+1],z=V3[3*j+2];if(!p.ver(X,Y,z)||!p.en(20))continue;const g=m[j];
-    if(cam){if(X*p.Z[0]+Y*p.Z[1]+z*p.Z[2]<0)continue;const R=Math.max(3.5,(19-3.3*g)*Math.min(1.4,q));x.globalAlpha=fa*Math.min(1,1.15-.13*g);x.drawImage(halo(ES[4*j+3]/10),p.x-R,p.y-R,2*R,2*R);if(V.ve.has(j)){x.globalAlpha=Math.max(.75,fa);x.strokeStyle='#ffe08a';x.lineWidth=1.8;x.beginPath();x.arc(p.x,p.y,13,0,7);x.stroke()}continue}
+    if(cam){if(X*p.Z[0]+Y*p.Z[1]+z*p.Z[2]<0)continue;const R=Math.max(3.5,(19-3.3*g)*Math.min(1.4,q));x.globalAlpha=fa*Math.min(1,1.15-.13*g);x.drawImage(halo(ES[4*j+3]/10),p.x-R,p.y-R,2*R,2*R);if(V.ve.has(j))marcada(x,p.x,p.y,fa);continue}
     x.globalAlpha=apaga;if(g<2.7){const R=(13.5-3*g)*q;x.drawImage(halo(ES[4*j+3]/10),p.x-R,p.y-R,2*R,2*R)}else{const R=Math.max(.7,(3.9-.62*g)*.72*q);x.fillStyle=COL[j];x.fillRect(p.x-R,p.y-R,2*R,2*R)}
   }
   x.globalAlpha=fa*apaga;
   if(!cam&&p.ancho<115)for(const o of OBS){const v=vec(o[2],o[3]);if(p.ver(...v)&&p.en()){x.strokeStyle='rgba(255,190,150,.75)';x.lineWidth=1.2;x.beginPath();x.setLineDash([2,3]);x.arc(p.x,p.y,6,0,7);x.stroke();x.setLineDash([])}}
-  x.globalAlpha=fa;const A=astros(p.t);for(const n in A.p){const v=vec(...A.p[n]);if(!p.ver(...v)||!p.en())continue;x.drawImage(mancha2(n),p.x-15,p.y-15,30,30);x.fillStyle=CPL[n];x.beginPath();x.arc(p.x,p.y,n==='Venus'||n==='Júpiter'?4.6:3.4,0,7);x.fill()}
-  dibujarLuna(x,p,cam?11:10,cam);x.globalAlpha=1;
+  x.globalAlpha=fa;const A=astros(p.t);for(const n in A.p){const v=vec(...A.p[n]);if(!p.ver(...v)||!p.en())continue;x.drawImage(mancha2(n),p.x-15,p.y-15,30,30);x.fillStyle=CPL[n];x.beginPath();x.arc(p.x,p.y,n==='Venus'||n==='Júpiter'?4.6:3.4,0,7);x.fill();if(cam&&V.ve.has('p:'+n))marcada(x,p.x,p.y,fa)}
+  const lp=dibujarLuna(x,p,cam?11:10,cam);if(cam&&lp&&V.ve.has('luna'))marcada(x,...lp,fa);x.globalAlpha=1;if(cam)puntosVistos(x,p);
   /* suelo y volcanes */
   if(!cam){
     const nz=Math.abs(f[2])<1e-3?1e-3:f[2],Rh=2/Math.abs(nz)*k0,hx=CX+2*r[2]/nz*k0,hy=CY-2*u[2]/nz*k0,sue=mezcla([24,9,8],[70,30,22],enTre((as+16)/22,0,1));x.beginPath();if(nz>0)x.rect(0,0,W,H);x.arc(hx,hy,Rh,0,7);x.fillStyle=sue;x.globalAlpha=.93;x.fill('evenodd');x.globalAlpha=1;
@@ -1267,6 +1347,10 @@ function escena(x,p){
   }
   x.strokeStyle=cam?'rgba(255,170,130,.75)':'rgba(255,140,95,.55)';x.lineWidth=1.2;if(cam)x.setLineDash([2,7]);x.globalAlpha=fa;x.beginPath();let on=false;for(let a=0;a<=360;a+=4){const q=p.hz([sen(a),cs(a),0]);if(!q||Math.abs(q[0])>6e3||Math.abs(q[1])>6e3){on=false;continue}on?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);on=true}x.stroke();x.setLineDash([]);x.globalAlpha=1;
 }
+/* estrella reconocida por la cámara: al ajustarse, el aro se cierra sobre ella */
+function marcada(x,X,Y,fa){const k=V.fij&&!sinAnim()?enTre((performance.now()-V.fij.t0)/650,0,1):1,e=frena(k);x.globalAlpha=Math.max(.8,fa)*(.25+.75*e);x.strokeStyle='#ffe08a';x.lineWidth=1.8;x.beginPath();x.arc(X,Y,13+34*(1-e),0,7);x.stroke()}
+/* lo que la cámara ve y todavía no se reconoce */
+function puntosVistos(x,p){if(!V.pts?.length)return;const Q=V.Q?giroQ():null,g=psi==null?0:psi-V.cAz*G,z=Q||mm3(V.cAlt?ejeGiro(V.M[0],V.cAlt*G):[1,0,0,0,1,0,0,0,1],ejeGiro([0,0,1],V.Qt==='a'||!Rg?-V.cAz*G:g));x.strokeStyle='#fff1e8';x.lineWidth=1.2;x.globalAlpha=V.fij?.28:.6;for(const q of V.pts){const v=mv3(z,q.g),c=dot(v,p.f);if(c<.12)continue;const X=p.CX+p.fp*dot(v,p.r)/c,Y=p.CY-p.fp*dot(v,p.u)/c;x.beginPath();x.moveTo(X-9,Y);x.lineTo(X-5,Y);x.moveTo(X+5,Y);x.lineTo(X+9,Y);x.moveTo(X,Y-9);x.lineTo(X,Y-5);x.moveTo(X,Y+5);x.lineTo(X,Y+9);x.stroke()}x.globalAlpha=1}
 const MP={};function mancha2(n){return MP[n]||=mancha(...(n==='Marte'?[255,130,80]:[255,232,190]),.8)}
 /* nombres, en una capa aparte para que aparezcan y se vayan con suavidad */
 function letras(x,p){
@@ -1351,7 +1435,7 @@ function guiar(v,f,r){
   const h=af>65||at>75?Math.atan2(dot(v,r),dot(v,f))/G:mod(zt-zf+180,360)-180,a=at-af,p=[];
   if(sep<(halla?11:7)){if(!halla){halla=true;V.hallado=performance.now()/1000;try{navigator.vibrate?.([40,60,90])}catch{}}poner('vguia',`Ahí está ${S.n}`)}
   else{halla=false;if(Math.abs(h)>6)p.push(`gira a la ${h>0?'derecha':'izquierda'} ${Math.round(Math.abs(h)/5)*5}°`);if(Math.abs(a)>5||!p.length)p.push(`${a>0?'sube':'baja'} ${Math.max(5,Math.round(Math.abs(a)/5)*5)}°`);poner('vguia',May(p.join(' y ')))}
-  $('vb').classList.toggle('ya',halla);poner('vnota',V.nota||(V.ve.size?`La cámara confirma ${V.ve.size} de ${V.deb} estrellas del fantasma.`:'Si el fantasma no coincide con el cielo, arrastra la pantalla.'));
+  $('vb').classList.toggle('ya',halla);const[nt,es]=notaFijo();poner('vnota',nt);if($('vnota').dataset.e!==es)$('vnota').dataset.e=es;
 }
 function mejorHora(o,t){let m=[-9,0];const ini=new Date(t);if(ini.getHours()<12)ini.setDate(ini.getDate()-1);ini.setHours(18,0,0,0);for(let i=0;i<=72;i++){const q=+ini+i*6e5,h=oscuro(q)?alt0(o,q)[0]:-9;if(h>m[0])m=[h,q]}
   return m[0]<12?(['p:Venus'].includes(o.id)?'Esta noche no se ve con el cielo oscuro. Búscalo al atardecer o al amanecer.':'Esta noche no sube lo suficiente desde aquí.'):`Mejor hora: ${hora(m[1])}, a ${Math.round(m[0])}° de altura.`}
@@ -1412,40 +1496,185 @@ $('bq').oninput=()=>pintarBusca($('bq').value);$('blista').onclick=e=>{const b=e
 $('bq').onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();if($('bq').value.trim())$('blista').querySelector('[data-o]')?.click()};
 $('bcerrar').onclick=()=>cerrarHoja('busca');$('cnb').onclick=$('vcon').onclick=abrirBuscador;
 
+/* ---------- Rastreador de estrellas: ajusta el fantasma a lo que la cámara está viendo ----------
+   Mide estrellas en el video, averigua cuáles son y de ahí saca hacia dónde apunta de verdad el teléfono. Cada posibilidad recibe una
+   probabilidad según la posición, el brillo y también las estrellas que deberían verse y no están. Si no queda claro, no toca nada. */
+const mv3=(M,v)=>[M[0]*v[0]+M[1]*v[1]+M[2]*v[2],M[3]*v[0]+M[4]*v[1]+M[5]*v[2],M[6]*v[0]+M[7]*v[1]+M[8]*v[2]],tr3=M=>[M[0],M[3],M[6],M[1],M[4],M[7],M[2],M[5],M[8]];
+const mm3=(A,B)=>{const o=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)o.push(A[3*i]*B[j]+A[3*i+1]*B[3+j]+A[3*i+2]*B[6+j]);return o};
+/* giro alrededor de un eje (Rodrigues) */
+function ejeGiro(e,a){const c=Math.cos(a),s=Math.sin(a),t=1-c,[x,y,z]=e;return[t*x*x+c,t*x*y-s*z,t*x*z+s*y,t*x*y+s*z,t*y*y+c,t*y*z-s*x,t*x*z-s*y,t*y*z+s*x,t*z*z+c]}
+function expGiro(w){const a=Math.hypot(...w);return a<1e-12?[1,0,0,0,1,0,0,0,1]:ejeGiro(w.map(v=>v/a),a)}
+/* vector de giro entre dos orientaciones: A → B */
+function difGiro(A,B){const D=mm3(B,tr3(A)),c=enTre((D[0]+D[4]+D[8]-1)/2,-1,1),a=Math.acos(c),s=Math.sin(a);return a<1e-7?[0,0,0]:[D[7]-D[5],D[2]-D[6],D[3]-D[1]].map(v=>v/(2*(s||1e-9))*a)}
+const ortoGiro=M=>{const a=unit([M[0],M[3],M[6]]);let b=[M[1],M[4],M[7]];const p=dot(a,b);b=unit(b.map((v,i)=>v-p*a[i]));const c=cruz(a,b);return[a[0],b[0],c[0],a[1],b[1],c[1],a[2],b[2],c[2]]};
+
+/* lo que hay en el cielo a esta hora: catálogo y planetas, en este-norte-arriba */
+let memoC={t:0,l:'',c:null};
+function cieloAhora(t,lu=lugar){
+  const l=lu.lat+','+lu.lon;if(memoC.c&&memoC.l===l&&Math.abs(t-memoC.t)<4e3)return memoC.c;const th=lst(t,lu.lon),o=[];
+  for(let j=0;j<CAT.n&&CAT.m[j]<=4.6;j++){const e=enu(ES[4*j]/10,ES[4*j+1]/10,th,lu.lat);if(e[2]>.02)o.push({e,m:CAT.m[j]+.12/Math.max(.1,e[2]),j})}
+  const MP2={Venus:-4.1,Marte:.6,'Júpiter':-2.3,Saturno:.7};for(const p of planetas(t)){const e=enu(p.eq[0],p.eq[1],th,lu.lat);if(e[2]>.03)o.push({e,m:MP2[p.nombre],j:'p:'+p.nombre,va:p.nombre==='Marte'})}
+  o.sort((a,b)=>a.m-b.m);const L=luna(t);let lun=null;const a=enu(L.eq[0],L.eq[1],th,lu.lat);if(a[2]>.05&&L.luz>.04)lun={e:unit([a[0],a[1],a[2]-1/60.3]),m:-11,j:'luna',luz:L.luz};
+  memoC={t,l,c:{L:o,luna:lun}};return memoC.c;
+}
+const RAD=Math.PI/180,SR=.3,ld2pi=Math.log(2*Math.PI);
+/* D: puntos vistos {a,b,s} en el plano de la cámara (tangentes), {luna:true} si es la Luna. B0: orientación estimada (cámara → cielo).
+   o: {sg: error esperado de la brújula, st: de la inclinación, sk: del zoom, tx,ty: medio campo, fijo: ya estaba ajustado} */
+async function resolverCielo(D,C,B0,o,pausa){
+  let m=await resolver0(D,C,B0,o,pausa);
+  /* si quedan muchos puntos sin explicar, se busca otra vez con más estrellas y menos confianza en los sensores */
+  if(D.length>=4&&(!m||m.n<.6*D.length)){const g=await resolver0(D,C,B0,{...o,global:true,amplio:true},pausa);if(g&&(!m||g.p>m.p))m=g}
+  /* pocas coincidencias entre muchos puntos: podrían ser luces de casas o aviones */const lun=m?.par.some(p=>p[0].luna);if(m&&!(lun&&D.length<=4)&&m.n<D.length*(m.n<=3?.6:m.n<=5?.5:.45))m.seguro=Math.min(m.seguro,.5);
+  /* con tan pocas, además tiene que cuadrar con la brújula y la gravedad */if(m&&!o.sinNorte&&(m.n<=2&&Math.abs(m.ya)>(lun?40:28)||m.n===3&&Math.abs(m.ya)>32||m.n<=3&&m.ti>2.6*o.st+.6))m.seguro=Math.min(m.seguro,.5);return m;
+}
+async function resolver0(D,C,B0,o,pausa=async()=>{}){
+  const n=D.length;if(!n)return null;const z0=[B0[6],B0[7],B0[8]],area=4*Math.atan(o.tx)*Math.atan(o.ty)/RAD/RAD,lf=Math.log(1/area),q=(d,k)=>unit([d.a/k,d.b/k,-1]);
+  const cerca=C.L.filter(c=>c.m<=(o.amplio?4:3.6)),lu=D.find(d=>d.luna);
+  /* ---- posibilidades: parejas de puntos vistos contra parejas de estrellas con la misma separación ---- */
+  const hip=[];if(o.fijo)hip.push(B0);
+  const pon=(B,tope)=>{const c=B[6]*z0[0]+B[7]*z0[1]+B[8]*z0[2];if(c<Math.cos(tope*RAD))return;hip.push(B)};
+  const inc=Math.max(3,3.4*o.st)*(o.amplio?1.5:1),T=D.filter(d=>!d.luna).slice(0,o.amplio?11:7),Q=T.map(d=>q(d,1)),lunC=lu&&C.luna;
+  if(!o.fijo||o.global){
+    if(lunC){const v=q(lu,1),w=mv3(B0,v),e=C.luna.e;if(Math.abs(Math.asin(w[2])-Math.asin(e[2]))<inc*1.3*RAD)pon(mm3(ejeGiro([0,0,1],Math.atan2(e[1],e[0])-Math.atan2(w[1],w[0])),B0),inc)}
+    const V2=cerca.slice(0,o.amplio?150:T.length>3?70:95),base=T.map((d,i)=>[Q[i],i]);if(lunC)base.unshift([q(lu,1),-1]);
+    for(let i=0;i<base.length;i++)for(let j=i+1;j<base.length;j++){
+      const[p,ip]=base[i],[r,ir]=base[j],a=Math.acos(enTre(dot(p,r),-1,1));if(a<1.5*RAD)continue;const tol=(.55+.045*a/RAD*Math.min(1,o.sk/.05))*RAD,cl=Math.cos(a+tol),ch=Math.cos(Math.max(0,a-tol)),t2=unit(cruz(p,r)),t3=cruz(p,t2);
+      await pausa();const A=ip===-1?[C.luna]:V2;
+      for(const x of A)for(const y of V2){if(x===y)continue;const c=dot(x.e,y.e);if(c<cl||c>ch)continue;
+        /* inclinación: la gravedad ya la conocemos bien */
+        const s2=unit(cruz(x.e,y.e)),s3=cruz(x.e,s2),zx=x.e[2]*p[0]+s2[2]*t2[0]+s3[2]*t3[0],zy=x.e[2]*p[1]+s2[2]*t2[1]+s3[2]*t3[1],zz=x.e[2]*p[2]+s2[2]*t2[2]+s3[2]*t3[2];
+        if(zx*z0[0]+zy*z0[1]+zz*z0[2]<Math.cos(inc*RAD))continue;
+        hip.push([x.e[0]*p[0]+s2[0]*t2[0]+s3[0]*t3[0],x.e[0]*p[1]+s2[0]*t2[1]+s3[0]*t3[1],x.e[0]*p[2]+s2[0]*t2[2]+s3[0]*t3[2],x.e[1]*p[0]+s2[1]*t2[0]+s3[1]*t3[0],x.e[1]*p[1]+s2[1]*t2[1]+s3[1]*t3[1],x.e[1]*p[2]+s2[1]*t2[2]+s3[1]*t3[2],zx,zy,zz])}
+    }
+  }
+  if(!hip.length)return null;
+  /* ---- filtro rápido: cuántos puntos caen sobre alguna estrella ---- */
+  const cuenta=B=>{let c=0;for(let i=0;i<T.length;i++){const v=mv3(B,Q[i]);let ok=0;for(const x of cerca)if(v[0]*x.e[0]+v[1]*x.e[1]+v[2]*x.e[2]>.99935){ok=1.6-.18*x.m;break}c+=ok}return c};
+  let L=hip.map(B=>{const g=difGiro(B0,B);let p=cuenta(B)-.018*Math.min(60,Math.abs(g[2]/RAD))*(12/Math.max(3,o.sg));return[p,B]});L.sort((a,b)=>b[0]-a[0]);
+  const G2=[];for(const[p,B]of L){if(G2.length>=(o.fijo&&!o.global?1:o.amplio?80:46))break;if(G2.some(x=>Math.hypot(...difGiro(x,B))<.9*RAD))continue;G2.push(B)}
+  /* ---- afina cada una y calcula su probabilidad ---- */
+  let R=[];for(const B of G2){await pausa();R.push(puntuar(B,1,D,C,B0,z0,o,area,lf))}R=R.filter(Boolean).sort((a,b)=>b.p-a.p);if(!R.length)return null;
+  /* las mejores se vuelven a ajustar desde donde quedaron, ya con su zoom */
+  for(let v=0;v<2;v++){await pausa();R=[...R.slice(0,5).map(r=>{const q=puntuar(r.B,r.k,D,C,B0,z0,o,area,lf);return q&&q.p>r.p?q:r}),...R.slice(5)].sort((a,b)=>b.p-a.p)}
+  /* un farol que parezca la Luna, mirando al cielo, es raro */
+  const nada=n*lf-(lu?3.5:0)+Math.log(o.fijo?.01:.06),m=R[0];let suma=Math.exp(nada-m.p);for(const r of R.slice(1))if(Math.hypot(...difGiro(m.B,r.B))>1.6*RAD)suma+=Math.exp(r.p-m.p);m.seguro=1/(1+suma);return m;
+}
+function puntuar(B,k,D,C,B0,z0,o,area,lf){
+  let par=[];const N=[];
+  for(const tol of[2.4,1.5,1,.85]){
+    /* estrellas que caerían en el cuadro */
+    N.length=0;const Bt=tr3(B);for(const c of C.L){const v=mv3(Bt,c.e);if(v[2]>-.15)continue;const X=-v[0]/v[2],Y=-v[1]/v[2];if(Math.abs(X*k)<o.tx*1.03&&Math.abs(Y*k)<o.ty*1.03)N.push([X,Y,c])}
+    let lun=null;if(C.luna){const v=mv3(Bt,C.luna.e);if(v[2]<-.15)lun=[-v[0]/v[2],-v[1]/v[2],C.luna]}
+    par=[];const us=new Set();for(const d of D){let b=null,m=tol*RAD;const L=d.luna?(lun?[lun]:[]):N,x=d.a/k,y=d.b/k,es=1/(1+x*x+y*y);for(const c of L){if(us.has(c[2]))continue;const e=Math.hypot((c[0]-x)*es,(c[1]-y)*Math.sqrt(es)),q=e+(d.luna?0:.0012*Math.max(0,c[2].m-1));if(q<m){m=q;b=c}}if(b){us.add(b[2]);par.push([d,b[2],m])}}
+    if(!par.length)return null;
+    /* giro que mejor encaja; la gravedad ayuda cuando hay pocas */
+    for(let v=0;v<3;v++){const A=[[0,0,0],[0,0,0],[0,0,0]],b=[0,0,0],su=(u,e,w)=>{for(let i=0;i<3;i++)for(let j=0;j<3;j++)A[i][j]+=w*((i===j?1:0)-u[i]*u[j]);const c=cruz(u,e);for(let i=0;i<3;i++)b[i]+=w*c[i]};
+      for(const[d,c]of par){const q=unit([d.a/k,d.b/k,-1]),u=mv3(B,q),e=c.e,r=Math.hypot(u[0]-e[0],u[1]-e[1],u[2]-e[2])/RAD;su(u,e,(d.luna?.25:1)/(1+(r/.7)**2))}
+      const wg=(SR/o.st)**2;su(mv3(B,z0),[0,0,1],wg);
+      /* con un solo punto, el rumbo sale de él; con dos o más, la brújula casi no cuenta */
+      {const h=mv3(B0,[1,0,0]),g=mv3(B0,[0,1,0]),wy=(SR/o.sg)**2;su(mv3(B,[1,0,0]),h,wy);su(mv3(B,[0,1,0]),g,wy)}
+      const w=resolver(A,b);if(!w)break;B=mm3(expGiro(w),B)}
+    B=ortoGiro(B);
+    /* zoom real de la cámara, si hay suficientes estrellas repartidas */
+    if(par.filter(p=>!p[0].luna).length>=3){const Bq=tr3(B),s2=(SR*RAD)**2;let u=1/(o.sk*o.sk),d=u;for(const[p,c]of par){if(p.luna)continue;const v=mv3(Bq,c.e),X=-v[0]/v[2],Y=-v[1]/v[2],e=1/(1+X*X+Y*Y)**2;u+=e*(p.a*X+p.b*Y)/s2;d+=e*(X*X+Y*Y)/s2}k=enTre(u/d,.75,1.3)}
+  }
+  /* probabilidad: aciertos, puntos sin explicar, estrellas que faltan, brillo, brújula, inclinación y zoom */
+  const Bt=tr3(B);let p=0,err=0;const vis=new Set(par.map(x=>x[1])),fl=[];
+  for(const[d,c]of par){const v=mv3(B,unit([d.a/k,d.b/k,-1])),r=Math.acos(enTre(dot(v,c.e),-1,1))/RAD,s=d.luna?.7:SR;err+=r*r;p+=-ld2pi-2*Math.log(s)-r*r/2/s/s;if(!d.luna&&!c.va)fl.push([c.m,-1.0857*Math.log(d.s)])}
+  p+=(D.length-par.length)*lf-(D.some(d=>d.luna)&&!par.some(x=>x[0].luna)?3.5:0);
+  if(fl.length>1){const z=med(fl.map(f=>f[1]-f[0]));for(const[m,f]of fl){const e=Math.max(-3,Math.min(3,f-m-z));p+=.45-e*e*.52}}
+  let mejor=-1e9,lim=0;for(let ml=-2;ml<=5;ml+=.25){let s=0;for(const[X,Y,c]of N){const P=.95/(1+Math.exp((c.m-ml)/.32));if(vis.has(c))s+=Math.log(P+1e-4);else if(Math.abs(X*k)<o.tx*.95&&Math.abs(Y*k)<o.ty*.95&&!c.va)s+=Math.log(1-P)}if(s>mejor){mejor=s;lim=ml}}p+=mejor;
+  const g=difGiro(B0,B),ya=g[2]/RAD,c0=enTre(B[6]*z0[0]+B[7]*z0[1]+B[8]*z0[2],-1,1),ti=Math.acos(c0)/RAD;
+  p+=Math.log(.91*Math.exp(-ya*ya/2/o.sg/o.sg)/(2.507*o.sg)+.09/360)-ld2pi-2*Math.log(o.st)-ti*ti/2/o.st/o.st-.5*((k-1)/o.sk)**2;
+  /* cuánto queda determinado: evita que dos puntos parezcan más seguros de lo que son */
+  p+=3*Math.log(SR/Math.sqrt(Math.max(1,par.length-1)))+2.7;
+  return{B,k,p,par,n:par.length,err:Math.sqrt(err/par.length),lim,ya,ti,deb:N.filter(x=>x[2].m<=lim).length};
+}
+
 /* ---------- Cámara en vivo ---------- */
-function correr(dx,dy){V.cAz-=dx*V.gpp/Math.max(.3,cs(altaz(V.M[2])[0]));V.cAlt+=dy*V.gpp}
-/* --- Comparación: busca en el video las estrellas que el fantasma dice que deben estar --- */
-const cvc=document.createElement('canvas'),cxc=cvc.getContext('2d',{willReadFrequently:true});let fAnt=null,previo=null,fallas=0;
-function comparar2(){
-  if(toma||!conVideo()||!V.M||document.hidden)return;const f=V.M[2],quieto=fAnt&&dot(f,fAnt)>cs(1.2);fAnt=f;if(!quieto||performance.now()-(V.mano||0)<1500)return;
-  const t=Date.now();if(altura(sol(t),t,lugar)[0]>-8){V.ve.clear();return}
-  const W=cv.clientWidth,H=cv.clientHeight,k=Math.min(960/Math.max(W,H),1/Math.max(W/vid.videoWidth,H/vid.videoHeight)),w=Math.round(W*k),h=Math.round(H*k),s=Math.max(W/vid.videoWidth,H/vid.videoHeight)*k;cvc.width=w;cvc.height=h;
-  try{cxc.drawImage(vid,(w-vid.videoWidth*s)/2,(h-vid.videoHeight*s)/2,vid.videoWidth*s,vid.videoHeight*s)}catch{return}
-  const est=estrellas(luz(cxc.getImageData(0,0,w,h).data,w*h),w,h,22),[r,u]=V.M,fp=focal(W,H),th=lst(t,lugar.lon),deb=[];
-  for(let i=0,j=0;i<ES.length&&ES[i+2]<=36&&deb.length<26;i+=4,j++){const v=enu(ES[i]/10,ES[i+1]/10,th,lugar.lat),z=dot(v,f);if(z<.3||v[2]<.03)continue;const x=(W/2+fp*dot(v,r)/z)*k,y=(H/2-fp*dot(v,u)/z)*k;if(x>0&&y>0&&x<w&&y<h)deb.push([x,y,j])}
-  V.deb=deb.length;const gr=fp*G*k,tol=.75*gr,R=(V.ve.size?4:14)*gr;let mejor=[];
-  for(const e of deb)for(const d of est){const dx=d.x-e[0],dy=d.y-e[1];if(dx*dx+dy*dy>R*R)continue;const m=[],us=new Set();for(const q of deb){let b=null,bd=tol*tol;for(const p of est){if(us.has(p))continue;const a=(p.x-q[0]-dx)**2+(p.y-q[1]-dy)**2;if(a<bd){bd=a;b=p}}if(b){us.add(b);m.push([b.x-q[0],b.y-q[1],q[2]])}}if(m.length>mejor.length)mejor=m}
-  /* Cinco o más, y dos veces seguidas en el mismo lugar: así no se confunde con puntos de ruido */
-  const n=mejor.length,mx=med(mejor.map(m=>m[0])),my=med(mejor.map(m=>m[1])),vale=n>=5&&n>=.33*Math.min(est.length,deb.length),az=vale?[V.cAz-mx/k*V.gpp,V.cAlt+my/k*V.gpp]:null,igual=vale&&previo&&Math.abs(az[0]-previo[0])<2.5&&Math.abs(az[1]-previo[1])<2.5;previo=az;
-  if(igual){fallas=0;V.ve=new Set(mejor.map(m=>m[2]));correr(.7*mx/k,.7*my/k);previo=[V.cAz,V.cAlt]}else if(!vale&&++fallas>3)V.ve.clear();
+/* arrastrar con el dedo: mueve el fantasma, esté o no ajustado con estrellas */
+function correr(dx,dy){
+  const a=dx*V.gpp/Math.max(.3,cs(altaz(V.M[2])[0])),b=dy*V.gpp;
+  if(V.Q){V.Q=mm3(ejeGiro(V.M[0],b*G),mm3(ejeGiro([0,0,1],a*G),V.Q));V.fij=null;V.ve.clear();cand=null}else{V.cAz-=a;V.cAlt+=b}
+}
+/* --- Ajuste con las estrellas que ve la cámara --- */
+const cvc=document.createElement('canvas'),cxc=cvc.getContext('2d',{willReadFrequently:true}),POSES=[],CUAD=[],DEF=[];let ojo=null,cand=null,psiL=0,idC=0,vez=0,resolviendo=false;
+/* dónde estaba el teléfono cuando se captó ese cuadro */
+function poseEn(t){let a=null;for(let i=POSES.length-1;i>=0;i--){if(POSES[i].t<=t){a=POSES[i];break}}return a||POSES[0]}
+function camaraG(R){const o=screen.orientation?.angle||0,c=cs(o),s=sen(o);return mm3(R,[c,s,0,-s,c,0,0,0,1])}
+const giroQ=()=>V.Qt==='g'&&psi!=null?mm3(ejeGiro([0,0,1],Math.atan2(Math.sin(psi-psiL),Math.cos(psi-psiL))),V.Q):V.Q;
+function olvidar(){V.Q=null;V.fij=null;V.pts=[];V.ve.clear();cand=null;CUAD.length=0}
+async function vigia(s){
+  olvidar();DEF.length=0;let eq=null;try{eq=await armarEquipo(false,1)}catch{}if(s!==sesion){eq?.fin();return}ojo=eq;const chan=vid.requestVideoFrameCallback;let desde=performance.now();V.busco=desde;
+  while(s===sesion&&V.vivo){
+    let tc=null;if(chan&&conVideo())await Promise.race([new Promise(r=>vid.requestVideoFrameCallback((n,m)=>{tc=m.captureTime??m.presentationTime-60;r()})),espera(700)]);else await espera(160);
+    if(s!==sesion)break;if(toma||!conVideo()||!V.M||document.hidden||performance.now()-(V.mano||0)<1300||!POSES.length){await espera(150);continue}
+    const t=Date.now();V.dia=altura(sol(t),t,lugar)[0]>-7;if(V.dia){V.pts=[];await espera(600);continue}
+    const tq=tc??performance.now()-70,P=poseEn(tq),P2=poseEn(tq-120);if(P2&&P2!==P&&Math.acos(enTre(dot([P.R[2],P.R[5],P.R[8]],[P2.R[2],P2.R[5],P2.R[8]]),-1,1))/G/Math.max(.03,(P.t-P2.t)/1000)>3.2){V.mueve=performance.now();await espera(60);continue}      /* moviéndose rápido las estrellas salen corridas */
+    const vw=vid.videoWidth,vh=vid.videoHeight,k=Math.min(1,960/Math.max(vw,vh)),w=Math.round(vw*k),h=Math.round(vh*k),fp=.75*Math.max(vw,vh)*k*V.cal;if(cvc.width!==w||cvc.height!==h){cvc.width=w;cvc.height=h;CUAD.length=0}
+    let px;try{cxc.drawImage(vid,0,0,w,h);px=cxc.getImageData(0,0,w,h).data}catch{await espera(300);continue}
+    const Bg=camaraG(P.R),id=++idC,ah=performance.now(),usar=[];
+    for(const c of CUAD){const D=mm3(tr3(c.Bg),Bg);if(ah-c.t>4500||c.ty!==P.ty||D[8]<cs(5))continue;/* pixel del cuadro de hoy → pixel de aquel cuadro */const K=[1/fp,0,-w/2/fp,0,-1/fp,h/2/fp,0,0,-1],Z=mm3(D,K),J=[-fp,0,w/2,0,fp,h/2,0,0,1];usar.push([c.id,mm3(J,Z)])}
+    let r;try{r=await eq.pedir(0,'verCielo',{px,w,h,id,usar:usar.slice(-7)},[px.buffer])}catch{break}if(s!==sesion)break;
+    CUAD.push({id,Bg,t:ah,ty:P.ty});while(CUAD.length>9)CUAD.shift();
+    /* un punto que se queda en el mismo pixel aunque el teléfono gire es un defecto del sensor */
+    const nuevo=!DEF.some(d=>Math.acos(enTre(dot([d.Bg[2],d.Bg[5],d.Bg[8]],[Bg[2],Bg[5],Bg[8]]),-1,1))<1.6*G);
+    const malo=e=>{let c=0;for(const d of DEF)if(Math.acos(enTre(dot([d.Bg[2],d.Bg[5],d.Bg[8]],[Bg[2],Bg[5],Bg[8]]),-1,1))>1.6*G&&d.e.some(q=>Math.hypot(q[0]-e[0],q[1]-e[1])<1.6))c++;return c>=2};
+    if(nuevo){DEF.push({Bg,e:r.est});if(DEF.length>10)DEF.shift()}
+    const D=r.est.filter(e=>!malo(e)).map(e=>({a:(e[0]-w/2)/fp,b:-(e[1]-h/2)/fp,s:e[2]}));if(r.lu)D.unshift({a:(r.lu.x-w/2)/fp,b:-(r.lu.y-h/2)/fp,s:999,luna:true});
+    V.pts=D.map(d=>({g:mv3(Bg,unit([d.a,d.b,-1])),luna:d.luna}));V.nv=D.length;V.brv=r.br;V.sucio=true;
+    if((V.nv>=2||r.lu)&&(++vez%2===0||!V.fij))await decidir(D,Bg,P.ty,w/2/fp,h/2/fp,s);
+    if(!V.nv||V.nv<2&&!r.lu){if(V.fij&&ah-V.fij.t>3500)V.ve.clear()}
+    await espera(V.fij?260:90);
+  }
+  eq?.fin();if(ojo===eq)ojo=null;
+}
+let tP=0;const pausa=async()=>{if(performance.now()-tP>7){await new Promise(r=>setTimeout(r));tP=performance.now()}};
+async function decidir(D,Bg,ty,tx,tyy,s){
+  if(ty==='g'&&psi==null)return;const mano=V.mano&&performance.now()-V.mano<6e4,gr=ty==='g'?psi-V.cAz*G:-V.cAz*G,suelto=mm3(ejeGiro(V.M[0],V.cAlt*G),ejeGiro([0,0,1],gr)),Q0=V.Q&&V.Qt===ty?giroQ():suelto,zo=guardado('zoom');
+  const fijo=!!V.fij,o=fijo?{sg:1.6,st:1,fijo:true,global:vez%12===0}:{sg:mano?6:sinNorte?120:nb<25?20:14,st:mano?2.2:1.8};Object.assign(o,{sinNorte:sinNorte&&ty==='g',sk:zo?.025:.07,tx,ty:tyy});
+  tP=performance.now();const t0=tP,m=await resolverCielo(D,cieloAhora(Date.now()),mm3(Q0,Bg),o,pausa);if(s!==sesion||(V.mano||0)>t0)return;
+  const luna=D[0]?.luna&&m?.par.some(p=>p[0].luna),vale=m&&(m.n>=3?m.seguro>.99:m.n===2?m.seguro>(luna?.985:.995):luna&&m.seguro>.97);V.ult=m&&{n:m.n,seguro:m.seguro};
+  if(!vale){const sin=fijo?performance.now()-V.fij.t:0;if(sin>4000)V.ve.clear();
+    /* si se ajustó con muy pocas y ya no cuadra con lo que se ve, se deshace; si fue con muchas, solo se vuelve a buscar */
+    if(sin>5e3&&V.fij.n<=3&&D.length>=3)return olvidar();if(sin>2e4&&D.length>=5){V.fij=null;V.busco=performance.now()}
+    if(cand&&performance.now()-cand.t>5000)cand=null;return}
+  const Q=ortoGiro(mm3(m.B,tr3(Bg))),dg=V.Q&&fijo?Math.hypot(...difGiro(Q0,Q))/G:99;
+  if(dg>2.6){/* algo nuevo o distinto: hay que verlo varias veces en el mismo lugar antes de creerlo */
+    if(cand&&Math.hypot(...difGiro(cand.Q,Q))/G<(m.n>2?1.4:2.4)&&cand.ty===ty)cand.c++;else cand={c:1};Object.assign(cand,{Q,ty,t:performance.now()});if(cand.c<(m.n>=5?2:m.n>=3?3:4))return;
+  }
+  const primera=!fijo||dg>2.6;cand=null;V.Q=primera?Q:mm3(expGiro(difGiro(Q0,Q).map(v=>v*(m.n>=4?.5:.22))),Q0);V.Qt=ty;psiL=psi??0;V.cAz=V.cAlt=0;V.mano=0;$('vcorr').hidden=true;
+  V.fij={n:m.n,luna,t:performance.now(),t0:primera?performance.now():V.fij.t0,err:m.err};V.ve=new Set(m.par.map(p=>p[1].j));
+  if(primera){V.desl=performance.now();try{navigator.vibrate?.([18,40,30])}catch{}}
+  /* zoom real de la lente: se aprende poco a poco y queda guardado */
+  if(m.n>=5&&m.err<.45){V.cal=enTre(V.cal*m.k**.35,.7,1.45);if(!primera&&Math.abs(m.k-1)<.012){guardado('zoom',1);guardado('cal',V.cal)}}
   pintarCielo();
 }
-setInterval(comparar2,650);
+/* qué se le dice a la persona */
+function notaFijo(){
+  if(V.nota)return[V.nota,''];if(!conVideo())return['Si el fantasma no coincide con el cielo, arrastra la pantalla.',''];if(V.dia)return['Cuando oscurezca, el fantasma se ajustará solo con las estrellas.',''];
+  const f=V.fij,a=performance.now();if(f){const v=a-f.t<9e3;return[f.luna&&f.n===1?'Fantasma ajustado con la Luna.':f.n===2?'Fantasma ajustado con 2 estrellas. Con más queda mejor.':f.n===3?'Fantasma ajustado con 3 estrellas. Con más queda mejor.':`Fantasma ajustado con ${f.n} estrellas.`,v?'fijo':'']}
+  if(a-(V.mueve||0)<500)return['Muévelo más despacio para reconocer las estrellas.','busca'];if((V.nv||0)<2)return[a-V.busco>14e3?'Casi no veo estrellas. Apunta a las más brillantes o arrastra el fantasma.':'Buscando estrellas para ajustar el fantasma.','busca'];
+  return[a-V.busco>16e3?`Veo ${V.nv} puntos, pero aún no sé cuáles son. Apunta a otra parte o arrastra.`:`Veo ${V.nv} puntos. Reconociendo cuáles son.`,'busca'];
+}
 
 /* --- Búsqueda en vivo: el giroscopio da el movimiento y la brújula corrige el norte poco a poco --- */
 let Rg=null,tg=0,psi=null,nb=0,sinNorte=false,flujo=null,quiereCam=true,sesion=0,candadoV=null;
 function matriz(e){const a=e.alpha,b=e.beta,g=e.gamma;return[cs(a)*cs(g)-sen(a)*sen(b)*sen(g),-cs(b)*sen(a),cs(a)*sen(g)+cs(g)*sen(a)*sen(b),cs(g)*sen(a)+cs(a)*sen(b)*sen(g),cs(a)*cs(b),sen(a)*sen(g)-cs(a)*cs(g)*sen(b),-cs(b)*sen(g),sen(b),cs(b)*cs(g)]}
-function componer(R,giroZ,k){
+function componer(R,giroZ,k,ty){
+  const fijoQ=V.Q&&V.Qt===ty?giroQ():null;if(V.Q&&!fijoQ)olvidar();
+  /* al ajustarse, el fantasma se desliza a su sitio en vez de saltar */
+  if(V.desl&&performance.now()-V.desl<900)k=Math.min(k,.13);
   const c=Math.cos(giroZ-V.cAz*G),s=Math.sin(giroZ-V.cAz*G),z=v=>[c*v[0]-s*v[1],s*v[0]+c*v[1],v[2]],n=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
-  const x=z([R[0],R[3],R[6]]),y=z([R[1],R[4],R[7]]),o=screen.orientation?.angle||0;let r=x.map((v,i)=>v*cs(o)-y[i]*sen(o)),u=x.map((v,i)=>v*sen(o)+y[i]*cs(o));
-  if(V.cAlt){const f=[u[1]*r[2]-u[2]*r[1],u[2]*r[0]-u[0]*r[2],u[0]*r[1]-u[1]*r[0]];u=u.map((v,i)=>v*cs(V.cAlt)-f[i]*sen(V.cAlt))}
+  const x=fijoQ?mv3(fijoQ,[R[0],R[3],R[6]]):z([R[0],R[3],R[6]]),y=fijoQ?mv3(fijoQ,[R[1],R[4],R[7]]):z([R[1],R[4],R[7]]),o=screen.orientation?.angle||0;let r=x.map((v,i)=>v*cs(o)-y[i]*sen(o)),u=x.map((v,i)=>v*sen(o)+y[i]*cs(o));
+  if(V.cAlt&&!fijoQ){const f=[u[1]*r[2]-u[2]*r[1],u[2]*r[0]-u[0]*r[2],u[0]*r[1]-u[1]*r[0]];u=u.map((v,i)=>v*cs(V.cAlt)-f[i]*sen(V.cAlt))}
   if(V.M){r=r.map((v,i)=>V.M[0][i]*(1-k)+v*k);u=u.map((v,i)=>V.M[1][i]*(1-k)+v*k)}
   r=n(r);const p=dot(r,u);u=n(u.map((v,i)=>v-p*r[i]));V.M=[r,u,[u[1]*r[2]-u[2]*r[1],u[2]*r[0]-u[0]*r[2],u[0]*r[1]-u[1]*r[0]]];pintarCielo();
 }
 function sensor(e){
-  if(e.alpha==null||e.beta==null)return;const R=matriz(e),abs=e.absolute||e.type==='deviceorientationabsolute',ya=performance.now();
-  if(!abs){vigilar(R,.3);Rg=R;tg=ya;if(psi==null){if(ya-V.ini<1500)return;psi=0;sinNorte=true;V.nota='No encuentro el norte. Arrastra hasta que el mapa coincida con el cielo.'}return componer(R,psi,.55)}
-  if(!Rg||ya-tg>400){vigilar(R,1.3);return componer(R,0,.16)}          /* solo hay brújula */
+  if(e.alpha==null||e.beta==null)return;const R=matriz(e),abs=e.absolute||e.type==='deviceorientationabsolute',ya=performance.now(),apunta=ty=>{POSES.push({t:ya,R,ty});while(POSES.length>120)POSES.shift()};
+  if(!abs){vigilar(R,.3);Rg=R;tg=ya;apunta('g');if(psi==null){if(ya-V.ini<1500)return;psi=0;sinNorte=true;V.nota='No encuentro el norte. Arrastra hasta que el mapa coincida con el cielo.'}return componer(R,psi,.55,'g')}
+  if(!Rg||ya-tg>400){vigilar(R,1.3);apunta('a');return componer(R,0,.16,'a')}          /* solo hay brújula */
   const M=(i,j)=>R[3*i]*Rg[3*j]+R[3*i+1]*Rg[3*j+1]+R[3*i+2]*Rg[3*j+2],p=Math.atan2(M(1,0)-M(0,1),M(0,0)+M(1,1));
   if(psi==null||sinNorte){psi=p;sinNorte=false;V.nota=''}else psi+=Math.atan2(Math.sin(p-psi),Math.cos(p-psi))*(++nb<60?.12:.015);
 }
@@ -1453,7 +1682,8 @@ async function camara(si){
   const s=sesion;flujo?.getTracks().forEach(t=>t.stop());flujo=null;vid.srcObject=null;vid.hidden=true;$('vcam').setAttribute('aria-pressed',si);
   V.ve.clear();$('vf').hidden=$('disp').hidden=!si;if(!si)return pintarCielo();
   try{const f=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:oscuro(Date.now())?12:30}}});if(s!==sesion||!V.vivo){f.getTracks().forEach(t=>t.stop());return}flujo=f;vid.srcObject=f;vid.hidden=false;vid.onloadedmetadata=vid.onresize=pintarCielo;await vid.play().catch(()=>{});
-    try{const p=f.getVideoTracks()[0],q=p.getCapabilities?.()||{},a={};if(q.focusMode?.includes('manual')&&q.focusDistance)Object.assign(a,{focusMode:'manual',focusDistance:q.focusDistance.max});if(oscuro(Date.now())&&q.exposureCompensation)a.exposureCompensation=q.exposureCompensation.max;if(Object.keys(a).length)await p.applyConstraints({advanced:[a]})}catch{}
+    try{const p=f.getVideoTracks()[0],q=p.getCapabilities?.()||{},a={};if(q.focusMode?.includes('manual')&&q.focusDistance)Object.assign(a,{focusMode:'manual',focusDistance:q.focusDistance.max});if(oscuro(Date.now())&&q.exposureCompensation)a.exposureCompensation=q.exposureCompensation.max;if(Object.keys(a).length)await p.applyConstraints({advanced:[a]});
+      if(oscuro(Date.now())&&q.exposureMode?.includes('manual')&&q.exposureTime?.max>400){await espera(1300);if(s===sesion&&flujo===f&&!toma&&brilloVideo()<26){await p.applyConstraints({advanced:[{...a,exposureCompensation:undefined,exposureMode:'manual',exposureTime:Math.min(q.exposureTime.max,1250),...(q.iso?{iso:Math.min(q.iso.max,3200)}:{})}]});await espera(900);const b=brilloVideo();if(s===sesion&&flujo===f&&!toma&&(b<4||b>170))await p.applyConstraints({advanced:[{...a,exposureMode:'continuous'}]})}}}catch{}
     return true}
   catch{if(s===sesion){$('vcam').setAttribute('aria-pressed',false);$('vf').hidden=$('disp').hidden=true;V.nota='La cámara no está disponible aquí. Sigo solo con el giroscopio.'}return false}
 }
@@ -1545,18 +1775,18 @@ async function abrirVivo(){
   decirB('');
   if(window.claude?.use){try{const p=await claude.use('permissions');if(p){guardado('pide',Date.now());await p.request(['camera','motion']);guardado('pide',0)}}catch{}}
   try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch{}
-  const s=++sesion;Object.assign(V,{vivo:true,exp:0,M:null,nota:'',ini:performance.now(),cAz:0,cAlt:0,mano:0});V.ve.clear();previo=fAnt=null;Rg=null;psi=null;nb=0;sinNorte=false;halla=false;$('vcorr').hidden=true;
+  const s=++sesion;Object.assign(V,{vivo:true,exp:0,M:null,nota:'',ini:performance.now(),cAz:0,cAlt:0,mano:0});olvidar();POSES.length=0;V.nv=0;V.desl=0;V.dia=false;Rg=null;psi=null;nb=0;sinNorte=false;halla=false;$('vcorr').hidden=true;
   cv=$('mapav');cx=cv.getContext('2d');$('vconn').textContent=elegido().n;V.trazo=0;V.hallado=0;$('vivo').hidden=false;$('todo').inert=true;$('vb').classList.remove('ya');poner('vguia','Levanta el teléfono hacia el cielo');poner('vnota','');$('vcerrar').focus();try{history.pushState(null,'')}catch{}
   for(const n of['deviceorientationabsolute','deviceorientation'])addEventListener(n,sensor);
   try{candadoV=await navigator.wakeLock?.request('screen')}catch{}
-  if(quiereCam)camara(true);
+  if(quiereCam)camara(true);vigia(s);
   setTimeout(()=>{if(s===sesion&&V.vivo&&!V.M&&flujo){poner('vguia','Cámara lista');poner('vnota','Sin giroscopio aquí: puedes tomar fotos, pero no hay guía ni fantasma.');return}if(s===sesion&&V.vivo&&!V.M)cerrarVivo(window.claude?.use?'Aquí no hay acceso al giroscopio. La app de Claude no lo permite: abre esta página en Chrome desde tu teléfono.':'Este dispositivo o navegador no da acceso al giroscopio. Ábrela en Chrome desde tu teléfono.')},3200);
 }
 $('brujula').onclick=$('tomarf').onclick=abrirVivo;
 $('vcerrar').onclick=()=>cerrarVivo();addEventListener('popstate',()=>cerrarVivo());
 $('vcam').onclick=()=>{quiereCam=vid.hidden;V.nota='';camara(quiereCam)};
 $('fan').value=V.fan;$('fan').oninput=e=>{V.fan=+e.target.value;guardado('fan',V.fan);pintarCielo()};
-$('vcorr').onclick=()=>{V.cAz=V.cAlt=0;$('vcorr').hidden=true};
+$('vcorr').onclick=()=>{V.cAz=V.cAlt=0;V.mano=0;olvidar();V.busco=performance.now();$('vcorr').hidden=true};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cerrarHoja('busca');cerrarVivo()}else V.sucio=true});
 
 
@@ -1615,15 +1845,17 @@ function contarQue(I,st){
   if(e.malos>40)L.push(`Hallé ${d(e.malos,0)} pixeles del sensor con defecto, porque se quedaban fijos mientras el cielo se movía, y los corregí.`);else if(e.curados)L.push(`Quité ${e.curados} pixeles calientes, más angostos que cualquier estrella.`);
   if(f.ca){const m=Math.max(...f.ca.map(k=>k?Math.abs(k[2]+k[3]):0));if(m>.08)L.push(`Tu lente corre los colores hasta ${d(m)} pixeles en las esquinas. Los junté.`)}
   if(f.n)L.push(`Medí la forma de ${f.n} estrellas y las afiné de ${d(Math.max(...f.ancho))} a ${d(f.meta)} pixeles de ancho.`);
+  if(e.drizzle)L.push(`Usé drizzle: con el movimiento del cielo entre tus fotos armé una imagen de ${d(e.drizzle.a,0)} pixeles de largo, ${d(e.drizzle.z)} veces más fina que la combinación normal, solo con pixeles de tus fotos.`);
+  else if(e.sinDrizzle)L.push({fotos:'No usé drizzle: hacen falta 6 fotos buenas o más.',quieto:'No usé drizzle: el cielo casi no se movió entre las fotos. Deja pasar unos minutos entre la primera y la última.',memoria:'No usé drizzle: al teléfono no le alcanzó la memoria. Es la combinación normal.','tamaño':'No usé drizzle: con este tamaño no agregaba detalle.'}[e.sinDrizzle]);
   if(e.estrellas)L.push(`Dejé ${d(e.estrellas,0)} puntos que superan claramente al grano. Lo demás no se dibuja.`);
   if(I.cal)L.push(`Calibré el color con ${I.cal} estrellas del catálogo.`);
   $('quel').innerHTML=L.map(t=>`<li>${esc(t)}</li>`).join('');$('que').hidden=!L.length;
 }
 async function procesar(ff,ej){
-  const t=++turno;rev++;clearTimeout(reloj);alto?.();decir('');rec=null;RL=null;pintarTrazo(1);if(!ej){poner('pie','Mejorando tus fotos');$('consejo').hidden=true}for(const k of['guardar','zoom','compartir','lineas','paisaje'])$(k).disabled=true;clearTimeout(relojA);final=null;$('reconoce').hidden=true;$('lineas').hidden=$('paisaje').hidden=$('que').hidden=true;
+  const t=++turno;rev++;clearTimeout(reloj);alto?.();decir('');rec=null;RL=null;pintarTrazo(1);if(!ej){poner('pie','Mejorando tus fotos');$('consejo').hidden=true}for(const k of['guardar','zoom','compartir','lineas','paisaje'])$(k).disabled=true;clearTimeout(relojA);final=null;$('reconoce').hidden=true;$('lineas').hidden=$('paisaje').hidden=$('que').hidden=$('masd').hidden=true;
   const vivo=()=>t===turno,max=+$('res').value;let candado=null;try{candado=await navigator.wakeLock?.request('screen')}catch{}
   try{
-    $('modos').hidden=ff.length<2;const ras=modo==='rastros'&&ff.length>1,q=ras?await rastros(ff,max,avisar,vivo):await combinar(ff,max,avisar,vivo);if(!q||!vivo())return;
+    $('modos').hidden=ff.length<2;const ras=modo==='rastros'&&ff.length>1,q=ras?await rastros(ff,max,avisar,vivo):await combinar(ff,max,avisar,vivo,ej?'no':false);if(!q||!vivo())return;
     const A=analizar(q.st),I=q.info;
     /* en los rastros el paisaje ya está fijo; al combinar, lo separa el propio motor */
     if(ras){avisar(.93,'Buscando el paisaje');await tick();const m=buscarPaisaje(q.st,A);if(!vivo())return;if(m){const n=q.st.w*q.st.h,c=[q.st.R,q.st.G,q.st.B].map(a=>a.slice()),v=[];for(let i=0;i<n;i+=17)if(m[i]>.9)v.push((c[0][i]+c[1][i]+c[2][i])/3);q.st.pa={m,c,g:enTre(.0062/Math.max(1e-4,med(v)),.35,2.2)}}}
@@ -1635,6 +1867,7 @@ async function procesar(ff,ej){
     poner('pie',ej?(ras?'Ejemplo simulado: así se ven los rastros.':'Ejemplo simulado de Orión, no es una foto real.'):ras?`Rastros de ${I.usadas} fotos seguidas.`:una?`Una sola foto, con ${ne} estrellas de señal clara.`:`${I.usadas} de ${I.total} fotos, ${v1} veces menos ruido${ne>1.1*I.e1?`, de ${I.e1} a ${ne} estrellas`:''}.`);
     $('eti').textContent=una?'Original':'Una foto';$('etd').textContent=ras?'Rastros':una?'Limpia':'Combinada';
     poner('consejo',ras?(I.usadas<30&&!ej?'Mientras más fotos seguidas, más largos salen. Con 60 ya se nota el giro.':''):una?'Con 12 o más distintas del mismo cielo aparecen más estrellas.':ej?'Sirve una sola foto, pero con 12 o más distintas del mismo cielo aparecen más estrellas.':I.usadas<12?`Con 12 o más fotos distintas saldría mejor: ahora van ${I.usadas}.`:'');$('consejo').hidden=!$('consejo').textContent;
+    /* con fotos grandes el drizzle es opcional: tarda más */$('masd').hidden=ej||ras||max>2400||!!I.ex?.drizzle||I.usadas<6||!(I.nat>1.2*max)||!(I.mov>1.2);
     $('tomarf').classList.toggle('pr',ej);$('guardar').classList.toggle('pr',!ej);
     const G2={};for(const f of I.fuera)(G2[f.por]??=[]).push(f.nombre);const m=I.fuera.length?'No usé '+Object.entries(G2).map(([p,n])=>n.length===1?`${n[0]}: ${p}`:`${n.length} fotos: ${p}`).join('; ')+'.':'';
     decir([m,ff.camara&&`Cámara: ${ff.camara}.`].filter(Boolean).join(' '));for(const k of['guardar','zoom','compartir'])$(k).disabled=false;$('paisaje').disabled=!q.st.pa;$('paisaje').hidden=!q.st.pa;$('paisaje').setAttribute('aria-pressed',P.paisaje);
@@ -1650,6 +1883,7 @@ async function procesar(ff,ej){
   finally{if(t===turno){$('prog').hidden=true;$('escena').classList.remove('trabaja');if(pila&&$('guardar').disabled)for(const k of['guardar','zoom','compartir'])$(k).disabled=false}try{candado?.release()}catch{}}
 }
 $('arch').onchange=e=>{const f=[...e.target.files];e.target.value='';if(!f.length)return;f.sort((a,b)=>a.name.localeCompare(b.name,'es',{numeric:true}));fotos=f.map(x=>({file:x,nombre:x.name}));if(f.length<2&&modo==='rastros'){modo='nitido';ponerModo()}procesar(fotos,false)};
+$('masd').onclick=()=>{$('res').value='4000';procesar(fotos,false)};
 $('res').onchange=()=>procesar(fotos||ejemplo(),!fotos);
 $('zoom').onclick=()=>{cerca=!cerca;$('comp').hidden=cerca;$('zoom').setAttribute('aria-pressed',cerca);$('zoom').setAttribute('aria-label',cerca?'Ver completa':'Ver de cerca');const e=$('escena');e.style.height=cerca?Math.max(300,e.clientHeight)+'px':'';encuadrar();if(cerca)e.scrollTo((e.scrollWidth-e.clientWidth)/2,(e.scrollHeight-e.clientHeight)/2)};
 /* cada resultado se guarda solo en Mis fotos, y queda listo para compartir al instante */
