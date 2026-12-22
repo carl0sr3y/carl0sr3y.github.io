@@ -73,6 +73,8 @@ body:not(.enmapa) .dock::before{content:'';position:fixed;z-index:-1;left:0;righ
 .et{position:absolute;bottom:12px;font-size:13.5px;line-height:1;padding:7px 11px;border-radius:14px;background:rgba(18,8,8,.72);pointer-events:none}.et.i{left:12px}.et.d{right:12px}
 .caja>.red{position:absolute;top:10px;right:10px}
 .prog{position:absolute;inset:auto 12px 12px;background:rgba(18,8,8,.94);border:1px solid var(--linea);border-radius:18px;padding:12px 16px;line-height:1.35}
+/* marca de agua */
+.firma{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 0 0;font-size:13px;line-height:1.2;letter-spacing:.02em;color:var(--ink);opacity:.5}.firma i{width:1px;height:15px;background:currentColor}#inf .firma{margin:12px 0 -8px;pointer-events:none}
 .fauto{width:100%}.fauto b{color:var(--ac)}.fauto .barra{display:block;height:4px;border-radius:2px;overflow:hidden}.fauto .barra i{width:100%;transform:scaleX(0);transform-origin:0 50%;transition:transform .13s linear}
 .barra{height:2px;background:var(--linea);margin-top:10px}.barra i{display:block;height:100%;width:0;background:var(--ac)}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -161,7 +163,7 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
       <button class="tx" id="instalar" hidden>Instalar como app en este teléfono</button>
     </div></div>
   <div class="inf b" id="inf"><div class="nom"><button id="ant" aria-label="Anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="cnb" aria-label="Elegir qué buscar" aria-haspopup="dialog"><span id="nom2"><span id="cn"></span></span><svg class="i lup" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5"/></svg></button><button id="sig" aria-label="Siguiente"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
-    <p id="cd" aria-live="polite"></p><p class="s p" id="cm"></p><p class="p" id="cf"></p><button class="gra" id="brujula"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>Abrir la cámara</button><p id="avisob" class="p" role="status" hidden></p></div>
+    <p id="cd" aria-live="polite"></p><p class="s p" id="cm"></p><p class="p" id="cf"></p><button class="gra" id="brujula"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>Abrir la cámara</button><p id="avisob" class="p" role="status" hidden></p><p class="firma"><span>Creado por Claude</span><i aria-hidden="true"></i><span>Reynoso</span></p></div>
 </section>
 
 <section id="fotos" aria-label="Fotos" class="b pag" hidden><div class="in cab"><h2>Fotos</h2><button class="red ayuda" aria-label="Ver el tutorial"><svg class="i" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.200 2.800c-.8.4-1.200 1-1.200 2M12 17.500v.01"/></svg></button></div><div class="in dos">
@@ -190,7 +192,7 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
         <h3>Cómo las mejora</h3><p>Todo sale de tus fotos: no usa IA ni agrega estrellas. Mide el centro de cada estrella en fracciones de pixel, corrige el lente, aparta los defectos del sensor, descarta satélites y aviones, y combina cada pixel según qué tan buena es cada foto. Luego mide la forma real de tus estrellas para redondearlas, y solo conserva lo que supera con claridad al grano medido en tu propia foto. El color se calibra con el que tienen esas estrellas en el catálogo. Los únicos efectos añadidos son «Destacar» y las líneas de las constelaciones, y los dos se pueden quitar. Tus fotos no salen del teléfono.</p></div></details>
     </div>
   </div>
-</div></section>
+</div><p class="firma"><span>Creado por Claude</span><i aria-hidden="true"></i><span>Reynoso</span></p></section>
 
 <section id="noches" aria-label="Noches despejadas" class="b pag" hidden><div class="in cab"><h2>Noches</h2><button class="red ayuda" aria-label="Ver el tutorial"><svg class="i" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.200 2.800c-.8.4-1.200 1-1.200 2M12 17.500v.01"/></svg></button></div><div class="in">
   <div class="cent"><button class="bt blugar"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span class="nlugar"></span></button></div>
@@ -200,7 +202,7 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
   <div class="dosc"><div><h3 class="tit">Mejores noches del próximo mes</h3><ol class="mejores" id="mejores"></ol></div>
   <div id="lluvia"><h3 class="tit">Lluvias de estrellas</h3><ul class="lluvias" id="lluvias"></ul></div></div>
   <p class="s p" id="fuente" role="status" style="max-width:62ch;margin:20px auto 0;text-align:center"></p><div class="cent"><button class="tx" id="recarga">Actualizar</button></div>
-</div></section>
+</div><p class="firma"><span>Creado por Claude</span><i aria-hidden="true"></i><span>Reynoso</span></p></section>
 
 <nav class="dock" id="dock" aria-label="Secciones"><div><span class="pil" id="pil"></span><button id="t-fotos"><svg class="i" viewBox="0 0 24 24"><path d="M12 4 3 9l9 5 9-5zM4.500 13 12 17.200 19.500 13M4.500 16.800 12 21l7.500-4.200"/></svg>Fotos</button><button id="t-mapa"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.800 8.200-2.300 5.300-5.300 2.300 2.300-5.300z"/></svg>Buscar</button><button id="t-noches"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>Noches</button></div></nav>
 </main>
