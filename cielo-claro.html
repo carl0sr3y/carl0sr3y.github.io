@@ -109,11 +109,14 @@ a{color:var(--ac)}
 .va,.vb{position:absolute;left:0;right:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .va{top:0;padding-top:max(14px,env(safe-area-inset-top,0px));display:flex;gap:10px;justify-content:space-between;align-items:center}#vcon{background:rgba(32,12,10,.8);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.destello{position:absolute;inset:0;background:#fff3e8;opacity:0;pointer-events:none}.destello.va{animation:des .32s}@keyframes des{0%{opacity:.35}100%{opacity:0}}#vguia{transition:color .3s}.vb.ya #vguia{animation:late .5s cubic-bezier(.3,1.7,.5,1)}@keyframes late{0%{transform:scale(.86)}100%{transform:none}}
 .vb{bottom:0;padding-top:60px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px));display:grid;gap:4px;justify-items:center;text-align:center;background:linear-gradient(#0000,rgba(14,5,5,.8) 60%);pointer-events:none}.vb>*{pointer-events:auto}
+/* mientras el dedo pasea, el botón late para avisar que el mapa ya no sigue al teléfono */
+.vl{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:center;align-items:center}#vcorr{background:rgba(32,12,10,.8)}#vcorr.llama{background:var(--ac);border-color:var(--ac);color:var(--sobre);font-weight:700;margin-block:6px}#vfija{color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){#vcorr.llama{animation:llama 1.7s ease-in-out infinite}@keyframes llama{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,122,80,.55)}50%{opacity:.62;box-shadow:0 0 0 9px rgba(255,122,80,0)}}}
 #vguia{font:600 25px/1.15 'Josefin Sans',Karla,sans-serif;text-wrap:balance}.vb.ya #vguia{color:var(--ac)}
 .vf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:min(100%,420px);font-size:15px}
 .disp{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;width:min(100%,420px);gap:10px;margin-top:6px}.disp>:first-child{justify-self:start}
 #vtoma{--k:0;position:relative;width:78px;height:78px;border-radius:50%;border:0;padding:8px;margin:auto;background:radial-gradient(circle,rgba(14,5,5,.9) 0 34px,#0000 34.500px),conic-gradient(var(--ac) calc(var(--k)*360deg),var(--ink) 0)}#vtoma::before{transition:transform .3s,border-radius .3s,background .3s}#vtoma::before{content:'';display:block;width:100%;height:100%;border-radius:50%;background:var(--ink)}
-.tomando #vtoma::before{border-radius:14px;background:var(--ac);transform:scale(.55)}.tomando .vf,.tomando #vcon,.tomando #vcam,.tomando #vnum,.tomando #vcorr{visibility:hidden}
+.tomando #vtoma::before{border-radius:14px;background:var(--ac);transform:scale(.55)}.tomando .vf,.tomando #vcon,.tomando #vcam,.tomando #vnum,.tomando .vl{visibility:hidden}
 .hoja{position:fixed;inset:0;z-index:30;background:rgba(10,4,4,.88);display:grid;place-items:center;padding:18px;overflow:auto}
 .hoja>div{width:min(100%,420px);background:#2a100d;border:1px solid var(--linea);border-radius:28px;padding:22px 22px 18px;display:grid;gap:12px;justify-items:center;text-align:center}.hoja svg:not(.i){width:min(100%,300px);height:auto;display:block;margin:0 auto 6px}.hoja h2{font-size:27px;margin-bottom:8px;text-wrap:balance}
 .pasos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%}.pasos::-webkit-scrollbar{display:none}.pasos article{flex:0 0 100%;scroll-snap-align:center;padding:0 2px}
@@ -191,6 +194,7 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
         <h3 style="margin-top:0">¿Una foto o varias?</h3><p>Varias distintas, siempre que puedas. El grano cambia en cada foto y las estrellas no: con 12, el grano baja unas 3.5 veces y salen estrellas que antes tapaba. Con una sola se limpia el grano y quedan las estrellas con señal clara; no aparece nada que la foto no captó. Copiar la misma foto no suma, y si repites alguna la descarto.</p>
         <h3>Drizzle: más detalle</h3><p>El cielo gira, así que en cada foto las estrellas caen en otra fracción de pixel. El drizzle usa eso para armar una imagen con más pixeles y separar estrellas muy juntas. Necesita 6 fotos o más. Si tus fotos son pequeñas se usa solo; si son grandes, toca «Más detalle con drizzle»: tarda como el doble.</p>
         <h3>Rastros de estrellas</h3><p>Con las mismas fotos seguidas, sin mover el teléfono, se dibuja el camino de cada estrella mientras gira el cielo. Hacen falta muchas: con 60 ya se nota.</p>
+        <h3>Explorar con el dedo</h3><p>En el buscador, con la cámara apagada, desliza para pasear por el cielo. Un dibujo marca a dónde apunta tu teléfono. En cuanto lo mueves, el mapa vuelve solo. Si el norte está mal, desliza hasta que el mapa coincida con el cielo y toca «Fijar el norte aquí».</p>
         <h3>Reconocer el cielo</h3><p>Compara la posición de las estrellas de tu foto con un catálogo de más de 2 000 estrellas. No usa la fecha ni tu ubicación, y si no está seguro no dibuja nada.</p>
         <h3>Cómo las mejora</h3><p>Todo sale de tus fotos: no usa IA ni agrega estrellas. Mide el centro de cada estrella en fracciones de pixel, corrige el lente, aparta los defectos del sensor, descarta satélites y aviones, y combina cada pixel según qué tan buena es cada foto. Luego mide la forma real de tus estrellas para redondearlas, y solo conserva lo que supera con claridad al grano medido en tu propia foto. El color se calibra con el que tienen esas estrellas en el catálogo. Los únicos efectos añadidos son «Destacar» y las líneas de las constelaciones, y los dos se pueden quitar. Tus fotos no salen del teléfono.</p></div></details>
     </div>
@@ -213,7 +217,7 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
 <div class="vivo" id="vivo" role="dialog" aria-label="Cámara en vivo" hidden>
   <video id="video" playsinline muted autoplay hidden></video><canvas id="mapav" aria-hidden="true"></canvas><div class="destello" id="destello"></div>
   <div class="va"><button class="red" id="vcerrar" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><button class="bt" id="vcon" aria-haspopup="dialog" aria-label="Cambiar qué buscar"><span id="vconn"></span></button><button class="red" id="vcam" aria-label="Cámara" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button></div>
-  <div class="vb" id="vb"><p id="vguia" role="status"></p><p class="p" id="vnota"></p><button class="tx" id="vcorr" hidden>Volver a la brújula</button>
+  <div class="vb" id="vb"><p id="vguia" role="status"></p><p class="p" id="vnota"></p><div class="vl"><button class="bt" id="vcorr" hidden>Volver a la brújula</button><button class="tx" id="vfija" hidden>Fijar el norte aquí</button></div>
     <div class="vf" id="vf"><label for="fan">Cámara</label><input type="range" id="fan" min="0" max="100" aria-label="Intensidad del fantasma"><span>Fantasma</span></div>
     <div class="disp" id="disp"><button class="bt" id="vnum" aria-label="Cuántas fotos tomar"></button><button id="vtoma" aria-label="Tomar fotos"></button><span></span></div></div>
   <div class="hoja" id="fijo" role="dialog" aria-label="Antes de tomar la foto" hidden><div><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="60" y="14" width="200" height="150" rx="6" fill="#200b0a" stroke="#c9735a" stroke-width="6"/><path d="M160 17v144M63 86h194" stroke="#c9735a" stroke-width="4"/><g fill="#ffe9dc"><circle cx="92" cy="40" r="2.400"/><circle cx="124" cy="62" r="1.800"/><circle cx="196" cy="36" r="2.800"/><circle cx="232" cy="62" r="1.800"/><circle cx="218" cy="112" r="2"/><circle cx="84" cy="122" r="1.800"/><circle cx="112" cy="106" r="2.200"/></g><path d="M40 164h240v12H40z" fill="#c9735a"/><path d="M40 176h240v5H40z" fill="#7d3527"/><path d="M126 163 150 74q2-7 9-5l34 9q7 2 5 9l-24 76z" fill="#ff8a58"/><path d="m134 163 22-82q1-4 5-3l27 7q4 1 3 5l-21 73z" fill="#3a130d"/><path d="M198 88q1-7-5-9l-6-2 0 0-24 86h11z" fill="#e2543a"/></svg><h2>Primero deja fijo el teléfono</h2><p>Apóyalo en una ventana grande, un trípode o algo firme, con la cámara hacia el cielo. <b>No lo toques ni lo muevas hasta que termine.</b></p><p class="s p">Si queda contra el vidrio, apaga la luz del cuarto para que no haya reflejos. En cuanto lo dejes quieto empiezo solo: ajusto la cámara y tomo <span id="fn"></span>.</p><p class="fauto" role="status"><b id="fauto"></b><i class="barra"><i id="fbar"></i></i></p><button class="gra" id="vempezar">Empezar ya</button><button class="tx" id="vno">Todavía no</button></div></div>
@@ -1389,7 +1393,9 @@ function capaViva(x,p,s){
   /* flecha hacia lo que buscas cuando está fuera de la pantalla */
   const bajo=V.vivo?0:V.bajo,q=p.pt(v0),sv=enu(...O.eq(p.t),p.th,lugar.lat);
   if(!q||q[0]<16||q[1]<16||q[0]>W-16||q[1]>H-16-bajo){const a=Math.atan2(-dot(sv,p.u),dot(sv,p.r)),R=Math.min(W,(H-bajo))/2-36,e=sinAnim()?0:4*Math.sin(s*4),X=p.CX+(R+e)*Math.cos(a),Y=p.CY+(R+e)*Math.sin(a);x.save();x.translate(X,Y);x.rotate(a);x.fillStyle='#ff7a50';x.beginPath();x.moveTo(20,0);x.lineTo(-11,-14);x.lineTo(-5,0);x.lineTo(-11,14);x.closePath();x.fill();x.restore()}
-  if(V.vivo&&V.M){const e=halla?1:0;x.strokeStyle=e?'#ff7a50':'#ffece4';x.lineWidth=e?2.5:1.5;x.globalAlpha=.95;x.beginPath();x.arc(W/2,H/2,18+(e?3*Math.sin(s*5):0),0,7);x.stroke();if(V.hallado&&s-V.hallado<.9){const k=(s-V.hallado)/.9;for(const d of[0,.18]){const g=enTre(k-d,0,1);x.globalAlpha=(1-g)*.9;x.lineWidth=3*(1-g)+.5;x.beginPath();x.arc(W/2,H/2,20+g*150,0,7);x.stroke()}}x.globalAlpha=1;guiar(sv,p.f,p.r)}
+  if(V.vivo&&V.M){const e=halla?1:0;x.strokeStyle=e?'#ff7a50':'#ffece4';x.lineWidth=e?2.5:1.5;x.globalAlpha=.95;x.beginPath();x.arc(W/2,H/2,18+(e?3*Math.sin(s*5):0),0,7);x.stroke();if(V.hallado&&s-V.hallado<.9){const k=(s-V.hallado)/.9;for(const d of[0,.18]){const g=enTre(k-d,0,1);x.globalAlpha=(1-g)*.9;x.lineWidth=3*(1-g)+.5;x.beginPath();x.arc(W/2,H/2,20+g*150,0,7);x.stroke()}}x.globalAlpha=1;
+    if(V.libre){/* a dónde apunta de verdad el teléfono, mientras el dedo pasea */const q=V.tel&&dot(V.tel[2],p.f)>-.4&&p.hz(V.tel[2]);if(q&&Math.hypot(q[0]-W/2,q[1]-H/2)>30){const X=q[0],Y=q[1];x.strokeStyle='#ffb48f';x.fillStyle='#ffb48f';x.lineWidth=1.8;x.beginPath();x.roundRect?.(X-8,Y-14,16,28,4);x.stroke();x.beginPath();x.arc(X,Y+9.5,1.3,0,7);x.fill();x.font='600 12.5px Karla,sans-serif';x.textAlign='center';x.fillText('Tu teléfono',X,Y+30)}guiarLibre(p)}
+    else guiar(sv,p.f,p.r)}
 }
 /* --- Bucle: pinta solo lo necesario --- */
 let vuelo=null,inercia=null,ult=0,tLetras=0,tSolo=0;
@@ -1456,28 +1462,31 @@ document.addEventListener('pointerdown',e=>{if(!$('pcuando').hidden&&!e.target.c
 const actualizar=()=>{textosCielo();V.sucio=true};
 function elegir(k,d=0){
   if(!objetivo(k))return;const otro=k!==sel;sel=k;guardado('sel',k);halla=false;$('vconn').textContent=elegido().n;
-  if(V.vivo){V.trazo=0;V.sucio=true;return}
+  if(V.vivo){V.trazo=0;V.sucio=true;if(V.libre)V.elegido=performance.now();return}
   textosCielo();if(otro){const n=$('nom2');n.style.setProperty('--de',(d||1)*22+'px');n.classList.remove('cambia');void n.offsetWidth;n.classList.add('cambia')}mirar(650);
 }
 $('cuando').oninput=()=>{V.ahora=false;vuelo=null;const O=elegido(),[a,z]=alt0(O,tiempo());if(a>5){V.az=z;V.alt=enTre(a,14,88)}V.trazo=1;actualizar()};
 $('ahora').onclick=()=>{t0=Date.now();$('cuando').value=0;V.ahora=true;textosCielo();mirar(700)};
 const fov=k=>{if(conVideo()){V.cal=enTre(V.cal/k,.6,2);guardado('cal',V.cal)}else{vuelo=null;V.fov=enTre(V.fov*k,18,190)}V.sucio=true},fovSuave=k=>{const a=V.fov,b=enTre(a*k,18,190);vuelo=null;animar(260,t=>{V.fov=a+(b-a)*frena(t);V.sucio=true})};$('cerca').onclick=()=>fovSuave(.68);$('lejos').onclick=()=>fovSuave(1.47);
 /* tocar algo lo elige */
-function tocar(X,Y){
-  const c=$('mapa'),p=vista(c.clientWidth,c.clientHeight,tiempo()),A=astros(p.t);let m=[34,null];const ve=(v,k,e=0)=>{if(p.sube(v)>-.02&&p.ver(...v)){const d=Math.hypot(p.x-X,p.y-Y)+e;if(d<m[0])m=[d,k]}};
+function tocar(X,Y,c){
+  const p=vista(c.clientWidth,c.clientHeight,tiempo()),A=astros(p.t);let m=[34,null];const ve=(v,k,e=0)=>{if(p.sube(v)>-.02&&p.ver(...v)){const d=Math.hypot(p.x-X,p.y-Y)+e;if(d<m[0])m=[d,k]}};
   ve(vec(...A.l.eq),'luna',-6);for(const n in A.p)ve(vec(...A.p[n]),'p:'+n,-6);if(p.ancho<115)for(const o of OBS)ve(vec(o[2],o[3]),o[0]);for(const k of ESTN){const i=+k.slice(2);if(CAT.m[i]<(p.ancho<100?6:1.5))ve([CAT.V[3*i],CAT.V[3*i+1],CAT.V[3*i+2]],k,4)}
   if(!m[1]){m=[30,null];for(const o of CO)for(const s of o.L){let a=null;for(const v of s){const b=p.pt(v);if(a&&b){const dx=b[0]-a[0],dy=b[1]-a[1],k=enTre(((X-a[0])*dx+(Y-a[1])*dy)/(dx*dx+dy*dy||1),0,1),d=Math.hypot(a[0]+k*dx-X,a[1]+k*dy-Y);if(d<m[0]&&p.sube(v)>-.02)m=[d,o[0]]}a=b}}}
   if(m[1]){try{navigator.vibrate?.(12)}catch{}elegir(m[1])}
 }
 for(const el of[$('mapa'),$('mapav')]){
   const dedos=new Map();let ini=null,vel=[0,0],tm=0,ult2=0;
-  el.onpointerdown=e=>{dedos.set(e.pointerId,[e.clientX,e.clientY]);try{el.setPointerCapture(e.pointerId)}catch{}inercia=null;if(dedos.size===1){ini=[e.clientX,e.clientY,performance.now()];vel=[0,0]}else ini=null};
-  el.onpointerup=el.onpointercancel=e=>{const uno=dedos.size===1;dedos.delete(e.pointerId);if(V.vivo||e.type==='pointercancel'){V.arrastra=false;V.sucio=true;return}const t=performance.now();
-    if(uno&&ini&&Math.hypot(e.clientX-ini[0],e.clientY-ini[1])<9&&t-ini[2]<420){const b=el.getBoundingClientRect();if(t-ult2<320){ult2=0;fovSuave(.6)}else{ult2=t;tocar(e.clientX-b.left,e.clientY-b.top)}}
+  el.onpointerdown=e=>{dedos.set(e.pointerId,[e.clientX,e.clientY]);try{el.setPointerCapture(e.pointerId)}catch{}inercia=null;if(V.libre)V.libre.dedo=true;if(dedos.size===1){ini=[e.clientX,e.clientY,performance.now()];vel=[0,0]}else ini=null};
+  el.onpointerup=el.onpointercancel=e=>{const uno=dedos.size===1;dedos.delete(e.pointerId);const L=V.libre;if(L&&!dedos.size){L.dedo=false;L.R=null;L.suelto=performance.now()}if(conVideo()||e.type==='pointercancel'){V.arrastra=false;V.sucio=true;return}const t=performance.now();
+    if(uno&&ini&&Math.hypot(e.clientX-ini[0],e.clientY-ini[1])<9&&t-ini[2]<420){const b=el.getBoundingClientRect();if(t-ult2<320){ult2=0;fovSuave(.6)}else{ult2=t;tocar(e.clientX-b.left,e.clientY-b.top,el)}}
+    else if(L){if(uno&&t-tm<70&&!sinAnim()&&Math.hypot(...vel)>140)empujar(vel.map(v=>enTre(v,-2600,2600)))}
     else if(uno&&V.arrastra&&t-tm<70&&!sinAnim()&&Math.hypot(...vel)>140)inercia=vel.map(v=>enTre(v,-2600,2600));V.arrastra=false;V.sucio=true};
   el.onpointermove=e=>{const p=dedos.get(e.pointerId);if(!p)return;const otro=[...dedos].find(([i])=>i!==e.pointerId)?.[1],dx=e.clientX-p[0],dy=e.clientY-p[1];
     if(otro){const a=Math.hypot(p[0]-otro[0],p[1]-otro[1]),b=Math.hypot(e.clientX-otro[0],e.clientY-otro[1]);if(a&&b){V.arrastra=!V.vivo;fov(a/b)}}
-    else if(V.vivo){if(V.M){correr(dx,dy);V.mano=performance.now();$('vcorr').hidden=false}}
+    /* con la cámara, el dedo acomoda el fantasma; sin ella, pasea por el cielo */
+    else if(conVideo()){if(V.M)correr(dx,dy)}
+    else if(V.vivo){if(!V.M||!V.libre&&(!ini||Math.hypot(e.clientX-ini[0],e.clientY-ini[1])<9))return;soltar();const t=performance.now(),d=Math.max(4,t-tm);if(tm)vel=[.7*vel[0]+.3*dx/d*1000,.7*vel[1]+.3*dy/d*1000];tm=t;pasear(dx,dy)}
     else if(!ini||Math.hypot(e.clientX-ini[0],e.clientY-ini[1])>8||V.arrastra){const t=performance.now(),d=Math.max(4,t-tm);if(tm)vel=[.7*vel[0]+.3*dx/d*1000,.7*vel[1]+.3*dy/d*1000];tm=t;vuelo=null;V.trazo=1;V.arrastra=true;V.az=mod(V.az-dx*V.gpp/Math.max(.25,cs(V.alt)),360);V.alt=enTre(V.alt+dy*V.gpp,-20,89.5);V.sucio=true}
     else return;dedos.set(e.pointerId,[e.clientX,e.clientY])};
   el.addEventListener('wheel',e=>{e.preventDefault();fov(Math.exp(e.deltaY*.0012))},{passive:false});
@@ -1653,12 +1662,69 @@ function crearNorte(){
   return N;
 }
 
+/* ---------- Explorar con el dedo (cámara apagada) ----------
+   Deslizar es solo mirar: el mapa se suelta del teléfono y se queda quieto. Al mover el teléfono vuelve solo a donde apunta de verdad.
+   Corregir el norte es otra cosa y tiene su propio botón, para que un paseo por el cielo nunca descomponga la brújula. */
+const SUELTA=11,CALMA=4000,dMirada=(az,alt,ro=0)=>{const f=[cs(alt)*sen(az),cs(alt)*cs(az),sen(alt)],r=[cs(az),-sen(az),0],u=cruz(r,f),c=cs(ro),s=sen(ro);return[r.map((v,i)=>v*c+u[i]*s),u.map((v,i)=>v*c-r[i]*s),f]};
+/* azimut, altura y ladeo de una mirada */
+function leerM(M){const[alt,az]=altaz(M[2]),[r,u]=dMirada(az,alt);return[az,alt,Math.atan2(dot(M[0],u),dot(M[0],r))/G]}
+const cortoA=a=>mod(a+180,360)-180;
+/* camino suave de una mirada a otra: gira sin voltear el horizonte; cerca del cenit, por el camino más corto */
+function entreMiradas(A,B,k){
+  const a=leerM(A),b=leerM(B);if(Math.abs(a[1])<72&&Math.abs(b[1])<72)return dMirada(a[0]+cortoA(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+cortoA(b[2]-a[2])*k);
+  const P=tr3(A.flat()),Q=tr3(B.flat()),M=tr3(mm3(expGiro(difGiro(P,Q).map(v=>v*k)),P));return[M.slice(0,3),M.slice(3,6),M.slice(6,9)];
+}
+/* lo que se ve ahora: el paseo del dedo, el regreso o el teléfono */
+function mirada(){
+  const L=V.libre,a=performance.now();
+  if(L)return dMirada(L.az,L.alt,L.ro*(1-suave(Math.min(1,(a-L.t0)/350))));
+  if(V.vuelta){const k=(a-V.vuelta.t)/V.vuelta.d;if(k<1)return entreMiradas(V.vuelta.M,V.tel,frena(k));V.vuelta=null}
+  return V.tel;
+}
+function soltar(){
+  if(V.libre||!V.M)return;const[az,alt,ro]=leerM(V.M);V.vuelta=null;V.elegido=0;V.libre={az,alt,ro:sinAnim()?0:ro,t0:performance.now(),R:null,t:0,dedo:true,vel:[0,0]};halla=false;$('vb').classList.remove('ya');botonesV();
+}
+/* el dedo mueve el mapa */
+function pasear(dx,dy){const L=V.libre;L.az=mod(L.az-dx*V.gpp/Math.max(.25,cs(L.alt)),360);L.alt=enTre(L.alt+dy*V.gpp,-35,89.5);V.M=mirada();V.sucio=true}
+/* un empujón sigue un poco y frena */
+function empujar(v){const L=V.libre;let ant=0;const paso=t=>{if(V.libre!==L||L.dedo)return;const dt=Math.min(.05,(t-(ant||t-16))/1000);ant=t;pasear(v[0]*dt,v[1]*dt);const k=Math.exp(-3.4*dt);v=[v[0]*k,v[1]*k];if(Math.hypot(...v)>14)requestAnimationFrame(paso)};requestAnimationFrame(paso)}
+/* ¿movió el teléfono a propósito? El pulso y los cambios lentos de postura no cuentan */
+function vigilarVuelta(R,t,lim){
+  const L=V.libre;if(!L)return;if(L.dedo||!L.R||t-L.suelto<350){L.R=R;L.t=t;return}
+  if(entreG(R,L.R)>lim*G)return alTelefono();
+  const k=Math.min(1,(t-L.t)/CALMA);L.t=t;L.R=mm3(expGiro(difGiro(L.R,R).map(v=>v*k)),L.R);
+}
+function alTelefono(){
+  if(!V.libre)return;const M=mirada();V.libre=null;V.elegido=0;if(V.tel){const an=Math.acos(enTre(dot(M[2],V.tel[2]),-1,1))/G;V.vuelta=sinAnim()?null:{M,t:performance.now(),d:380+Math.min(520,an*5)};V.M=mirada()}botonesV();V.sucio=true;
+}
+/* el mapa ya coincide con el cielo real: la dirección que se ve pasa a ser la del teléfono. Solo el norte: la altura la da la gravedad */
+function corregirNorte(){
+  const L=V.libre;if(!L||!V.tel)return;const d=cortoA(L.az-leerM(V.tel)[0]);if(V.Q)V.Q=mm3(ejeGiro([0,0,1],-d*G),V.Q);else V.cAz+=d;V.anclado=true;V.nota='';const c=cs(-d),s=sen(-d);V.tel=V.tel.map(v=>[c*v[0]-s*v[1],s*v[0]+c*v[1],v[2]]);alTelefono();
+}
+function botonesV(){
+  const L=V.libre,a=!L&&(V.anclado||V.cAz||V.cAlt);$('vcorr').hidden=!L&&!a;$('vfija').hidden=!L;$('vcorr').textContent=L?'Volver a la brújula':'Quitar mi ajuste';$('vcorr').classList.toggle('llama',!!L);
+}
+/* qué hay en el centro del mapa mientras se explora */
+let ojoL=['',0];
+function centroDe(p){
+  const a=performance.now();if(a-ojoL[1]<160)return ojoL[0];const f=p.f,A=astros(p.t),e=v=>{const[ra,de]=v;return dot(enu(ra,de,p.th,lugar.lat),f)};let m=[cs(5),''];
+  for(const k of PLAN){const o=objetivo(k),c=e(o.eq(p.t));if(c>m[0])m=[c,o.n]}
+  if(!m[1]){m=[cs(13),''];const la=lugar.lat,E=[-sen(p.th),cs(p.th),0],N=[-cs(p.th)*sen(la),-sen(p.th)*sen(la),cs(la)],q=[0,1,2].map(i=>f[0]*E[i]+f[1]*N[i]+f[2]*p.Z[i]);for(const c of CO)for(const l of c.L)for(let i=0;i<l.length;i++){let d=dot(l[i],q);if(i){const w=unit([0,1,2].map(j=>l[i][j]+l[i-1][j]));d=Math.max(d,dot(w,q))}if(d>m[0])m=[d,c[1]]}}
+  ojoL=[m[1],a];return m[1];
+}
+function guiarLibre(p){
+  const[alt,az]=altaz(p.f),n=centroDe(p),d=alt<-1?'Bajo el horizonte':alt>75?'Casi arriba':`${May(rumbo(az))}, a ${Math.max(0,Math.round(alt/5)*5)}° de altura`;
+  if(V.elegido&&performance.now()-V.elegido<6e3){poner('vguia',elegido().n);poner('vnota','Elegido. Mueve el teléfono y te guío hasta ahí.')}
+  else{poner('vguia',n||d);poner('vnota',(n?d+'. ':'')+'Mueve el teléfono para volver.')}
+  $('vnota').dataset.e='';
+}
+
 /* ---------- Cámara en vivo ---------- */
 /* arrastrar con el dedo: mueve el fantasma, esté o no ajustado con estrellas */
 function correr(dx,dy){
   const a=dx*V.gpp/Math.max(.3,cs(altaz(V.M[2])[0])),b=dy*V.gpp;
   if(V.Q){V.Q=mm3(ejeGiro(V.M[0],b*G),mm3(ejeGiro([0,0,1],a*G),V.Q));V.fij=null;V.ve.clear();cand=null}else{V.cAz-=a;V.cAlt+=b}
-  V.anclado=true
+  V.anclado=true;V.mano=performance.now();botonesV();
 }
 /* --- Ajuste con las estrellas que ve la cámara --- */
 const cvc=document.createElement('canvas'),cxc=cvc.getContext('2d',{willReadFrequently:true}),POSES=[],CUAD=[],DEF=[];let ojo=null,cand=null,psiL=0,idC=0,vez=0,resolviendo=false;
@@ -1706,7 +1772,7 @@ async function decidir(D,Bg,ty,tx,tyy,s){
   if(dg>2.6){/* algo nuevo o distinto: hay que verlo varias veces en el mismo lugar antes de creerlo */
     if(cand&&Math.hypot(...difGiro(cand.Q,Q))/G<(m.n>2?1.4:2.4)&&cand.ty===ty)cand.c++;else cand={c:1};Object.assign(cand,{Q,ty,t:performance.now()});if(cand.c<(m.n>=5?2:m.n>=3?3:4))return;
   }
-  const primera=!fijo||dg>2.6;cand=null;V.Q=primera?Q:mm3(expGiro(difGiro(Q0,Q).map(v=>v*(m.n>=4?.5:.22))),Q0);V.Qt=ty;psiL=psi??0;V.cAz=V.cAlt=0;V.mano=0;V.anclado=false;$('vcorr').hidden=true;
+  const primera=!fijo||dg>2.6;cand=null;V.Q=primera?Q:mm3(expGiro(difGiro(Q0,Q).map(v=>v*(m.n>=4?.5:.22))),Q0);V.Qt=ty;psiL=psi??0;V.cAz=V.cAlt=0;V.mano=0;V.anclado=false;botonesV();
   V.fij={n:m.n,luna,t:performance.now(),t0:primera?performance.now():V.fij.t0,err:m.err};V.ve=new Set(m.par.map(p=>p[1].j));
   if(primera){V.desl=performance.now();try{navigator.vibrate?.([18,40,30])}catch{}}
   /* zoom real de la lente: se aprende poco a poco y queda guardado */
@@ -1725,7 +1791,7 @@ function notaBrujula(){
 const datosN=()=>`Giroscopio ${Rg?'sí':'no'}, brújula ${NO.n?'sí':'no'}. Imán ${NO.iman.toFixed(1)}, desvío ${Math.round(NO.peor)}°, posturas ${NO.pos.length}, certeza ${NO.seg.toFixed(1)}, saltos ${NO.saltos}, pantalla ${screen.orientation?.angle??0}°.`;
 $('vnota').onclick=()=>{V.datos=!V.datos;pintarCielo()};
 function notaFijo(){
-  if(V.datos)return[datosN(),''];if(V.nota)return[V.nota,''];const nb1=notaBrujula();if(nb1&&(!conVideo()||V.dia||(V.nv||0)<2&&!V.anclado))return[nb1,''];if(!conVideo())return['Si el mapa no coincide con el cielo, arrastra la pantalla.',''];if(V.dia)return['Cuando oscurezca, el fantasma se ajustará solo con las estrellas.',''];
+  if(V.datos)return[datosN(),''];if(V.nota)return[V.nota,''];const nb1=notaBrujula();if(nb1&&(!conVideo()||V.dia||(V.nv||0)<2&&!V.anclado))return[nb1,''];if(!conVideo())return['Desliza el dedo para explorar. Toca algo para que te guíe.',''];if(V.dia)return['Cuando oscurezca, el fantasma se ajustará solo con las estrellas.',''];
   const f=V.fij,a=performance.now();if(f){const v=a-f.t<9e3;return[f.luna&&f.n===1?'Fantasma ajustado con la Luna.':f.n===2?'Fantasma ajustado con 2 estrellas. Con más queda mejor.':f.n===3?'Fantasma ajustado con 3 estrellas. Con más queda mejor.':`Fantasma ajustado con ${f.n} estrellas.`,v?'fijo':'']}
   if(a-(V.mueve||0)<500)return['Muévelo más despacio para reconocer las estrellas.','busca'];if((V.nv||0)<2)return[a-V.busco>14e3?'Casi no veo estrellas. Apunta a las más brillantes o arrastra el fantasma.':'Buscando estrellas para ajustar el fantasma.','busca'];
   return[a-V.busco>16e3?`Veo ${V.nv} puntos, pero aún no sé cuáles son. Apunta a otra parte o arrastra.`:`Veo ${V.nv} puntos. Reconociendo cuáles son.`,'busca'];
@@ -1741,20 +1807,22 @@ function componer(R,giroZ,k,ty){
   const c=Math.cos(giroZ-V.cAz*G),s=Math.sin(giroZ-V.cAz*G),z=v=>[c*v[0]-s*v[1],s*v[0]+c*v[1],v[2]],n=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
   const x=fijoQ?mv3(fijoQ,[R[0],R[3],R[6]]):z([R[0],R[3],R[6]]),y=fijoQ?mv3(fijoQ,[R[1],R[4],R[7]]):z([R[1],R[4],R[7]]),o=screen.orientation?.angle||0;let r=x.map((v,i)=>v*cs(o)-y[i]*sen(o)),u=x.map((v,i)=>v*sen(o)+y[i]*cs(o));
   if(V.cAlt&&!fijoQ){const f=[u[1]*r[2]-u[2]*r[1],u[2]*r[0]-u[0]*r[2],u[0]*r[1]-u[1]*r[0]];u=u.map((v,i)=>v*cs(V.cAlt)-f[i]*sen(V.cAlt))}
-  if(V.M){r=r.map((v,i)=>V.M[0][i]*(1-k)+v*k);u=u.map((v,i)=>V.M[1][i]*(1-k)+v*k)}
-  r=n(r);const p=dot(r,u);u=n(u.map((v,i)=>v-p*r[i]));V.M=[r,u,[u[1]*r[2]-u[2]*r[1],u[2]*r[0]-u[0]*r[2],u[0]*r[1]-u[1]*r[0]]];pintarCielo();
+  if(V.tel){r=r.map((v,i)=>V.tel[0][i]*(1-k)+v*k);u=u.map((v,i)=>V.tel[1][i]*(1-k)+v*k)}
+  r=n(r);const p=dot(r,u);u=n(u.map((v,i)=>v-p*r[i]));V.tel=[r,u,[u[1]*r[2]-u[2]*r[1],u[2]*r[0]-u[0]*r[2],u[0]*r[1]-u[1]*r[0]]];
+  /* explorando con el dedo el mapa no sigue al teléfono, y no hace falta repintarlo a cada lectura */
+  const L=V.libre;V.M=mirada();if(!L||performance.now()-L.t0<400)pintarCielo();
 }
 function sensor(e){
   if(e.alpha==null||e.beta==null)return;let R=matriz(e);const abs=e.absolute||e.type==='deviceorientationabsolute',ya=performance.now(),te=e.timeStamp||ya,apunta=ty=>{POSES.push({t:ya,R,ty});while(POSES.length>120)POSES.shift()};
-  if(!abs){Rg=R=NO.gira(R,te);tg=ya;vigilar(R,.3);apunta('g');if(psi==null){if(ya-V.ini<1500)return;psi=NO.psi=0;sinNorte=true;V.nota='No encuentro el norte. Arrastra hasta que el mapa coincida con el cielo.'}return componer(R,psi,.55,'g')}
+  if(!abs){Rg=R=NO.gira(R,te);tg=ya;vigilar(R,.3);vigilarVuelta(R,ya,SUELTA);apunta('g');if(psi==null){if(ya-V.ini<1500)return;psi=NO.psi=0;sinNorte=true;V.nota='No encuentro el norte. Desliza el mapa hasta que coincida con el cielo y toca «Fijar el norte aquí».'}return componer(R,psi,.55,'g')}
   if(Rg&&ya-tg>3000){NO=crearNorte();Rg=psi=null}
-  if(!Rg){vigilar(R,1.3);apunta('a');return componer(R,0,.16,'a')}          /* solo hay brújula */
+  if(!Rg){vigilar(R,1.3);vigilarVuelta(R,ya,SUELTA+8);apunta('a');return componer(R,0,.16,'a')}          /* solo hay brújula */
   if(sinNorte){sinNorte=false;NO.psi=null;V.nota=''}
   /* con estrellas reconocidas, o si la persona ya acomodó el mapa, la brújula no lo mueve más */
   NO.fijo=!!V.Q||V.anclado;NO.brujula(R,te);psi=NO.psi;nb=NO.n;
 }
 async function camara(si){
-  const s=sesion;flujo?.getTracks().forEach(t=>t.stop());flujo=null;vid.srcObject=null;vid.hidden=true;$('vcam').setAttribute('aria-pressed',si);
+  if(si&&V.libre)alTelefono();const s=sesion;flujo?.getTracks().forEach(t=>t.stop());flujo=null;vid.srcObject=null;vid.hidden=true;$('vcam').setAttribute('aria-pressed',si);
   V.ve.clear();$('vf').hidden=$('disp').hidden=!si;if(!si)return pintarCielo();
   try{const f=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:oscuro(Date.now())?12:30}}});if(s!==sesion||!V.vivo){f.getTracks().forEach(t=>t.stop());return}flujo=f;vid.srcObject=f;vid.hidden=false;vid.onloadedmetadata=vid.onresize=pintarCielo;await vid.play().catch(()=>{});
     try{const p=f.getVideoTracks()[0],q=p.getCapabilities?.()||{},a={};if(q.focusMode?.includes('manual')&&q.focusDistance)Object.assign(a,{focusMode:'manual',focusDistance:q.focusDistance.max});if(oscuro(Date.now())&&q.exposureCompensation)a.exposureCompensation=q.exposureCompensation.max;if(Object.keys(a).length)await p.applyConstraints({advanced:[a]});
@@ -1843,14 +1911,14 @@ async function tomar(){
   campana();try{navigator.vibrate?.([80,80,160])}catch{}cerrarVivo();fotos=lista2;fotos.camara=camaraUsada;if(N>=60)modo='rastros';ponerModo();$('t-fotos').click();procesar(fotos,false);
 }
 function cerrarVivo(msg){
-  if(!V.vivo)return;sesion++;toma=0;cerrarHoja('fijo');avance(0);$('vivo').classList.remove('tomando');for(const n of['deviceorientationabsolute','deviceorientation'])removeEventListener(n,sensor);flujo?.getTracks().forEach(t=>t.stop());flujo=null;vid.srcObject=null;vid.hidden=true;try{candadoV?.release()}catch{}candadoV=null;
-  V.vivo=false;V.M=null;V.nota='';$('vivo').hidden=true;$('todo').inert=!!abiertas.length;cv=$('mapa');cx=cv.getContext('2d');decirB(msg);mirar();if(actual==='t-mapa')actualizar();
+  if(!V.vivo)return;sesion++;toma=0;cerrarHoja('fijo');avance(0);V.libre=V.vuelta=V.tel=null;$('vivo').classList.remove('tomando');for(const n of['deviceorientationabsolute','deviceorientation'])removeEventListener(n,sensor);flujo?.getTracks().forEach(t=>t.stop());flujo=null;vid.srcObject=null;vid.hidden=true;try{candadoV?.release()}catch{}candadoV=null;
+  V.vivo=false;V.M=V.tel=null;V.nota='';$('vivo').hidden=true;$('todo').inert=!!abiertas.length;cv=$('mapa');cx=cv.getContext('2d');decirB(msg);mirar();if(actual==='t-mapa')actualizar();
 }
 async function abrirVivo(){
   decirB('');
   if(window.claude?.use){try{const p=await claude.use('permissions');if(p){guardado('pide',Date.now());await p.request(['camera','motion']);guardado('pide',0)}}catch{}}
   try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch{}
-  const s=++sesion;Object.assign(V,{vivo:true,exp:0,M:null,nota:'',ini:performance.now(),cAz:0,cAlt:0,mano:0,anclado:false,corr:0});olvidar();NO=crearNorte();POSES.length=0;V.nv=0;V.desl=0;V.dia=false;Rg=null;psi=null;nb=0;sinNorte=false;halla=false;$('vcorr').hidden=true;
+  const s=++sesion;Object.assign(V,{vivo:true,exp:0,M:null,nota:'',ini:performance.now(),cAz:0,cAlt:0,mano:0,anclado:false,corr:0,libre:null,vuelta:null,tel:null,elegido:0});olvidar();NO=crearNorte();POSES.length=0;V.nv=0;V.desl=0;V.dia=false;Rg=null;psi=null;nb=0;sinNorte=false;halla=false;botonesV();
   cv=$('mapav');cx=cv.getContext('2d');$('vconn').textContent=elegido().n;V.trazo=0;V.hallado=0;$('vivo').hidden=false;$('todo').inert=true;$('vb').classList.remove('ya');poner('vguia','Levanta el teléfono hacia el cielo');poner('vnota','');$('vcerrar').focus();try{history.pushState(null,'')}catch{}
   for(const n of['deviceorientationabsolute','deviceorientation'])addEventListener(n,sensor);
   try{candadoV=await navigator.wakeLock?.request('screen')}catch{}
@@ -1861,7 +1929,7 @@ $('brujula').onclick=$('tomarf').onclick=abrirVivo;
 $('vcerrar').onclick=()=>cerrarVivo();addEventListener('popstate',()=>cerrarVivo());
 $('vcam').onclick=()=>{quiereCam=vid.hidden;V.nota='';camara(quiereCam)};
 $('fan').value=V.fan;$('fan').oninput=e=>{V.fan=+e.target.value;guardado('fan',V.fan);pintarCielo()};
-$('vcorr').onclick=()=>{V.cAz=V.cAlt=0;V.mano=0;V.anclado=false;olvidar();V.busco=performance.now();$('vcorr').hidden=true};
+$('vcorr').onclick=()=>{if(V.libre)return alTelefono();V.cAz=V.cAlt=0;V.mano=0;V.anclado=false;olvidar();V.busco=performance.now();botonesV()};$('vfija').onclick=corregirNorte;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cerrarHoja('busca');cerrarVivo()}else V.sucio=true});
 
 
