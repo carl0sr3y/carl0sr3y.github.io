@@ -1786,7 +1786,7 @@ function pintarCalibrar(){
   f('sol','Con el Sol',as<3?(as<-1?'Ahora está bajo el horizonte.':'Está demasiado bajo.'):alto(as)||'Ponlo dentro del círculo, mirando solo la pantalla.',as<3||as>78);
   if(!V.libre)f('desliza','Deslizando el mapa','Lo mueves con el dedo hasta que quede igual que el cielo.');
   const orden=[L.shift(),...L.sort((a,b)=>!!a[3]-!!b[3])];
-  if(V.anclado)f('quitar','Quitar la calibración','El mapa vuelve a seguir a la brújula.');
+  if(V.anclado)orden.push(['quitar','Quitar la calibración','El mapa vuelve a seguir a la brújula.']);
   $('clista').innerHTML=orden.map(([id,n,d,no],i)=>`${i===0?'<h3>Dentro de casa</h3>':i===1?'<h3>Si ves el cielo, queda más exacto</h3>':''}<button data-c="${id}"${no?' disabled':''}><b>${n}</b><span>${d}</span></button>`).join('');
 }
 function abrirCalibrar(){pintarCalibrar();abrirHoja('calib')}
