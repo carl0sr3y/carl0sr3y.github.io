@@ -110,8 +110,10 @@ a{color:var(--ac)}
 .va{top:0;padding-top:max(14px,env(safe-area-inset-top,0px));display:flex;gap:10px;justify-content:space-between;align-items:center}#vcon{background:rgba(32,12,10,.8);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.destello{position:absolute;inset:0;background:#fff3e8;opacity:0;pointer-events:none}.destello.va{animation:des .32s}@keyframes des{0%{opacity:.35}100%{opacity:0}}#vguia{transition:color .3s}.vb.ya #vguia{animation:late .5s cubic-bezier(.3,1.7,.5,1)}@keyframes late{0%{transform:scale(.86)}100%{transform:none}}
 .vb{bottom:0;padding-top:60px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px));display:grid;gap:4px;justify-items:center;text-align:center;background:linear-gradient(#0000,rgba(14,5,5,.8) 60%);pointer-events:none}.vb>*{pointer-events:auto}
 /* mientras el dedo pasea, el botón late para avisar que el mapa ya no sigue al teléfono */
-.explora #vf,.explora #disp{display:none}.vl{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:center;align-items:center}#vcorr{background:rgba(32,12,10,.8)}#vcorr.llama{background:var(--ac);border-color:var(--ac);color:var(--sobre);font-weight:700;margin-block:6px}#vfija{color:var(--ink)}
-@media(prefers-reduced-motion:no-preference){#vcorr.llama{animation:llama 1.7s ease-in-out infinite}@keyframes llama{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,122,80,.55)}50%{opacity:.62;box-shadow:0 0 0 9px rgba(255,122,80,0)}}}
+.explora #vf,.explora #disp,.calibrando #vf,.calibrando #disp,.calibrando .vl:not(.vcal),#vivo:not(.calibrando) .vcal{display:none}.calibrando #vcon,.calibrando #vcam{visibility:hidden}#vlisto{background:var(--ac);border-color:var(--ac);color:var(--sobre);font-weight:700;min-width:132px;margin-block:6px}
+.funda{display:flex;gap:12px;align-items:flex-start;text-align:start;background:var(--sup);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4}.funda svg{flex:none;color:var(--ac)}#clista button{display:grid;justify-items:start;gap:1px;padding:11px 4px}#clista button span{text-align:start}#clista button:first-child{border-top:0}#clista button:disabled{opacity:.5;cursor:default}#clista b{font-weight:600}
+.vl{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:center;align-items:center}#vcorr{background:var(--ac);border-color:var(--ac);color:var(--sobre);font-weight:700;margin-block:6px}#vfija{color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){#vcorr{animation:llama 1.7s ease-in-out infinite}@keyframes llama{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,122,80,.55)}50%{opacity:.62;box-shadow:0 0 0 9px rgba(255,122,80,0)}}}
 #vguia{font:600 25px/1.15 'Josefin Sans',Karla,sans-serif;text-wrap:balance}.vb.ya #vguia{color:var(--ac)}
 .vf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:min(100%,420px);font-size:15px}
 .disp{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;width:min(100%,420px);gap:10px;margin-top:6px}.disp>:first-child{justify-self:start}
@@ -194,7 +196,8 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
         <h3 style="margin-top:0">¿Una foto o varias?</h3><p>Varias distintas, siempre que puedas. El grano cambia en cada foto y las estrellas no: con 12, el grano baja unas 3.5 veces y salen estrellas que antes tapaba. Con una sola se limpia el grano y quedan las estrellas con señal clara; no aparece nada que la foto no captó. Copiar la misma foto no suma, y si repites alguna la descarto.</p>
         <h3>Drizzle: más detalle</h3><p>El cielo gira, así que en cada foto las estrellas caen en otra fracción de pixel. El drizzle usa eso para armar una imagen con más pixeles y separar estrellas muy juntas. Necesita 6 fotos o más. Si tus fotos son pequeñas se usa solo; si son grandes, toca «Más detalle con drizzle»: tarda como el doble.</p>
         <h3>Rastros de estrellas</h3><p>Con las mismas fotos seguidas, sin mover el teléfono, se dibuja el camino de cada estrella mientras gira el cielo. Hacen falta muchas: con 60 ya se nota.</p>
-        <h3>Explorar con el dedo</h3><p>En el buscador, desliza para pasear por el cielo. Un dibujo marca a dónde apunta tu teléfono. En cuanto lo mueves, el mapa vuelve solo. Con la cámara encendida, la imagen se oscurece si te alejas. Si el mapa no coincide con el cielo, desliza hasta que coincida y toca «Fijar el norte aquí» o «Fijar el fantasma aquí».</p>
+        <h3>Explorar con el dedo</h3><p>En el buscador, desliza para pasear por el cielo. Un dibujo marca a dónde apunta tu teléfono. En cuanto lo mueves, el mapa vuelve solo. Con la cámara encendida, la imagen se oscurece si te alejas. </p>
+        <h3>Calibrar manualmente</h3><p>Si el mapa no coincide con el cielo real, toca «Calibrar manualmente» en el buscador. Puedes hacerlo con las estrellas, la Luna, el Sol, moviendo el teléfono en forma de 8 o deslizando el mapa. Antes quita la funda si es MagSafe, de metal o tiene imán: puede correr el norte muchos grados.</p>
         <h3>Reconocer el cielo</h3><p>Compara la posición de las estrellas de tu foto con un catálogo de más de 2 000 estrellas. No usa la fecha ni tu ubicación, y si no está seguro no dibuja nada.</p>
         <h3>Cómo las mejora</h3><p>Todo sale de tus fotos: no usa IA ni agrega estrellas. Mide el centro de cada estrella en fracciones de pixel, corrige el lente, aparta los defectos del sensor, descarta satélites y aviones, y combina cada pixel según qué tan buena es cada foto. Luego mide la forma real de tus estrellas para redondearlas, y solo conserva lo que supera con claridad al grano medido en tu propia foto. El color se calibra con el que tienen esas estrellas en el catálogo. Los únicos efectos añadidos son «Destacar» y las líneas de las constelaciones, y los dos se pueden quitar. Tus fotos no salen del teléfono.</p></div></details>
     </div>
@@ -217,7 +220,7 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
 <div class="vivo" id="vivo" role="dialog" aria-label="Cámara en vivo" hidden>
   <video id="video" playsinline muted autoplay hidden></video><canvas id="mapav" aria-hidden="true"></canvas><div class="destello" id="destello"></div>
   <div class="va"><button class="red" id="vcerrar" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><button class="bt" id="vcon" aria-haspopup="dialog" aria-label="Cambiar qué buscar"><span id="vconn"></span></button><button class="red" id="vcam" aria-label="Cámara" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button></div>
-  <div class="vb" id="vb"><p id="vguia" role="status"></p><p class="p" id="vnota"></p><div class="vl"><button class="bt" id="vcorr" hidden>Volver a la brújula</button><button class="tx" id="vfija" hidden>Fijar el norte aquí</button></div>
+  <div class="vb" id="vb"><p id="vguia" role="status"></p><p class="p" id="vnota"></p><div class="vl"><button class="bt" id="vcorr" hidden>Volver a la brújula</button><button class="tx" id="vfija" hidden>Calibrar manualmente</button></div><div class="vl vcal"><button class="bt" id="vlisto" hidden>Listo</button><button class="tx" id="vcancela">Cancelar</button></div>
     <div class="vf" id="vf"><label for="fan">Cámara</label><input type="range" id="fan" min="0" max="100" aria-label="Intensidad del fantasma"><span>Fantasma</span></div>
     <div class="disp" id="disp"><button class="bt" id="vnum" aria-label="Cuántas fotos tomar"></button><button id="vtoma" aria-label="Tomar fotos"></button><span></span></div></div>
   <div class="hoja" id="fijo" role="dialog" aria-label="Antes de tomar la foto" hidden><div><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="60" y="14" width="200" height="150" rx="6" fill="#200b0a" stroke="#c9735a" stroke-width="6"/><path d="M160 17v144M63 86h194" stroke="#c9735a" stroke-width="4"/><g fill="#ffe9dc"><circle cx="92" cy="40" r="2.400"/><circle cx="124" cy="62" r="1.800"/><circle cx="196" cy="36" r="2.800"/><circle cx="232" cy="62" r="1.800"/><circle cx="218" cy="112" r="2"/><circle cx="84" cy="122" r="1.800"/><circle cx="112" cy="106" r="2.200"/></g><path d="M40 164h240v12H40z" fill="#c9735a"/><path d="M40 176h240v5H40z" fill="#7d3527"/><path d="M126 163 150 74q2-7 9-5l34 9q7 2 5 9l-24 76z" fill="#ff8a58"/><path d="m134 163 22-82q1-4 5-3l27 7q4 1 3 5l-21 73z" fill="#3a130d"/><path d="M198 88q1-7-5-9l-6-2 0 0-24 86h11z" fill="#e2543a"/></svg><h2>Primero deja fijo el teléfono</h2><p>Apóyalo en una ventana grande, un trípode o algo firme, con la cámara hacia el cielo. <b>No lo toques ni lo muevas hasta que termine.</b></p><p class="s p">Si queda contra el vidrio, apaga la luz del cuarto para que no haya reflejos. En cuanto lo dejes quieto empiezo solo: ajusto la cámara y tomo <span id="fn"></span>.</p><p class="fauto" role="status"><b id="fauto"></b><i class="barra"><i id="fbar"></i></i></p><button class="gra" id="vempezar">Empezar ya</button><button class="tx" id="vno">Todavía no</button></div></div>
@@ -225,7 +228,7 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
 <div class="hoja" id="tuto" role="dialog" aria-label="Cómo usar Cielo claro" hidden><div>
   <div class="pasos" id="pasos">
     <article><svg viewBox="0 0 320 186" aria-hidden="true"><g class="dib" stroke="#ff7a50" stroke-width="3" fill="none" stroke-linejoin="round"><path pathLength="1" d="m128 34 16 52-20 62M200 44l-34 48 28 56M144 86l11 3 11 3M128 34l72 10M124 148l70 0"/></g><g fill="#fff1e8"><circle cx="128" cy="34" r="6" fill="#ffb27a"/><circle cx="200" cy="44" r="4.500"/><circle cx="144" cy="86" r="4"/><circle cx="155" cy="89" r="4"/><circle cx="166" cy="92" r="4"/><circle cx="124" cy="148" r="4.500"/><circle cx="194" cy="148" r="6"/><circle cx="60" cy="40" r="2"/><circle cx="262" cy="120" r="2.200"/><circle cx="84" cy="122" r="1.800"/><circle cx="248" cy="38" r="1.800"/></g><path d="m44 78-14 14 14 14M276 78l14 14-14 14" stroke="#ffb196" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Elige qué buscar</h2><p>Toca cualquier estrella, planeta o figura del mapa, usa las flechas, o toca el nombre para ver la lista completa. Debajo dice hacia dónde mirar y a qué hora se ve mejor.</p></article>
-    <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="112" y="6" width="96" height="174" rx="16" fill="#ff8a58"/><rect x="119" y="14" width="82" height="158" rx="10" fill="#1a0908"/><g stroke="#ff7a50" stroke-width="2.500" fill="none"><path d="m142 52 10 26-12 32M180 58l-18 23 14 32M152 78l10 3M142 52l38 6M140 110l36 3" opacity=".75"/></g><g fill="#fff1e8"><circle cx="142" cy="52" r="3.500"/><circle cx="180" cy="58" r="3"/><circle cx="152" cy="78" r="2.500"/><circle cx="162" cy="81" r="2.500"/><circle cx="140" cy="110" r="3"/><circle cx="176" cy="113" r="3.500"/></g><circle cx="142" cy="52" r="8" fill="none" stroke="#ffe08a" stroke-width="1.800"/><circle cx="176" cy="113" r="8" fill="none" stroke="#ffe08a" stroke-width="1.800"/><circle cx="160" cy="150" r="10" fill="none" stroke="#fff1e8" stroke-width="2.500"/><circle cx="160" cy="150" r="6" fill="#fff1e8"/><path class="flo" d="M228 94q34-4 44-40M272 54l-12 9M272 54l4 14" stroke="#ffb196" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Abre la cámara</h2><p>Levanta el teléfono y sigue la indicación hasta llegar. Encima verás, como un fantasma, el cielo que debería salir. En cuanto la cámara distingue dos estrellas brillantes o la Luna, el fantasma se acomoda solo justo encima de ellas.</p></article>
+    <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="112" y="6" width="96" height="174" rx="16" fill="#ff8a58"/><rect x="119" y="14" width="82" height="158" rx="10" fill="#1a0908"/><g stroke="#ff7a50" stroke-width="2.500" fill="none"><path d="m142 52 10 26-12 32M180 58l-18 23 14 32M152 78l10 3M142 52l38 6M140 110l36 3" opacity=".75"/></g><g fill="#fff1e8"><circle cx="142" cy="52" r="3.500"/><circle cx="180" cy="58" r="3"/><circle cx="152" cy="78" r="2.500"/><circle cx="162" cy="81" r="2.500"/><circle cx="140" cy="110" r="3"/><circle cx="176" cy="113" r="3.500"/></g><circle cx="142" cy="52" r="8" fill="none" stroke="#ffe08a" stroke-width="1.800"/><circle cx="176" cy="113" r="8" fill="none" stroke="#ffe08a" stroke-width="1.800"/><circle cx="160" cy="150" r="10" fill="none" stroke="#fff1e8" stroke-width="2.500"/><circle cx="160" cy="150" r="6" fill="#fff1e8"/><path class="flo" d="M228 94q34-4 44-40M272 54l-12 9M272 54l4 14" stroke="#ffb196" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Abre la cámara</h2><p>Levanta el teléfono y sigue la indicación hasta llegar. Encima verás, como un fantasma, el cielo que debería salir. En cuanto la cámara distingue dos estrellas brillantes o la Luna, el fantasma se acomoda solo justo encima de ellas. Si tu funda es MagSafe, de metal o tiene imán, quítala: desvía la brújula.</p></article>
     <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="60" y="14" width="200" height="150" rx="6" fill="#200b0a" stroke="#c9735a" stroke-width="6"/><path d="M160 17v144M63 86h194" stroke="#c9735a" stroke-width="4"/><g fill="#ffe9dc"><circle cx="92" cy="40" r="2.400"/><circle cx="124" cy="62" r="1.800"/><circle cx="196" cy="36" r="2.800"/><circle cx="232" cy="62" r="1.800"/><circle cx="218" cy="112" r="2"/><circle cx="84" cy="122" r="1.800"/><circle cx="112" cy="106" r="2.200"/></g><path d="M40 164h240v12H40z" fill="#c9735a"/><path d="M40 176h240v5H40z" fill="#7d3527"/><path d="M126 163 150 74q2-7 9-5l34 9q7 2 5 9l-24 76z" fill="#ff8a58"/><path d="m134 163 22-82q1-4 5-3l27 7q4 1 3 5l-21 73z" fill="#3a130d"/><path d="M198 88q1-7-5-9l-6-2 0 0-24 86h11z" fill="#e2543a"/></svg><h2>Deja fijo el teléfono</h2><p>Para tomar fotos, apóyalo en una ventana grande, un trípode o algo firme y toca el botón blanco. Cuando quede quieto empiezo solo: ajusto la cámara, tomo 12 fotos, las mejoro y suena una campana al terminar.</p></article>
     <article><svg viewBox="0 0 320 186" aria-hidden="true"><rect x="70" y="14" width="180" height="158" rx="12" fill="#1a0908" stroke="#c9735a" stroke-width="5"/><path d="M73 150q40-34 78-14t96-12v34q0 11-11 11H84q-11 0-11-11z" fill="#5a2418"/><g class="dib" stroke="#ff7a50" stroke-width="2.800" fill="none" stroke-linejoin="round"><path pathLength="1" d="m128 38 12 30-14 36M188 46l-24 24 18 38M140 68l24 2M128 38l60 8M126 104l56 4"/></g><g fill="#fff1e8"><circle cx="128" cy="38" r="4.500" fill="#ffb27a"/><circle cx="188" cy="46" r="3.500"/><circle cx="140" cy="68" r="3"/><circle cx="152" cy="69" r="3"/><circle cx="164" cy="70" r="3"/><circle cx="126" cy="104" r="3.500"/><circle cx="182" cy="108" r="4.500"/><circle cx="222" cy="78" r="1.800"/><circle cx="94" cy="60" r="1.800"/><circle cx="216" cy="34" r="1.600"/></g></svg><h2>Mira qué salió</h2><p>En Fotos trae las tuyas con Elegir. La app las limpia, reconoce la constelación y la dibuja encima. También hace rastros de estrellas, y todo queda en Mis fotos.</p></article>
     <article><svg viewBox="0 0 320 186" aria-hidden="true"><g fill="none" stroke-width="17"><path d="M50 158A110 110 0 0 1 64 104" stroke="#4a1d16"/><path d="M67 99A110 110 0 0 1 150 48.500" stroke="#ffd2ba"/><path d="M156 48A110 110 0 0 1 253 99" stroke="#8a4031"/><path d="M256 104A110 110 0 0 1 270 158" stroke="#4a1d16"/></g><circle cx="160" cy="130" r="26" fill="#4a1d16"/><path d="M160 104a26 26 0 0 0 0 52 20 26 0 0 1 0-52z" fill="#fff1e8"/></svg><h2>Escoge una buena noche</h2><p>Noches recomienda los mejores días del próximo mes para tu lugar, con nubes, Luna y horas oscuras. Agrégalos a tu calendario para no olvidarlos.</p></article>
@@ -234,6 +237,9 @@ html.roja::after{content:'';position:fixed;inset:0;z-index:99;background:#f00;mi
 <div class="hoja" id="donde" role="dialog" aria-label="Tu ubicación" hidden><div class="alta"><h2>¿Desde dónde miras el cielo?</h2><p class="s p">Con esto calculo hacia dónde mirar, qué volcán tienes enfrente y qué noches te convienen. Se guarda solo en este teléfono.</p>
   <button class="gra" id="dgps"><span class="rad" aria-hidden="true"><i></i><i></i><i></i></span><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span><span id="dgpst" role="status">Usar mi ubicación</span><span class="ptos" aria-hidden="true"><i></i><i></i><i></i></span></span></button><p class="p" id="derr" role="status" style="color:var(--ac)"></p>
   <input type="search" id="dq" placeholder="O busca tu municipio" aria-label="Buscar tu municipio" autocomplete="off" enterkeyhint="search"><div class="lis" id="dlista"></div><p class="listo" id="dlisto" role="status" hidden></p><button class="gra" id="dseguir" hidden>Seguir</button></div></div>
+<div class="hoja" id="calib" role="dialog" aria-label="Calibrar manualmente" hidden><div class="alta"><h2>Calibrar manualmente</h2>
+  <p class="funda"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v8a7 7 0 0 0 14 0V4h-4.500v8a2.500 2.500 0 0 1-5 0V4zM5 8.500h4.500M14.500 8.500H19"/></svg><span>Primero quita la funda si es MagSafe, de metal o tiene imán, y aléjate de carros, laptops y bocinas. Todo eso desvía la brújula.</span></p>
+  <div class="lis" id="clista"></div><button class="bt" id="ccerrar">Cerrar</button></div></div>
 <div class="hoja" id="busca" role="dialog" aria-label="Qué buscar" hidden><div class="alta"><div class="val" style="width:100%"><input type="search" id="bq" placeholder="Orión, Júpiter, Pléyades" aria-label="Buscar en el cielo" autocomplete="off" enterkeyhint="search"><button class="red" id="bcerrar" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="lis" id="blista"></div></div></div>
 <div class="hoja" id="gver" role="dialog" aria-label="Foto guardada" hidden><div class="alta"><img id="gimg" alt=""><h2 id="gn" style="margin:4px 0 0"></h2><p class="s p" id="gf"></p><p class="p" id="gav" role="status"></p><div class="fila" style="justify-content:center"><button class="bt" id="gbajar">Descargar</button><button class="bt" id="gcompartir">Compartir</button><button class="bt" id="gborrar">Borrar</button><button class="bt" id="gsi" hidden style="border-color:var(--ac);color:var(--ac)">Sí, borrar</button></div><button class="tx" id="gcerrar">Cerrar</button></div></div>
 <script>
@@ -1409,7 +1415,9 @@ function cuadro(ms){
   if((vuelo||inercia)&&ult){if(s-ult>.034)V.lentos++;else if(V.lentos>0)V.lentos-=.5;if(V.lentos>7&&V.cali>.55){V.cali*=.8;V.lentos=0}}
   const mueve=!!(vuelo||inercia||V.arrastra);V.volando=!!vuelo||!!inercia;
   if(V.vivo){
-    if(!V.sucio&&s-tSolo<.05)return;tSolo=s;ult=s;V.sucio=false;const c=lienzo(cv,cx);if(!c)return;if(!V.M){cx.clearRect(0,0,c[0],c[1]);return}velar();const p=vista(c[0],c[1],Date.now());escena(cx,p);letras(cx,p);capaViva(cx,p,s);return;
+    if(!V.sucio&&s-tSolo<.05)return;tSolo=s;ult=s;V.sucio=false;const c=lienzo(cv,cx);if(!c)return;if(!V.M){cx.clearRect(0,0,c[0],c[1]);return}velar();const p=vista(c[0],c[1],Date.now()),K=V.calib?.tipo;if(K==='sol'||K==='luna')cx.clearRect(0,0,c[0],c[1]);else{escena(cx,p);letras(cx,p)}
+    if(K&&K!=='desliza'){pasoCalib();if(V.calib){dibujarCalib(cx,c[0],c[1],s);const[a,b]=textoCalib();poner('vguia',a);poner('vnota',b);$('vnota').dataset.e=''}return}
+    capaViva(cx,p,s);if(V.calib){const[a,b]=textoCalib();poner('vguia',a);poner('vnota',b)}return;
   }
   if(V.ahora&&ms-(V.tAhora||0)>2e4){V.tAhora=ms;V.sucio=true;textosCielo()}
   let p=null;
@@ -1437,7 +1445,7 @@ function hoyInicial(){
 let halla=false;
 function guiar(v,f,r){
   if(toma)return;const S=elegido(),[at,zt]=altaz(v),[af,zf]=altaz(f),sep=Math.acos(Math.min(1,dot(v,f)))/G;
-  if(at<0){poner('vguia',`${S.n} está bajo el horizonte ahora`);poner('vnota',mejorHora(S,Date.now()));$('vb').classList.remove('ya');halla=false;return}
+  if(at<0){poner('vguia',`${S.n} está bajo el horizonte ahora`);poner('vnota',avisoYa()||mejorHora(S,Date.now()));$('vb').classList.remove('ya');halla=false;return}
   const h=af>65||at>75?Math.atan2(dot(v,r),dot(v,f))/G:mod(zt-zf+180,360)-180,a=at-af,p=[];
   if(sep<(halla?11:7)){if(!halla){halla=true;V.hallado=performance.now()/1000;try{navigator.vibrate?.([40,60,90])}catch{}}poner('vguia',`Ahí está ${S.n}`)}
   else{halla=false;if(Math.abs(h)>6)p.push(`gira a la ${h>0?'derecha':'izquierda'} ${Math.round(Math.abs(h)/5)*5}°`);if(Math.abs(a)>5||!p.length)p.push(`${a>0?'sube':'baja'} ${Math.max(5,Math.round(Math.abs(a)/5)*5)}°`);poner('vguia',May(p.join(' y ')))}
@@ -1478,14 +1486,14 @@ function tocar(X,Y,c){
 for(const el of[$('mapa'),$('mapav')]){
   const dedos=new Map();let ini=null,vel=[0,0],tm=0,ult2=0;
   el.onpointerdown=e=>{dedos.set(e.pointerId,[e.clientX,e.clientY]);try{el.setPointerCapture(e.pointerId)}catch{}inercia=null;if(V.libre)V.libre.dedo=true;if(dedos.size===1){ini=[e.clientX,e.clientY,performance.now()];vel=[0,0]}else ini=null};
-  el.onpointerup=el.onpointercancel=e=>{const uno=dedos.size===1;dedos.delete(e.pointerId);const L=V.libre;if(L&&!dedos.size){L.dedo=false;L.R=null;L.suelto=performance.now()}if(toma||e.type==='pointercancel'){V.arrastra=false;V.sucio=true;return}const t=performance.now();
+  el.onpointerup=el.onpointercancel=e=>{const uno=dedos.size===1;dedos.delete(e.pointerId);const L=V.libre;if(L&&!dedos.size){L.dedo=false;L.R=null;L.suelto=performance.now()}if(toma||V.calib&&!(L&&V.arrastra)&&uno&&ini&&Math.hypot(e.clientX-ini[0],e.clientY-ini[1])<9||e.type==='pointercancel'){V.arrastra=false;V.sucio=true;return}const t=performance.now();
     if(uno&&ini&&Math.hypot(e.clientX-ini[0],e.clientY-ini[1])<9&&t-ini[2]<420){const b=el.getBoundingClientRect();if(t-ult2<320&&!conVideo()){ult2=0;fovSuave(.6)}else{ult2=t;tocar(e.clientX-b.left,e.clientY-b.top,el)}}
     else if(L){if(uno&&t-tm<70&&!sinAnim()&&Math.hypot(...vel)>140)empujar(vel.map(v=>enTre(v,-2600,2600)))}
     else if(uno&&V.arrastra&&t-tm<70&&!sinAnim()&&Math.hypot(...vel)>140)inercia=vel.map(v=>enTre(v,-2600,2600));V.arrastra=false;V.sucio=true};
   el.onpointermove=e=>{const p=dedos.get(e.pointerId);if(!p)return;const otro=[...dedos].find(([i])=>i!==e.pointerId)?.[1],dx=e.clientX-p[0],dy=e.clientY-p[1];
     if(otro){const a=Math.hypot(p[0]-otro[0],p[1]-otro[1]),b=Math.hypot(e.clientX-otro[0],e.clientY-otro[1]);if(a&&b){V.arrastra=!V.vivo;fov(a/b)}}
     /* en vivo el dedo pasea por el cielo, con o sin cámara */
-    else if(V.vivo){if(toma||!V.M||!V.libre&&(!ini||Math.hypot(e.clientX-ini[0],e.clientY-ini[1])<9))return;soltar();const t=performance.now(),d=Math.max(4,t-tm);if(tm)vel=[.7*vel[0]+.3*dx/d*1000,.7*vel[1]+.3*dy/d*1000];tm=t;pasear(dx,dy)}
+    else if(V.vivo){if(toma||V.calib&&V.calib.tipo!=='desliza'||!V.M||!V.libre&&(!ini||Math.hypot(e.clientX-ini[0],e.clientY-ini[1])<9))return;soltar();const t=performance.now(),d=Math.max(4,t-tm);if(tm)vel=[.7*vel[0]+.3*dx/d*1000,.7*vel[1]+.3*dy/d*1000];tm=t;pasear(dx,dy)}
     else if(!ini||Math.hypot(e.clientX-ini[0],e.clientY-ini[1])>8||V.arrastra){const t=performance.now(),d=Math.max(4,t-tm);if(tm)vel=[.7*vel[0]+.3*dx/d*1000,.7*vel[1]+.3*dy/d*1000];tm=t;vuelo=null;V.trazo=1;V.arrastra=true;V.az=mod(V.az-dx*V.gpp/Math.max(.25,cs(V.alt)),360);V.alt=enTre(V.alt+dy*V.gpp,-20,89.5);V.sucio=true}
     else return;dedos.set(e.pointerId,[e.clientX,e.clientY])};
   el.addEventListener('wheel',e=>{e.preventDefault();fov(Math.exp(e.deltaY*.0012))},{passive:false});
@@ -1699,7 +1707,7 @@ function velar(){const v=V.libre?.con?suave(enTre((lejosM()-12)/16,0,1)):0;if(Ma
 function empujar(v){const L=V.libre;if(L.con&&lejosM()<14)return;let ant=0;const paso=t=>{if(V.libre!==L||L.dedo)return;const dt=Math.min(.05,(t-(ant||t-16))/1000);ant=t;pasear(v[0]*dt,v[1]*dt);const k=Math.exp(-3.4*dt);v=[v[0]*k,v[1]*k];if(Math.hypot(...v)>14)requestAnimationFrame(paso)};requestAnimationFrame(paso)}
 /* ¿movió el teléfono a propósito? El pulso y los cambios lentos de postura no cuentan */
 function vigilarVuelta(R,t,lim){
-  const L=V.libre;if(!L)return;if(L.dedo||!L.R||t-L.suelto<350){L.R=R;L.t=t;return}
+  const L=V.libre;if(!L)return;if(L.dedo||!L.R||t-L.suelto<350||V.calib||abiertas.length){L.R=R;L.t=t;return}
   if(entreG(R,L.R)>lim*G)return alTelefono();
   const k=Math.min(1,(t-L.t)/CALMA);L.t=t;L.R=mm3(expGiro(difGiro(L.R,R).map(v=>v*k)),L.R);
 }
@@ -1714,7 +1722,7 @@ function corregirNorte(){
   const d=cortoA(L.az-leerM(V.tel)[0]);if(V.Q)V.Q=mm3(ejeGiro([0,0,1],-d*G),V.Q);else V.cAz+=d;V.anclado=true;V.nota='';const c=cs(-d),s=sen(-d);V.tel=V.tel.map(v=>[c*v[0]-s*v[1],s*v[0]+c*v[1],v[2]]);alTelefono();
 }
 function botonesV(){
-  const L=V.libre,a=!L&&(V.anclado||V.cAz||V.cAlt);$('vivo').classList.toggle('explora',!!L);$('vcorr').hidden=!L&&!a;$('vfija').hidden=!L;$('vcorr').textContent=L?'Volver a la brújula':'Quitar mi ajuste';$('vfija').textContent=L?.con?'Fijar el fantasma aquí':'Fijar el norte aquí';$('vcorr').classList.toggle('llama',!!L);
+  const L=V.libre;$('vivo').classList.toggle('explora',!!L);$('vivo').classList.toggle('calibrando',!!V.calib);$('vcorr').hidden=!L;$('vfija').hidden=!L&&!!V.fij;$('vlisto').hidden=!V.calib||V.calib.tipo==='ocho'||V.calib.tipo==='estrellas';
 }
 /* qué hay en el centro del mapa mientras se explora */
 let ojoL=['',0];
@@ -1727,10 +1735,101 @@ function centroDe(p){
 function guiarLibre(p){
   const[alt,az]=altaz(p.f),n=centroDe(p),d=alt<-1?'Bajo el horizonte':alt>75?'Casi arriba':`${May(rumbo(az))}, a ${Math.max(0,Math.round(alt/5)*5)}° de altura`;
   if(V.elegido&&performance.now()-V.elegido<6e3){poner('vguia',elegido().n);poner('vnota','Elegido. Mueve el teléfono y te guío hasta ahí.')}
-  else if(alineando()){poner('vguia',n||d);poner('vnota','Ponlo sobre las estrellas que ves y se ajusta solo, o toca «Fijar el fantasma aquí».')}
+  else if(alineando()){poner('vguia',n||d);poner('vnota','Ponlo sobre las estrellas que ves y se ajusta solo, o toca «Calibrar manualmente».')}
   else{poner('vguia',n||d);poner('vnota',(n?d+'. ':'')+'Mueve el teléfono para volver.')}
   $('vnota').dataset.e='';
 }
+
+/* ---------- Calibrar manualmente ----------
+   Todas las formas buscan lo mismo: saber hacia dónde apunta de verdad el teléfono. Con el Sol, la Luna o las estrellas se compara con algo cuyo lugar se calcula;
+   con el 8 se le quita a la brújula el imán del propio teléfono. */
+const dirDe=(id,t)=>enu(...(id==='sol'?sol(t):luna(t).eq),lst(t,lugar.lon),lugar.lat),NCAL={sol:'el Sol',luna:'la Luna'};
+function pintarCalibrar(){
+  const t=Date.now(),[as]=altaz(dirDe('sol',t)),[al]=altaz(dirDe('luna',t)),noche=as<-8,L=[],luz=luna(t).luz;
+  const alto=a=>a>78?'Está casi encima de ti y así no marca dirección.':'',f=(id,n,d,no)=>L.push([id,n,d,no]);
+  if(V.libre)f('asi','El mapa ya coincide','Lo deslizaste hasta que quedó igual que el cielo real.');
+  f('estrellas','Con las estrellas',noche?'La más exacta. Enciende la cámara, apunta al cielo y se calibra sola.':'Hace falta que esté oscuro.',!noche);
+  f('luna','Con la Luna',al<4?'Ahora está bajo el horizonte.':luz<.06?'Hoy está casi en luna nueva y no se distingue.':alto(al)||`Ponla dentro del círculo. Está al ${rumbo(altaz(dirDe('luna',t))[1])}.`,al<4||luz<.06||al>78);
+  f('sol','Con el Sol',as<3?(as<-1?'Ahora está bajo el horizonte.':'Está demasiado bajo.'):alto(as)||'Ponlo dentro del círculo, mirando solo la pantalla.',as<3||as>78);
+  f('ocho','Moviendo el teléfono en forma de 8','Sirve en cualquier lugar, también bajo techo.');
+  if(!V.libre)f('desliza','Deslizando el mapa','Lo mueves con el dedo hasta que quede igual que el cielo.');
+  if(noche||V.libre){}else L.sort((a,b)=>!!a[3]-!!b[3]);
+  if(V.anclado)f('quitar','Quitar la calibración','El mapa vuelve a seguir a la brújula.');
+  $('clista').innerHTML=L.map(([id,n,d,no])=>`<button data-c="${id}"${no?' disabled':''}><b>${n}</b><span>${d}</span></button>`).join('');
+}
+function abrirCalibrar(){pintarCalibrar();abrirHoja('calib')}
+/* mueve el norte d grados y lo deja fijo */
+function girarNorte(d){
+  if(V.Q)V.Q=mm3(ejeGiro([0,0,1],-d*G),V.Q);else V.cAz+=d;V.fij=null;V.ve.clear();cand=null;V.anclado=true;V.nota='';sinNorte=false;const c=cs(-d),s=sen(-d);V.tel=V.tel.map(v=>[c*v[0]-s*v[1],s*v[0]+c*v[1],v[2]]);V.mano=performance.now();
+}
+const avisoYa=()=>V.aviso&&performance.now()<V.aviso.hasta?V.aviso.t:'';
+const avisar2=(t,ms=6500)=>{V.aviso={t,hasta:performance.now()+ms};V.sucio=true};
+async function calibrarCon(tipo){
+  cerrarHoja('calib');if(!V.vivo)return;V.aviso=null;if(!V.tel)return avisar2('Este teléfono no da la dirección, así que no hay qué calibrar.');
+  if(tipo==='asi'){corregirNorte();return avisar2('Listo, calibrado. La brújula ya no mueve el mapa.')}
+  if(V.libre&&tipo!=='desliza')alTelefono();
+  if(tipo==='quitar'){V.cAz=V.cAlt=0;V.mano=0;V.anclado=false;olvidar();V.busco=performance.now();return avisar2('Calibración quitada.',3500)}
+  const C=V.calib={tipo,t0:performance.now(),conCam:!vid.hidden,psi0:NO.psi,p:0,ve:null,desde:0},s=sesion;halla=false;$('vb').classList.remove('ya');botonesV();
+  if(tipo==='ocho'){V.cAz=V.cAlt=0;V.anclado=false;V.mano=0;olvidar()}
+  if(tipo==='estrellas'){V.busco=performance.now()}
+  if((tipo==='estrellas'||tipo==='sol'||tipo==='luna')&&vid.hidden){await camara(true);if(s!==sesion||V.calib!==C)return;if(vid.hidden){V.nota='';if(tipo!=='luna')return finCalib('Para esta forma hace falta la cámara. Dale permiso, o prueba con el 8.');C.sinCam=true}botonesV()}
+  C.t0=performance.now();
+}
+function finCalib(txt,bien){
+  const C=V.calib;if(!C)return;V.calib=null;if(!C.conCam&&!vid.hidden)camara(false);if(bien)try{navigator.vibrate?.([18,40,30])}catch{}if(txt)avisar2(txt);botonesV();V.sucio=true;
+}
+/* centro del brillo que está dentro del círculo, en grados desde el centro; null si no hay algo compacto y brillante */
+const cvL=document.createElement('canvas'),cxL=cvL.getContext('2d',{willReadFrequently:true});
+function brillante(){
+  if(!conVideo())return null;const vw=vid.videoWidth,vh=vid.videoHeight,fp=.75*Math.max(vw,vh)*V.cal,rad=Math.tan(11*G)*fp,n=96,x0=vw/2-rad,y0=vh/2-rad;cvL.width=cvL.height=n;let d;try{cxL.drawImage(vid,x0,y0,2*rad,2*rad,0,0,n,n);d=cxL.getImageData(0,0,n,n).data}catch{return null}
+  const Y=new Float32Array(n*n);let mx=0;for(let i=0;i<n*n;i++){Y[i]=.3*d[4*i]+.59*d[4*i+1]+.11*d[4*i+2];if(Y[i]>mx)mx=Y[i]}const o=Array.from(Y).sort((a,b)=>a-b),bg=o[n*n>>1];if(mx<90||mx-bg<45)return null;
+  /* se queda con la mancha más brillante y su vecindad, no con todo lo claro */
+  const u=bg+(mx-bg)*.72;let mj=-1,mv=-1;for(let y=3;y<n-3;y++)for(let x=3;x<n-3;x++){const i=y*n+x;if(Y[i]<u)continue;let s=0;for(let q=-3;q<=3;q+=3)for(let p=-3;p<=3;p+=3)s+=Y[i+q*n+p];if(s>mv){mv=s;mj=i}}if(mj<0)return null;
+  const v=new Uint8Array(n*n),P=[mj];v[mj]=1;let sx=0,sy=0,sw=0,c=0;while(P.length){const i=P.pop(),x=i%n,y=i/n|0,w=Y[i]-u+1;sx+=x*w;sy+=y*w;sw+=w;c++;for(const[p,q]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+p,Z=y+q,j=Z*n+X;if(X>=0&&Z>=0&&X<n&&Z<n&&!v[j]&&Y[j]>=u){v[j]=1;P.push(j)}}}
+  if(c>n*n*.3)return null;const k=2*rad/n/fp;return{a:(sx/sw+.5-n/2)*k,b:-(sy/sw+.5-n/2)*k,area:c/(n*n)};
+}
+/* compara lo que marca el teléfono con dónde está de verdad el Sol o la Luna */
+function medirAstro(C){
+  const q=C.ve||{a:0,b:0},[r,u,f]=V.tel,m=unit(f.map((v,i)=>v+q.a*r[i]+q.b*u[i])),[am,zm]=altaz(m),[ar,zr]=altaz(dirDe(C.tipo,Date.now()));return{d:cortoA(zr-zm),da:ar-am,ar};
+}
+function listoCalib(){
+  const C=V.calib;if(!C)return;
+  if(C.tipo==='desliza'){if(!V.libre)return avisar2('Primero desliza el mapa con el dedo.',3500);corregirNorte();return finCalib('Listo, calibrado. La brújula ya no mueve el mapa.',true)}
+  if(C.tipo==='sol'||C.tipo==='luna'){
+    const m=medirAstro(C);if(Math.abs(m.da)>9){avisar2(`Ahí no está ${NCAL[C.tipo]}: debería verse a ${Math.round(m.ar)}° de altura. ${m.da>0?'Sube':'Baja'} el teléfono.`,4500);return}
+    const era=Math.round(Math.abs(m.d));girarNorte(m.d);finCalib(era>=3?`Listo, calibrado con ${NCAL[C.tipo]}. Estaba desviado ${era}°.`:`Listo, comprobado con ${NCAL[C.tipo]}. Ya estaba bien.`,true)}
+}
+/* avanza la calibración en cada cuadro */
+function pasoCalib(){
+  const C=V.calib,a=performance.now();if(!C||!V.tel)return;const s=(a-C.t0)/1000;
+  if(C.tipo==='estrellas'){if(V.fij&&V.fij.t>C.t0)return finCalib(`Listo, calibrado con ${V.fij.luna&&V.fij.n<2?'la Luna':V.fij.n+' estrellas'}.`,true)}
+  else if(C.tipo==='ocho'){
+    if(!Rg){C.p=Math.min(1,s/12);if(C.p>=1)finCalib('Listo. Revisa si el mapa coincide con el cielo.',true);return}
+    const n=NO.pos.filter(q=>q.t>C.t0).length,bien=NO.seg>.7&&n>=14&&s>10;C.p=Math.max(C.p,Math.min(.97,(.55*Math.min(1,n/14)+.45*Math.min(1,NO.seg/.7))*Math.min(1,.25+s/13)));
+    if(bien){const era=Math.round(Math.abs(cortoA((NO.meta-(C.psi0??NO.meta))/G)));NO.psi=NO.meta;psi=NO.psi;V.desl=a;finCalib(era>=4?`Listo, calibrado. Corregí ${era}°.`:'Listo. Tu brújula está bien.',true)}
+    else if(s>40)finCalib(NO.iman>.9?'No lo logré: hay un imán o metal muy cerca. Quita la funda o prueba otra forma.':'No lo logré. Hazlo más amplio y despacio, o prueba otra forma.')}
+  else if(C.tipo==='sol'||C.tipo==='luna'){
+    if(a-(C.mira||0)>120){C.mira=a;C.ve=brillante()}const q=C.ve,m=q&&medirAstro(C),cent=q&&Math.hypot(q.a,q.b)<Math.tan(6*G);
+    /* si está dentro del círculo, a la altura correcta y quieto, no hace falta ni tocar */
+    if(cent&&Math.abs(m.da)<5&&NO.vel<12){C.desde||=a;V.aviso=null;C.p=Math.min(1,(a-C.desde)/1600);if(C.p>=1)listoCalib()}else{C.desde=0;C.p=0}}
+}
+function textoCalib(){
+  const C=V.calib,a=performance.now(),av=avisoYa();
+  if(C.tipo==='estrellas')return['Apunta a las estrellas',av||(V.dia?'Todavía hay mucha luz.':(V.nv||0)>1?`Veo ${V.nv} puntos. Mantenlo quieto un momento.`:'Busca una parte sin nubes ni luces.')];
+  if(C.tipo==='ocho')return['Dibuja un 8 en el aire',av||(NO.vel>170?'Más despacio.':'Despacio y amplio, girando también la muñeca.')];
+  if(C.tipo==='desliza')return['Desliza el mapa',av||'Cuando quede igual que el cielo real, toca Listo.'];
+  const m=medirAstro({tipo:C.tipo}),n=C.tipo==='sol'?'el Sol':'la Luna';return[C.p>0?'Ahí está. No te muevas':`Pon ${n} en el círculo`,av||(C.p>0?'Un momento más.':(C.sinCam?'Apunta la parte de atrás del teléfono. ':'')+(Math.abs(m.da)>9?`${m.da>0?'Sube':'Baja'} el teléfono unos ${Math.round(Math.abs(m.da)/5)*5}°.`:'Muévete a los lados hasta verla, y toca Listo si no lo hago solo.'.replace('verla',C.tipo==='sol'?'verlo':'verla'))+(C.tipo==='sol'?' No lo mires directo.':''))];
+}
+/* dibujo del centro: círculo de puntería o el 8 que hay que seguir */
+function dibujarCalib(x,W,H,s){
+  const C=V.calib,X=W/2,Y=H/2;x.globalAlpha=1;x.lineCap='round';
+  if(C.tipo==='ocho'){const R=Math.min(W*.3,120),y0=Y-H*.1,pt=k=>[X+R*Math.sin(k),y0+R*.5*Math.sin(2*k)],tr=(a,b)=>{x.beginPath();for(let i=0;i<=80;i++){const p=pt(a+(b-a)*i/80);i?x.lineTo(...p):x.moveTo(...p)}x.stroke()};x.strokeStyle='rgba(255,236,228,.28)';x.lineWidth=5;tr(0,6.2832);x.strokeStyle='#ff7a50';if(C.p>.01)tr(-1.57,-1.57+6.2832*C.p);
+    const k=sinAnim()?.6:s*1.15,[px,py]=pt(k);x.save();x.translate(px,py);x.rotate(.55*Math.cos(k));x.fillStyle='#2a100d';x.strokeStyle='#ffece4';x.lineWidth=2.4;x.beginPath();x.roundRect?.(-13,-23,26,46,6);x.fill();x.stroke();x.fillStyle='#ffece4';x.beginPath();x.arc(0,16,1.8,0,7);x.fill();x.restore();return}
+  if(C.tipo==='sol'||C.tipo==='luna'){const R=42;x.strokeStyle='#ffece4';x.lineWidth=2;x.beginPath();x.arc(X,Y,R,0,7);x.stroke();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){x.beginPath();x.moveTo(X+a*(R-7),Y+b*(R-7));x.lineTo(X+a*(R+9),Y+b*(R+9));x.stroke()}if(C.p>0){x.strokeStyle='#ff7a50';x.lineWidth=6;x.beginPath();x.arc(X,Y,R,-Math.PI/2,-Math.PI/2+6.2832*C.p);x.stroke()}return}
+  x.strokeStyle='#ffece4';x.lineWidth=1.5;x.beginPath();x.arc(X,Y,18,0,7);x.stroke();
+}
+$('clista').onclick=e=>{const b=e.target.closest('[data-c]');if(b&&!b.disabled)calibrarCon(b.dataset.c)};
+$('ccerrar').onclick=()=>cerrarHoja('calib');$('vlisto').onclick=listoCalib;$('vcancela').onclick=()=>{if(V.libre)alTelefono();finCalib('')};
 
 /* ---------- Cámara en vivo ---------- */
 /* --- Ajuste con las estrellas que ve la cámara --- */
@@ -1739,7 +1838,7 @@ const cvc=document.createElement('canvas'),cxc=cvc.getContext('2d',{willReadFreq
 function poseEn(t){let a=null;for(let i=POSES.length-1;i>=0;i--){if(POSES[i].t<=t){a=POSES[i];break}}return a||POSES[0]}
 function camaraG(R){const o=screen.orientation?.angle||0,c=cs(o),s=sen(o);return mm3(R,[c,s,0,-s,c,0,0,0,1])}
 const giroQ=()=>V.Qt==='g'&&psi!=null?mm3(ejeGiro([0,0,1],Math.atan2(Math.sin(psi-psiL),Math.cos(psi-psiL))),V.Q):V.Q;
-function olvidar(){V.Q=null;V.fij=null;V.pts=[];V.ve.clear();cand=null;CUAD.length=0}
+function olvidar(){V.Q=null;V.fij=null;V.pts=[];V.ve.clear();cand=null;CUAD.length=0;botonesV()}
 async function vigia(s){
   olvidar();DEF.length=0;let eq=null;try{eq=await armarEquipo(false,1)}catch{}if(s!==sesion){eq?.fin();return}ojo=eq;const chan=vid.requestVideoFrameCallback;let desde=performance.now();V.busco=desde;
   while(s===sesion&&V.vivo){
@@ -1773,14 +1872,14 @@ async function decidir(D,Bg,ty,tx,tyy,s){
   const luna=D[0]?.luna&&m?.par.some(p=>p[0].luna),vale=m&&(m.n>=3?m.seguro>.99:m.n===2?m.seguro>(luna?.985:.995):luna&&m.seguro>.97);V.ult=m&&{n:m.n,seguro:m.seguro};
   if(!vale){const sin=fijo?performance.now()-V.fij.t:0;if(sin>4000)V.ve.clear();
     /* si se ajustó con muy pocas y ya no cuadra con lo que se ve, se deshace; si fue con muchas, solo se vuelve a buscar */
-    if(sin>5e3&&V.fij.n<=3&&D.length>=3)return olvidar();if(sin>2e4&&D.length>=5){V.fij=null;V.busco=performance.now()}
+    if(sin>5e3&&V.fij.n<=3&&D.length>=3)return olvidar();if(sin>2e4&&D.length>=5){V.fij=null;V.busco=performance.now();botonesV()}
     if(cand&&performance.now()-cand.t>5000)cand=null;return}
   const Q=ortoGiro(mm3(m.B,tr3(Bg))),dg=V.Q&&fijo?Math.hypot(...difGiro(Q0,Q))/G:99;
   if(dg>2.6){/* algo nuevo o distinto: hay que verlo varias veces en el mismo lugar antes de creerlo */
     if(cand&&Math.hypot(...difGiro(cand.Q,Q))/G<(m.n>2?1.4:2.4)&&cand.ty===ty)cand.c++;else cand={c:1};Object.assign(cand,{Q,ty,t:performance.now()});if(cand.c<(m.n>=5?2:m.n>=3?3:4))return;
   }
-  const primera=!fijo||dg>2.6;cand=null;V.Q=primera?Q:mm3(expGiro(difGiro(Q0,Q).map(v=>v*(m.n>=4?.5:.22))),Q0);V.Qt=ty;psiL=psi??0;V.cAz=V.cAlt=0;V.mano=0;V.anclado=false;botonesV();if(L)alTelefono();
-  V.fij={n:m.n,luna,t:performance.now(),t0:primera?performance.now():V.fij.t0,err:m.err};V.ve=new Set(m.par.map(p=>p[1].j));
+  const primera=!fijo||dg>2.6;cand=null;V.Q=primera?Q:mm3(expGiro(difGiro(Q0,Q).map(v=>v*(m.n>=4?.5:.22))),Q0);V.Qt=ty;psiL=psi??0;V.cAz=V.cAlt=0;V.mano=0;V.anclado=false;if(L)alTelefono();
+  V.fij={n:m.n,luna,t:performance.now(),t0:primera?performance.now():V.fij.t0,err:m.err};V.ve=new Set(m.par.map(p=>p[1].j));if(primera)botonesV();
   if(primera){V.desl=performance.now();try{navigator.vibrate?.([18,40,30])}catch{}}
   /* zoom real de la lente: se aprende poco a poco y queda guardado */
   if(m.n>=5&&m.err<.45){V.cal=enTre(V.cal*m.k**.35,.7,1.45);if(!primera&&Math.abs(m.k-1)<.012){guardado('zoom',1);guardado('cal',V.cal)}}
@@ -1788,8 +1887,8 @@ async function decidir(D,Bg,ty,tx,tyy,s){
 }
 /* qué se le dice a la persona */
 function notaBrujula(){
-  if(!Rg||sinNorte||V.fij)return null;if(V.anclado)return'Norte fijado por ti. La brújula ya no lo mueve.';const m=NO.pos.length,a=performance.now(),s=(a-V.ini)/1000,dudo=NO.peor>18&&NO.seg<.3;
-  if(m>7&&NO.iman>.9&&dudo)return'Hay un imán o metal muy cerca. Quita la funda si es magnética y mueve el teléfono en forma de 8.';
+  if(!Rg||sinNorte||V.fij)return null;if(V.anclado)return'Calibrado por ti. La brújula ya no mueve el mapa.';const m=NO.pos.length,a=performance.now(),s=(a-V.ini)/1000,dudo=NO.peor>18&&NO.seg<.3;
+  if(m>7&&NO.iman>.9&&dudo)return'Hay un imán o metal muy cerca. Quita la funda si es MagSafe, de metal o con imán, y vuelve a calibrar.';
   if(m<5&&s>2.5&&s<20||dudo)return'Mueve el teléfono despacio en forma de 8 para afinar el norte.';
   if(NO.peor>18&&Math.abs(vuelta1(NO.meta-NO.psi))>5*G)return'Afinando el norte. Sigue moviendo el teléfono despacio.';
   if(NO.peor>18){V.corr||=a;if(a-V.corr<9e3)return`Tu brújula se desviaba hasta ${Math.round(NO.peor/5)*5}°. Ya la corregí.`}return null;
@@ -1798,6 +1897,7 @@ function notaBrujula(){
 const datosN=()=>`Giroscopio ${Rg?'sí':'no'}, brújula ${NO.n?'sí':'no'}. Imán ${NO.iman.toFixed(1)}, desvío ${Math.round(NO.peor)}°, posturas ${NO.pos.length}, certeza ${NO.seg.toFixed(1)}, saltos ${NO.saltos}, pantalla ${screen.orientation?.angle??0}°.`;
 $('vnota').onclick=()=>{V.datos=!V.datos;pintarCielo()};
 function notaFijo(){
+  if(V.aviso){if(performance.now()<V.aviso.hasta)return[V.aviso.t,''];V.aviso=null}
   if(V.datos)return[datosN(),''];if(V.nota)return[V.nota,''];const nb1=notaBrujula();if(nb1&&(!conVideo()||V.dia||(V.nv||0)<2&&!V.anclado))return[nb1,''];if(!conVideo())return['Desliza el dedo para explorar. Toca algo para que te guíe.',''];if(V.dia)return['Cuando oscurezca, el fantasma se ajustará solo con las estrellas.',''];
   const f=V.fij,a=performance.now();if(f){const v=a-f.t<9e3;return[f.luna&&f.n===1?'Fantasma ajustado con la Luna.':f.n===2?'Fantasma ajustado con 2 estrellas. Con más queda mejor.':f.n===3?'Fantasma ajustado con 3 estrellas. Con más queda mejor.':`Fantasma ajustado con ${f.n} estrellas.`,v?'fijo':'']}
   if(a-(V.mueve||0)<500)return['Muévelo más despacio para reconocer las estrellas.','busca'];if((V.nv||0)<2)return[a-V.busco>14e3?'Casi no veo estrellas. Apunta a las más brillantes o arrastra el fantasma.':'Buscando estrellas para ajustar el fantasma.','busca'];
@@ -1821,7 +1921,7 @@ function componer(R,giroZ,k,ty){
 }
 function sensor(e){
   if(e.alpha==null||e.beta==null)return;let R=matriz(e);const abs=e.absolute||e.type==='deviceorientationabsolute',ya=performance.now(),te=e.timeStamp||ya,apunta=ty=>{POSES.push({t:ya,R,ty});while(POSES.length>120)POSES.shift()};
-  if(!abs){Rg=R=NO.gira(R,te);tg=ya;vigilar(R,.3);vigilarVuelta(R,ya,SUELTA);apunta('g');if(psi==null){if(ya-V.ini<1500)return;psi=NO.psi=0;sinNorte=true;V.nota='No encuentro el norte. Desliza el mapa hasta que coincida con el cielo y toca «Fijar el norte aquí».'}return componer(R,psi,.55,'g')}
+  if(!abs){Rg=R=NO.gira(R,te);tg=ya;vigilar(R,.3);vigilarVuelta(R,ya,SUELTA);apunta('g');if(psi==null){if(ya-V.ini<1500)return;psi=NO.psi=0;sinNorte=true;V.nota='No encuentro el norte. Toca «Calibrar manualmente» para ponerlo.'}return componer(R,psi,.55,'g')}
   if(Rg&&ya-tg>3000){NO=crearNorte();Rg=psi=null}
   if(!Rg){vigilar(R,1.3);vigilarVuelta(R,ya,SUELTA+8);apunta('a');return componer(R,0,.16,'a')}          /* solo hay brújula */
   if(sinNorte){sinNorte=false;NO.psi=null;V.nota=''}
@@ -1892,7 +1992,7 @@ function empezarToma(){clearInterval(relojF);cerrarHoja('fijo');tomar()}
 $('vno').onclick=()=>cerrarHoja('fijo');$('vempezar').onclick=empezarToma;
 $('vtoma').onclick=()=>{if(toma){toma=0;return}if(!flujo||!vid.videoWidth)return;$('fn').textContent=cuantas===1?'la foto':`las ${cuantas} fotos`;try{AU||=new(window.AudioContext||window.webkitAudioContext)();AU.resume?.()}catch{}abrirHoja('fijo');$('vempezar').focus({preventScroll:true});vigilaFijo()};
 async function tomar(){
-  if(!flujo||!vid.videoWidth)return;if(V.libre)alTelefono();const id=toma=Date.now(),sigue=()=>toma===id&&V.vivo,N=cuantas,tr=flujo.getVideoTracks()[0],q=tr.getCapabilities?.()||{},lista2=[];$('vivo').classList.add('tomando');$('vb').classList.remove('ya');avance(0);
+  if(!flujo||!vid.videoWidth)return;if(V.libre)alTelefono();if(V.calib)finCalib('');const id=toma=Date.now(),sigue=()=>toma===id&&V.vivo,N=cuantas,tr=flujo.getVideoTracks()[0],q=tr.getCapabilities?.()||{},lista2=[];$('vivo').classList.add('tomando');$('vb').classList.remove('ya');avance(0);
   const di=(a,b)=>{$('vguia').textContent=a;$('vnota').textContent=b};
   /* espera a que deje de moverse; sin giroscopio, cuenta regresiva */
   const calma=async(ms,max)=>{const a=performance.now();while(sigue()&&quieto()<ms&&performance.now()-a<max)await espera(150)};
@@ -1918,14 +2018,14 @@ async function tomar(){
   campana();try{navigator.vibrate?.([80,80,160])}catch{}cerrarVivo();fotos=lista2;fotos.camara=camaraUsada;if(N>=60)modo='rastros';ponerModo();$('t-fotos').click();procesar(fotos,false);
 }
 function cerrarVivo(msg){
-  if(!V.vivo)return;sesion++;toma=0;cerrarHoja('fijo');avance(0);V.libre=V.vuelta=V.tel=null;$('vivo').classList.remove('tomando');for(const n of['deviceorientationabsolute','deviceorientation'])removeEventListener(n,sensor);flujo?.getTracks().forEach(t=>t.stop());flujo=null;vid.srcObject=null;vid.hidden=true;try{candadoV?.release()}catch{}candadoV=null;
+  if(!V.vivo)return;sesion++;toma=0;cerrarHoja('fijo');avance(0);V.libre=V.vuelta=V.tel=V.calib=V.aviso=null;cerrarHoja('calib');$('vivo').classList.remove('explora','calibrando');$('vivo').classList.remove('tomando');for(const n of['deviceorientationabsolute','deviceorientation'])removeEventListener(n,sensor);flujo?.getTracks().forEach(t=>t.stop());flujo=null;vid.srcObject=null;vid.hidden=true;try{candadoV?.release()}catch{}candadoV=null;
   V.vivo=false;V.M=V.tel=null;V.nota='';$('vivo').hidden=true;$('todo').inert=!!abiertas.length;cv=$('mapa');cx=cv.getContext('2d');decirB(msg);mirar();if(actual==='t-mapa')actualizar();
 }
 async function abrirVivo(){
   decirB('');
   if(window.claude?.use){try{const p=await claude.use('permissions');if(p){guardado('pide',Date.now());await p.request(['camera','motion']);guardado('pide',0)}}catch{}}
   try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch{}
-  const s=++sesion;Object.assign(V,{vivo:true,exp:0,M:null,nota:'',ini:performance.now(),cAz:0,cAlt:0,mano:0,anclado:false,corr:0,libre:null,vuelta:null,tel:null,elegido:0});olvidar();NO=crearNorte();POSES.length=0;V.nv=0;V.desl=0;V.dia=false;Rg=null;psi=null;nb=0;sinNorte=false;halla=false;botonesV();
+  const s=++sesion;Object.assign(V,{vivo:true,exp:0,M:null,nota:'',ini:performance.now(),cAz:0,cAlt:0,mano:0,anclado:false,corr:0,libre:null,vuelta:null,tel:null,elegido:0,calib:null,aviso:null});{const n=guardado('funda')||0;if(n<3){guardado('funda',n+1);V.aviso={t:'¿Tu funda es MagSafe, de metal o tiene imán? Quítala: desvía la brújula.',hasta:performance.now()+9e3}}}olvidar();NO=crearNorte();POSES.length=0;V.nv=0;V.desl=0;V.dia=false;Rg=null;psi=null;nb=0;sinNorte=false;halla=false;botonesV();
   cv=$('mapav');cx=cv.getContext('2d');$('vconn').textContent=elegido().n;V.trazo=0;V.hallado=0;$('vivo').hidden=false;$('todo').inert=true;$('vb').classList.remove('ya');poner('vguia','Levanta el teléfono hacia el cielo');poner('vnota','');$('vcerrar').focus();try{history.pushState(null,'')}catch{}
   for(const n of['deviceorientationabsolute','deviceorientation'])addEventListener(n,sensor);
   try{candadoV=await navigator.wakeLock?.request('screen')}catch{}
@@ -1934,9 +2034,9 @@ async function abrirVivo(){
 }
 $('brujula').onclick=$('tomarf').onclick=abrirVivo;
 $('vcerrar').onclick=()=>cerrarVivo();addEventListener('popstate',()=>cerrarVivo());
-$('vcam').onclick=()=>{quiereCam=vid.hidden;V.nota='';camara(quiereCam)};
+$('vcam').onclick=()=>{if(V.calib)return finCalib('');quiereCam=vid.hidden;V.nota='';camara(quiereCam)};
 $('fan').value=V.fan;$('fan').oninput=e=>{V.fan=+e.target.value;guardado('fan',V.fan);pintarCielo()};
-$('vcorr').onclick=()=>{if(V.libre)return alTelefono();V.cAz=V.cAlt=0;V.mano=0;V.anclado=false;olvidar();V.busco=performance.now();botonesV()};$('vfija').onclick=corregirNorte;
+$('vcorr').onclick=()=>{V.aviso=null;alTelefono()};$('vfija').onclick=abrirCalibrar;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cerrarHoja('busca');cerrarVivo()}else V.sucio=true});
 
 
